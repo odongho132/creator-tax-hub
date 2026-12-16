@@ -118,7 +118,7 @@ if (H) {
    1. Boot, i18n, theme
    ========================================================= */
 ok(!!H, 'window.CreatorTaxHub is exposed');
-eq(H.version, '2026.1', 'data version is 2026.1');
+eq(H.version, '2026.2', 'data version is 2026.2');
 eq(H.DATA.taxYear, 2026, 'tax year is 2026');
 eq(H.DATA.lastVerified, '2026-12-16', 'lastVerified is 2026-12-16');
 eq(H.getLang(), 'en', 'default language is en for en-US navigator');
@@ -642,10 +642,10 @@ if (ldGraph && ldGraph.WebApplication) {
 }
 if (ldGraph && ldGraph.FAQPage) {
   const faq = ldGraph.FAQPage;
-  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 9, 'FAQPage has 9 questions');
+  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 10, 'FAQPage has 10 questions');
   const qs = faq.mainEntity.map(function (q) { return q.name; });
   const as = faq.mainEntity.map(function (q) { return q.acceptedAnswer && q.acceptedAnswer.text; });
-  for (let i = 1; i <= 9; i++) {
+  for (let i = 1; i <= 10; i++) {
     eq(qs[i - 1], H.I18N.en['faqQ' + i], 'JSON-LD FAQ Q' + i + ' matches visible EN question');
     eq(as[i - 1], H.I18N.en['faqA' + i], 'JSON-LD FAQ A' + i + ' matches visible EN answer');
     ok(typeof qs[i - 1] === 'string' && qs[i - 1].length > 5, 'FAQ Q' + i + ' non-empty');
@@ -655,7 +655,7 @@ if (ldGraph && ldGraph.FAQPage) {
   H.setLang('en');
   const summaries = $$('#faq-list summary').map(function (s) { return s.textContent; });
   const answers = $$('#faq-list p').map(function (p) { return p.textContent; });
-  eq(summaries.length, 9, 'visible FAQ renders 9 questions');
+  eq(summaries.length, 10, 'visible FAQ renders 10 questions');
   eq(JSON.stringify(summaries), JSON.stringify(qs), 'visible FAQ questions equal JSON-LD questions');
   eq(JSON.stringify(answers), JSON.stringify(as), 'visible FAQ answers equal JSON-LD answers');
 }
@@ -969,7 +969,7 @@ eq(hreflangs['ko'], 'https://odongho132.github.io/creator-tax-hub/?lang=ko', 'he
 eq(hreflangs['x-default'], 'https://odongho132.github.io/creator-tax-hub/', 'head hreflang x-default matches sitemap');
 
 const rawFaq = (html.match(/<div id="faq-list">([\s\S]*?)<\/div>/) || ['', ''])[1];
-eq((rawFaq.match(/<details class="faq">/g) || []).length, 9, 'raw HTML pre-renders all 9 EN FAQ items for non-JS crawlers');
+eq((rawFaq.match(/<details class="faq">/g) || []).length, 10, 'raw HTML pre-renders all 10 EN FAQ items for non-JS crawlers');
 ok(rawFaq.indexOf('How is self-employment tax calculated for 2026?') !== -1, 'static FAQ carries EN Q1');
 ok(rawFaq.indexOf('Why is my June California estimated tax payment bigger than the others?') !== -1, 'static FAQ carries new EN Q7');
 ok(rawFaq.indexOf('Do I have to make estimated tax payments at all?') !== -1, 'static FAQ carries new EN Q8');
@@ -994,6 +994,196 @@ ok(H.I18N.en.faqQ9.indexOf('W-9') !== -1 && H.I18N.en.faqQ9.indexOf('W-8BEN') !=
 ok(H.I18N.ko.faqQ7.indexOf('6월') !== -1 && H.I18N.ko.faqA7.indexOf('70%') !== -1, 'KO FAQ7 explains the June California payment');
 ok(H.I18N.ko.faqQ8.indexOf('추정세') !== -1 && H.I18N.ko.faqA8.indexOf('$1,000') !== -1 && H.I18N.ko.faqA8.indexOf('110%') !== -1, 'KO FAQ8 covers the $1,000 rule and safe harbor');
 ok(H.I18N.ko.faqQ9.indexOf('W-9') !== -1 && H.I18N.ko.faqQ9.indexOf('W-8BEN') !== -1, 'KO FAQ9 covers W-9 vs W-8BEN');
+
+/* =========================================================
+   17. Optional W-4-style inputs — W-2 wages, withholding, dependents
+   ========================================================= */
+/* 2026 figures: CTC $2,200 per child under 17, ODC $500, phase-out $200k / $400k
+   at $50 per $1,000, refundable ACTC up to $1,700 (IRS CTC page, 2026 Schedule 8812). */
+eq(H.DATA.ctc.perChild, 2200, '2026 Child Tax Credit is $2,200 per child');
+eq(H.DATA.ctc.perOtherDependent, 500, 'Credit for Other Dependents is $500');
+eq(H.DATA.ctc.refundableMaxPerChild, 1700, 'refundable ACTC cap is $1,700 per child');
+eq(H.DATA.ctc.phaseoutThreshold.single, 200000, 'CTC phase-out starts at $200,000 single/HOH');
+eq(H.DATA.ctc.phaseoutThreshold.mfj, 400000, 'CTC phase-out starts at $400,000 MFJ');
+eq(H.DATA.ctc.phaseoutRate, 0.05, 'CTC phase-out is $50 per $1,000 (5%)');
+
+/* default = untouched optional block: byte-identical result */
+const base100k = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca' });
+const zeroW4 = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca', w2Wages: 0, fedWithheld: 0, kidsUnder17: 0, otherDependents: 0 });
+eq(JSON.stringify(zeroW4), JSON.stringify(base100k), 'all-zero optional inputs reproduce the base estimate exactly');
+eq(base100k.w2Applied, false, 'w2Applied is false when the optional block is empty');
+near(base100k.federalRemaining, r2(base100k.se.total + base100k.federal.tax), 'federal remainder = SE tax + federal tax without W-2 inputs');
+near(base100k.totalAnnual, 30814.16, 'default $100k CA total unchanged ($30,814.16)');
+eq(base100k.credits.allowed, 0, 'no dependents → $0 credit');
+eq(base100k.credits.refundableEstimate, 0, 'no dependents → $0 refundable credit');
+
+/* the $184,500 Social Security wage base is shared with W-2 wages */
+let seW2 = H.calcSE(100000, 100000);
+eq(seW2.ssBaseAvailable, 84500, 'SS base left = $184,500 − $100,000 W-2 wages');
+near(seW2.ssBase, 84500, 'net earnings above the remaining base are not Social Security taxed');
+near(seW2.ssTax, 10478, 'SS tax = 12.4% × $84,500 = $10,478');
+near(seW2.medicareTax, 2678.15, 'Medicare stays 2.9% of all net earnings');
+ok(seW2.capped, 'SE Social Security is capped by the W-2 wages');
+seW2 = H.calcSE(100000, 50000);
+near(seW2.ssBase, 92350, 'W-2 wages below the remainder leave the SE Social Security base intact');
+near(seW2.ssTax, 11451.4, '$50,000 W-2 wages do not change the $100k SE Social Security tax');
+seW2 = H.calcSE(100000, 184500);
+eq(seW2.ssTax, 0, 'W-2 wages at the wage base remove the SE Social Security portion');
+eq(seW2.ssBaseAvailable, 0, 'no Social Security base left at $184,500 W-2 wages');
+seW2 = H.calcSE(100000, 250000);
+eq(seW2.ssTax, 0, 'W-2 wages above the wage base keep SE Social Security at $0');
+near(seW2.total, seW2.medicareTax, 'only Medicare remains when W-2 wages use up the base');
+near(seW2.deductibleHalf, r2(seW2.medicareTax / 2), 'deductible half follows the reduced SE tax');
+
+try {
+  const seW2Default = H.calcSE(100000);
+  near(seW2Default.ssTax, 11451.4, 'calcSE with no W-2 argument is unchanged');
+  eq(seW2Default.w2Wages, 0, 'calcSE reports zero W-2 wages by default');
+} catch (e) { ok(false, 'calcSE with no W-2 argument is unchanged', e.message); }
+
+/* combined federal / state taxable income */
+const seW2Res = H.calcSE(100000, 60000);
+const w2Res = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca', w2Wages: 60000 });
+near(w2Res.combinedIncome, 160000, 'combined income = W-2 wages + net SE profit');
+near(w2Res.se.total, seW2Res.total, 'SE tax reflects the shared wage base');
+near(w2Res.federal.agi, r2(160000 - seW2Res.deductibleHalf), 'federal AGI includes W-2 wages');
+near(w2Res.federal.taxableIncome, r2(160000 - seW2Res.deductibleHalf - 16100), 'federal taxable income combines W-2 and SE income');
+near(w2Res.federal.tax, H.bracketTax(r2(160000 - seW2Res.deductibleHalf - 16100), H.DATA.federal.brackets.single), 'federal tax is bracketed on the combined taxable income');
+near(w2Res.state.taxableIncome, 154100, 'California taxable income = $160,000 − $5,900 (no SE deduction)');
+near(w2Res.state.tax, H.bracketTax(154100, H.DATA.california.brackets.single), 'California tax is bracketed on the combined income');
+near(w2Res.federalRemaining, r2(w2Res.se.total + w2Res.federal.tax), 'federal remainder = SE + income tax when nothing is withheld');
+near(w2Res.effectiveRate, w2Res.totalAnnual / 160000, 'effective rate uses combined W-2 + 1099 income');
+ok(w2Res.w2Applied, 'w2Applied is true when any optional input is set');
+
+/* withholding */
+const whRes = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca', w2Wages: 60000, fedWithheld: 5000 });
+near(whRes.federalRemaining, r2(w2Res.federalRemaining - 5000), 'withholding lowers the federal amount still due by $5,000');
+near(whRes.federalQuarterlyBase, r2(w2Res.federalQuarterlyBase - 5000), 'federal quarterly base drops by the withholding');
+near(whRes.state.tax, w2Res.state.tax, 'federal withholding does not change the California estimate');
+near(whRes.totalAnnual, r2(w2Res.totalAnnual - 5000), 'withholding lowers the annual set-aside by $5,000');
+const overWh = H.calculate({ profile: 'resident_1099', income: 30000, filingStatus: 'single', state: 'ca', w2Wages: 60000, fedWithheld: 999999 });
+eq(overWh.federalRemaining, 0, 'withholding above the balance floors the federal remainder at $0');
+ok(isFinite(overWh.totalAnnual) && overWh.totalAnnual >= 0, 'over-withholding never yields a negative set-aside');
+ok(overWh.quarterlyInstallments.every(function (x) { return x.total >= 0 && x.federalAmount >= 0; }), 'over-withholding keeps every quarterly row at $0 or more');
+
+/* credits */
+const credTwo = H.calcDependentCredits({ kidsUnder17: 2, otherDependents: 0, filingStatus: 'single', agi: 120000, federalTax: 20000, earnedIncome: 120000 });
+eq(credTwo.gross, 4400, 'two children → $4,400 gross Child Tax Credit');
+eq(credTwo.phaseout, 0, 'no phase-out at $120,000 MAGI');
+eq(credTwo.nonrefundableApplied, 4400, 'the full credit is applied against federal tax');
+eq(credTwo.refundableEstimate, 0, 'no refundable part when the tax absorbs the credit');
+const credOd = H.calcDependentCredits({ kidsUnder17: 0, otherDependents: 2, filingStatus: 'single', agi: 50000, federalTax: 5000, earnedIncome: 50000 });
+eq(credOd.gross, 1000, 'two other dependents → $1,000');
+eq(credOd.refundableEstimate, 0, 'Credit for Other Dependents is not refundable');
+const credPhase = H.calcDependentCredits({ kidsUnder17: 2, otherDependents: 0, filingStatus: 'single', agi: 250000, federalTax: 99999, earnedIncome: 250000 });
+eq(credPhase.phaseoutSteps, 50, '$50,000 over the threshold = 50 steps of $1,000');
+eq(credPhase.phaseout, 2500, 'phase-out = 50 × $50 = $2,500');
+eq(credPhase.allowed, 1900, '$4,400 − $2,500 = $1,900 allowed');
+const credMfj = H.calcDependentCredits({ kidsUnder17: 1, otherDependents: 0, filingStatus: 'mfj', agi: 350000, federalTax: 99999, earnedIncome: 350000 });
+eq(credMfj.phaseout, 0, 'MFJ keeps the full $2,200 up to $400,000 MAGI');
+const credFloor = H.calcDependentCredits({ kidsUnder17: 1, otherDependents: 0, filingStatus: 'single', agi: 500000, federalTax: 99999, earnedIncome: 500000 });
+eq(credFloor.allowed, 0, 'phase-out cannot push the credit below $0');
+const credRef = H.calcDependentCredits({ kidsUnder17: 1, otherDependents: 0, filingStatus: 'single', agi: 20000, federalTax: 500, earnedIncome: 20000 });
+eq(credRef.nonrefundableApplied, 500, 'non-refundable credit limited to the available federal tax');
+eq(credRef.earnedLimit, 2625, '15% of earned income over $2,500 = $2,625');
+eq(credRef.refundableEstimate, 1700, 'refundable ACTC capped at $1,700 per child');
+const credLowEarn = H.calcDependentCredits({ kidsUnder17: 1, otherDependents: 0, filingStatus: 'single', agi: 8000, federalTax: 0, earnedIncome: 5000 });
+eq(credLowEarn.refundableEstimate, 375, 'refundable ACTC limited to 15% of ($5,000 − $2,500) = $375');
+const credTen = H.calcDependentCredits({ kidsUnder17: 3, otherDependents: 0, filingStatus: 'single', agi: 30000, federalTax: 1000, earnedIncome: 30000 });
+eq(credTen.refundableCap, 5100, 'refundable cap scales to $1,700 per child ($5,100 for three)');
+
+const famRes = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca', kidsUnder17: 2 });
+near(famRes.credits.nonrefundableApplied, Math.min(4400, famRes.federal.tax), 'credit applied to the federal tax at $100k');
+near(famRes.federalRemaining, r2(famRes.se.total + famRes.federal.tax - famRes.credits.nonrefundableApplied), 'federal remainder subtracts the applied credit');
+ok(famRes.totalAnnual < base100k.totalAnnual, 'two children lower the set-aside');
+const depClamp = H.calculate({ profile: 'resident_1099', income: 50000, kidsUnder17: 99, otherDependents: -3, w2Wages: -100 });
+eq(depClamp.kidsUnder17, 20, 'dependent count clamps to 20');
+eq(depClamp.otherDependents, 0, 'negative dependent count clamps to 0');
+eq(depClamp.w2Wages, 0, 'negative W-2 wages clamp to 0');
+
+/* UI: collapsed by default, then opens and renders */
+ensureStep1();
+click($('#btn-to-step2'));
+ok(!!$('#w4-details'), 'optional W-4-style block exists in step 2');
+ok($('#resident-fields').contains($('#w4-details')), 'optional block sits inside the resident income fields');
+eq($('#w4-details').open, false, 'optional block is collapsed by default');
+ok($('#w4-details summary').textContent.indexOf('W-2') !== -1 && $('#w4-details summary').textContent.indexOf('W-4') !== -1, 'summary names the W-2 job and Form W-4');
+setRaw($('#income'), '100000');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'default flow still calculates');
+eq($('#card-w4'), null, 'no W-2 card when the optional block is untouched');
+ok($('#res-total').textContent.indexOf('$30,814') !== -1, 'untouched optional block keeps the $30,814 total', $('#res-total').textContent);
+click($('#btn-edit'));
+setRaw($('#w2-wages'), '60000');
+setRaw($('#fed-withheld'), '5000');
+setRaw($('#kids-u17'), '2');
+setRaw($('#other-deps'), '1');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'W-4-style inputs reach results');
+ok(!!$('#card-w4'), 'W-2 / dependents card is rendered');
+const uiRes = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca', w2Wages: 60000, fedWithheld: 5000, kidsUnder17: 2, otherDependents: 1 });
+ok($('#card-w4').textContent.indexOf(H.fmtUSD(uiRes.federalRemaining)) !== -1, 'card shows the federal amount still due');
+ok($('#card-w4').textContent.indexOf(H.fmtUSD(uiRes.credits.nonrefundableApplied)) !== -1, 'card shows the credits applied');
+ok($('#card-w4').textContent.indexOf('$2,200') !== -1 && $('#card-w4').textContent.indexOf('$500') !== -1, 'card names the $2,200 child credit and $500 other-dependent credit');
+ok($('#card-w4').textContent.indexOf(H.fmtUSD(uiRes.w2Wages)) !== -1, 'card shows the W-2 wages');
+ok($('#note-w4-ss').textContent.indexOf(H.fmtUSD(uiRes.se.ssBaseAvailable)) !== -1, 'Social Security base note shows the remaining base');
+ok(!!$('#note-w4-ca') && $('#note-w4-ca').textContent.indexOf('California') !== -1, 'California withholding note is shown');
+ok($('#res-total').textContent.indexOf(H.fmtUSD(uiRes.totalAnnual)) !== -1, 'headline total matches the engine with W-4 inputs');
+ok($('#card-quarterly .due-item.next') && $('#card-quarterly').textContent.indexOf(H.fmtUSD(uiRes.quarterlyInstallments[3].federalAmount)) !== -1, 'quarterly rows use the reduced federal base');
+
+/* validation */
+click($('#btn-edit'));
+setRaw($('#kids-u17'), 'abc');
+click($('#btn-calculate'));
+eq(visible('#step-2'), true, 'invalid dependent count stays on step 2');
+ok($('#err-w4').textContent.length > 0, 'invalid dependent count shows an error');
+eq($('#w4-details').open, true, 'an invalid optional input opens the block so the field is visible');
+setRaw($('#kids-u17'), '2');
+setRaw($('#w2-wages'), '400000000');
+click($('#btn-calculate'));
+eq(visible('#step-2'), true, 'out-of-range W-2 wages stay on step 2');
+setRaw($('#w2-wages'), '60000');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'valid optional inputs calculate again');
+eq($('#err-w4').textContent, '', 'optional-block error clears on success');
+
+/* Korean rendering of the new card and summary */
+H.setLang('ko');
+ok($('#card-w4').textContent.indexOf('자녀 세액공제') !== -1, 'KO card renders the child credit label');
+ok($('#card-w4').textContent.indexOf('합산한 W-2 급여') !== -1, 'KO card renders the W-2 row');
+ok($('#card-w4').textContent.indexOf('Child Tax Credit') === -1, 'KO card is not left in English');
+ok($('#w4-details summary').textContent.indexOf('선택 입력') !== -1, 'KO summary switches to 선택 입력');
+H.setLang('en');
+ok($('#w4-details summary').textContent.indexOf('Optional') !== -1, 'EN summary returns after switching back');
+
+/* start over clears the optional block */
+click($('#btn-restart'));
+eq($('#w2-wages').value, '', 'start over clears the W-2 wages field');
+eq($('#kids-u17').value, '', 'start over clears the dependent count');
+eq($('#w4-details').open, false, 'start over collapses the optional block');
+
+/* international profile keeps the block out of reach */
+setRadio('international');
+click($('#btn-to-step2'));
+eq($('#resident-fields').hidden, true, 'international profile hides the resident fields that hold the optional block');
+click($('#btn-back-to-step1'));
+setRadio('resident_1099');
+
+/* analytics stays anonymous */
+const w4Payload = H.analyticsPayloadFor(H.calculate({ profile: 'resident_1099', income: 123456, w2Wages: 60000, fedWithheld: 5000, kidsUnder17: 2, otherDependents: 1 }));
+eq(w4Payload.w4, 'yes', 'analytics payload flags the optional block with a yes/no only');
+ok(Object.keys(w4Payload).sort().join(',') === 'profile,tier,w4', 'payload adds only the w4 flag');
+ok(JSON.stringify(w4Payload).indexOf('60000') === -1 && JSON.stringify(w4Payload).indexOf('5000') === -1 && JSON.stringify(w4Payload).indexOf('2200') === -1, 'payload carries no wage, withholding or dependent amounts');
+
+/* copy and docs cover the new behaviour */
+ok(H.I18N.en.faqA10.indexOf('$2,200') !== -1 && H.I18N.en.faqA10.indexOf('$1,700') !== -1 && H.I18N.en.faqA10.indexOf('$184,500') !== -1, 'EN FAQ10 explains the wage base and both credits');
+ok(H.I18N.ko.faqA10.indexOf('$2,200') !== -1 && H.I18N.ko.faqA10.indexOf('$184,500') !== -1, 'KO FAQ10 explains the wage base and credits');
+ok(H.I18N.en.inc7.indexOf('184,500') !== -1 && H.I18N.ko.inc7.indexOf('184,500') !== -1, 'assumptions list documents the shared wage base in EN and KO');
+ok(H.I18N.en.excl1.indexOf('other than the Child Tax Credit') !== -1, 'exclusions no longer claim all credits are excluded');
+ok(H.I18N.ko.excl2.indexOf('W-2') !== -1, 'KO exclusions name the W-2 California withholding gap');
+ok(html.indexOf('w2-wages') !== -1 && html.indexOf('kids-u17') !== -1 && html.indexOf('other-deps') !== -1, 'the four optional inputs exist in the shipped HTML');
+ok(html.indexOf('id="w4-details"') !== -1, 'the collapsible optional block ships in the static HTML');
+ok(html.indexOf('2026.2') !== -1, 'static HTML carries the new data version');
 
 /* =========================================================
    Done

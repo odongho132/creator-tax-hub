@@ -6,7 +6,7 @@ All calculations run in the visitor's browser. No account, no upload, no backend
 
 ## Key pages
 
-- [1099 Tax Set-Aside Calculator 2026](https://odongho132.github.io/creator-tax-hub/): Multi-step estimator with three profiles — US Resident 1099 / Sole proprietor, California LLC (single-member, disregarded), and Non-US / International creator (W-8BEN boundary).
+- [1099 Tax Set-Aside Calculator 2026](https://odongho132.github.io/creator-tax-hub/): Multi-step estimator with three profiles — US Resident 1099 / Sole proprietor, California LLC (single-member, disregarded), and Non-US / International creator (W-8BEN boundary). An optional, collapsed W-4-style block on the income step adds a W-2 job (annual wages and federal withholding), children under 17 and other dependents, so salaried freelancers get one combined estimate.
 - [한국어 버전 (Korean)](https://odongho132.github.io/creator-tax-hub/?lang=ko): 1099 세금 적립 계산기 2026 — 분기 추정세·자영업세·캘리포니아 LLC 비용.
 - [Assumptions and official sources](https://odongho132.github.io/creator-tax-hub/#how-it-works): What is included and excluded, with official IRS and California FTB links (last verified 2026-12-16).
 - [FAQ](https://odongho132.github.io/creator-tax-hub/#faq): Self-employment tax, 1040-ES due dates and the California 30% / 40% / 0% / 30% split (and why June is 40%), whether estimated tax payments are required ($1,000 rule; 90% / 100% / 110% safe harbor), Form W-9 vs Form W-8BEN, California LLC $800 tax, whether this is tax advice, and privacy.
@@ -24,7 +24,11 @@ All calculations run in the visitor's browser. No account, no upload, no backend
 
 ## Not covered
 
-Tax credits, the QBI deduction (§199A), itemized deductions, other income or withholding, prior-year safe harbor, Additional Medicare Tax, Net Investment Income Tax, treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections or optimization, other states' brackets or local taxes, penalties, and interest.
+Tax credits other than the Child Tax Credit and Credit for Other Dependents (education, earned income, child care, and others), the QBI deduction (§199A), itemized deductions, investment and retirement income, prior-year safe harbor, estimated payments already made, California income tax withheld on a W-2, Additional Medicare Tax, Net Investment Income Tax, treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections or optimization, other states' brackets or local taxes, penalties, and interest.
+
+## W-2 job and dependents (optional inputs, 2026)
+
+W-2 wages share the one $184,500 Social Security wage base with self-employment earnings, so only the remainder is taxed at 12.4% on 1099 net earnings (Medicare 2.9% stays uncapped); W-2 wages are added to federal AGI and California taxable income, and federal income tax already withheld (W-2 box 2) is subtracted from the federal amount still due. Child Tax Credit: $2,200 per child under 17; Credit for Other Dependents: $500 each; both phase out by $50 per $1,000 of modified AGI over $200,000 ($400,000 married filing jointly), only the non-refundable part is applied, and the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference. Sources: https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents and https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf
 
 ## Optional
 

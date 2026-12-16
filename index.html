@@ -54,6 +54,7 @@
         "1040-ES quarterly due dates including 2026 Q4 due January 15, 2027",
         "California FTB 540-ES 30% / 40% / 0% / 30% quarterly installment split shown separately from the federal 25% × 4 schedule when state is California",
         "W-8BEN boundary guidance for international creators (treaty rates not calculated)",
+        "Optional W-4-style inputs: W-2 wages combined with 1099 income for the shared $184,500 Social Security wage base, federal withholding subtracted from the amount still due, and 2026 Child Tax Credit ($2,200 per child under 17) and Credit for Other Dependents ($500 each) estimates",
         "Runs entirely in the browser; no upload, no account"
       ],
       "offers": {
@@ -142,6 +143,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do a W-2 job, withholding and children change my 1099 set-aside?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional."
           }
         }
       ]
@@ -293,6 +302,13 @@ table.sources a{word-break:break-word}
 details.faq{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 16px;margin-bottom:10px}
 details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style-position:outside;margin-left:14px}
 details.faq p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+details.opt-box{border:1.5px dashed var(--line);border-radius:12px;background:var(--surface-2);padding:0 14px;margin:20px 0 4px}
+details.opt-box[open]{border-style:solid;background:var(--surface)}
+details.opt-box > summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:.93rem;list-style-position:outside;margin-left:14px}
+details.opt-box > summary:hover{color:var(--brand)}
+details.opt-box .opt-body{padding:4px 0 6px}
+details.opt-box .opt-body .field{margin-bottom:14px}
+details.opt-box .opt-body .grid-2{gap:14px}
 .cta-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .cta-card .cta-copy{max-width:62ch}
 .cta-card .cta-btns{display:flex;flex-direction:column;gap:8px;min-width:220px}
@@ -443,6 +459,37 @@ footer p{margin:0 0 8px;max-width:90ch}
               </div>
 
               <p class="hint" id="llc-locked-hint" hidden data-i18n="llcStateLocked">California LLC profile uses California rates.</p>
+
+              <details class="opt-box" id="w4-details">
+                <summary><span data-i18n="w4Summary">Optional: W-2 job, withholding &amp; dependents (like Form W-4)</span></summary>
+                <div class="opt-body">
+                  <p class="hint" data-i18n="w4Intro">A salary, tax already withheld, or children change the picture. Enter only what applies — leave it blank and the estimate is exactly the same as before.</p>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="w2-wages" data-i18n="labelW2">W-2 annual wages (USD)</label>
+                      <input type="text" id="w2-wages" name="w2-wages" inputmode="decimal" placeholder="e.g. 60000" aria-describedby="w2-hint">
+                      <p class="hint" id="w2-hint" data-i18n="hintW2">W-2 box 1 wages from a salaried job. Added to your 1099 profit for income tax and California, and it uses up the $184,500 Social Security base first.</p>
+                    </div>
+                    <div class="field">
+                      <label for="fed-withheld" data-i18n="labelWithheld">Federal income tax already withheld (W-2 box 2)</label>
+                      <input type="text" id="fed-withheld" name="fed-withheld" inputmode="decimal" placeholder="e.g. 5000" aria-describedby="withheld-hint">
+                      <p class="hint" id="withheld-hint" data-i18n="hintWithheld">Subtracted from the federal amount still due, so you only set aside the gap.</p>
+                    </div>
+                    <div class="field">
+                      <label for="kids-u17" data-i18n="labelKids">Children under 17 (qualifying children)</label>
+                      <input type="text" id="kids-u17" name="kids-u17" inputmode="numeric" placeholder="0" aria-describedby="kids-hint">
+                      <p class="hint" id="kids-hint" data-i18n="hintKids">Child Tax Credit: $2,200 per child for 2026.</p>
+                    </div>
+                    <div class="field">
+                      <label for="other-deps" data-i18n="labelOtherDeps">Other dependents (17 or older, or not a qualifying child)</label>
+                      <input type="text" id="other-deps" name="other-deps" inputmode="numeric" placeholder="0" aria-describedby="deps-hint">
+                      <p class="hint" id="deps-hint" data-i18n="hintOtherDeps">Credit for Other Dependents: $500 each.</p>
+                    </div>
+                  </div>
+                  <p class="hint" data-i18n="w4Note">Credits are estimates: the non-refundable part lowers federal tax here, the refundable part is not deducted. Confirm on Schedule 8812.</p>
+                  <p class="error" id="err-w4" role="alert"></p>
+                </div>
+              </details>
             </div>
 
             <p class="error" id="err-income" role="alert"></p>
@@ -508,6 +555,8 @@ footer p{margin:0 0 8px;max-width:90ch}
             <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32 — 2026 tax rate tables and standard deduction</a> <span data-i18n="srcRP">— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">Self-employment tax (Social Security and Medicare taxes)</a> <span data-i18n="srcSE">— 92.35% net earnings, 15.3% combined rate</span></td></tr>
             <tr><td>SSA</td><td><a href="https://www.ssa.gov/faqs/en/questions/KA-02387.html" target="_blank" rel="noopener">2026 maximum taxable earnings for Social Security: $184,500</a> <span data-i18n="srcSSA">— no maximum for Medicare</span></td></tr>
+            <tr><td>SSA</td><td><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener">2026 COLA fact sheet — taxable maximum</a> <span data-i18n="srcSSACola">— W-2 wages and self-employment income share the one $184,500 base</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents" target="_blank" rel="noopener">Child Tax Credit and Credit for Other Dependents</a> <span data-i18n="srcCTC">— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 / $400,000, up to $1,700 refundable</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" target="_blank" rel="noopener">2026 Form 1040-ES — Estimated Tax for Individuals</a> <span data-i18n="srcES">— due dates, four equal 25% installments, and the January 15, 2027 payment rule</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener">Publication 505 (2026) — Tax Withholding and Estimated Tax</a> <span data-i18n="src505">— $1,000 rule and 90% / 100% / 110% safe harbor</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener">About Form W-8BEN</a> · <a href="https://www.irs.gov/instructions/iw8ben" target="_blank" rel="noopener">Instructions for Form W-8BEN</a> <span data-i18n="srcW8">— who signs it, give it to the payer, not the IRS</span></td></tr>
@@ -534,6 +583,7 @@ footer p{margin:0 0 8px;max-width:90ch}
 <details class="faq"><summary>Why is my June California estimated tax payment bigger than the others?</summary><p>California does not split Form 540-ES into four equal payments. The FTB split is 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15, so 70% of your California estimate is due by June 15 and no California payment is due in September. Federal Form 1040-ES, by contrast, is four equal 25% installments on the same dates. If you save a flat 25% per quarter for California, June will be underpaid by 15 percentage points of the annual estimate. This estimator shows the federal and California quarters side by side when your state is California. Educational estimate only — not tax advice.</p></details>
 <details class="faq"><summary>Do I have to make estimated tax payments at all?</summary><p>Generally, if you expect to owe $1,000 or more in federal tax after withholding and credits, estimated payments are required to avoid an underpayment penalty. A common safe harbor is paying at least 90% of the current year&#39;s tax, or 100% of the prior year&#39;s tax (110% if your prior-year adjusted gross income was over $150,000, or $75,000 if married filing separately). California has its own threshold and rules on Form 540-ES. This estimator does not compute safe-harbor amounts, penalties, or interest — confirm with IRS Publication 505 and the FTB 540-ES instructions, or a qualified tax professional.</p></details>
 <details class="faq"><summary>What is the difference between Form W-9 and Form W-8BEN?</summary><p>Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.</p></details>
+<details class="faq"><summary>How do a W-2 job, withholding and children change my 1099 set-aside?</summary><p>Open “Optional: W-2 job, withholding &amp; dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.</p></details>
       </div>
     </section>
 
@@ -558,7 +608,7 @@ footer p{margin:0 0 8px;max-width:90ch}
     <div>
       <p data-i18n="footerPrivacy">Your inputs stay in your browser — nothing is uploaded or sent. Anonymous, cookieless page views and button clicks are counted with Umami; income amounts are never included in analytics events.</p>
       <p><strong data-i18n="footerDisclaimer">Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.</strong></p>
-      <p data-i18n="footerData">Tax year 2026 · last verified 2026-12-16 · data version 2026.1</p>
+      <p data-i18n="footerData">Tax year 2026 · last verified 2026-12-16 · data version 2026.2</p>
       <p data-i18n="footerAffiliation">Not affiliated with the IRS or the California Franchise Tax Board.</p>
     </div>
     <div class="footer-links">
@@ -582,7 +632,7 @@ footer p{margin:0 0 8px;max-width:90ch}
    page's Sources section, and re-run tests/run-tests.mjs.
    ========================================================= */
 const DATA = Object.freeze({
-  version: '2026.1',
+  version: '2026.2',
   taxYear: 2026,
   lastVerified: '2026-12-16',
   se: Object.freeze({
@@ -662,6 +712,18 @@ const DATA = Object.freeze({
       sourcePayments: 'https://www.ftb.ca.gov/pay/estimated-tax-payments.html'
     })
   }),
+  ctc: Object.freeze({
+    perChild: 2200,
+    perOtherDependent: 500,
+    childAgeLimit: 17,
+    refundableMaxPerChild: 1700,
+    earnedIncomeFloor: 2500,
+    actcRate: 0.15,
+    phaseoutRate: 0.05,
+    phaseoutStep: 1000,
+    phaseoutThreshold: Object.freeze({ single: 200000, mfj: 400000, hoh: 200000 }),
+    source: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents'
+  }),
   estimatedTaxThreshold: 1000,
   safeHarbor: Object.freeze({ currentYearPct: 0.90, priorYearPct: 1.00, highIncomePriorYearPct: 1.10, highIncomeAGI: 150000 }),
   sources: Object.freeze({
@@ -671,6 +733,9 @@ const DATA = Object.freeze({
     w8ben: 'https://www.irs.gov/forms-pubs/about-form-w-8-ben',
     w8benInstructions: 'https://www.irs.gov/instructions/iw8ben',
     ssaWageBase: 'https://www.ssa.gov/faqs/en/questions/KA-02387.html',
+    ssaCola2026: 'https://www.ssa.gov/news/en/cola/factsheets/2026.html',
+    ctc: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents',
+    schedule8812: 'https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf',
     ftbLLC: 'https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html',
     ftb3522: 'https://www.ftb.ca.gov/forms/2026/2026-3522.pdf',
     ftb540es: 'https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html',
@@ -698,7 +763,7 @@ const I18N = {
     lede: 'A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.',
     metaLine: 'Last verified: 2026-12-16 (IRS Rev. Proc. 2025-32 · FTB Oct 2026 Indexing) · 2026 tax year · Runs only in your browser',
     disclaimerShort: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
-    disclaimerDetail: 'It uses simplified assumptions and excludes credits, the QBI deduction, other income, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
+    disclaimerDetail: 'It uses simplified assumptions: only the Child Tax Credit and Credit for Other Dependents are estimated, and it excludes other credits, the QBI deduction, investment or retirement income, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
     estimatorTitle: '2026 US Freelancer & Creator Tax/Compliance Estimator',
     step1Label: 'Profile',
     step2Label: 'Income',
@@ -733,6 +798,18 @@ const I18N = {
     labelOtherRate: 'State income tax rate (%)',
     hintOtherRate: 'Rough flat estimate only — ignores state brackets and deductions.',
     llcStateLocked: 'California LLC profile uses California rates.',
+    w4Summary: 'Optional: W-2 job, withholding & dependents (like Form W-4)',
+    w4Intro: 'A salary, tax already withheld, or children change the picture. Enter only what applies — leave it blank and the estimate is exactly the same as before.',
+    labelW2: 'W-2 annual wages (USD)',
+    hintW2: 'W-2 box 1 wages from a salaried job. Added to your 1099 profit for income tax and California, and it uses up the $184,500 Social Security base first.',
+    labelWithheld: 'Federal income tax already withheld (W-2 box 2)',
+    hintWithheld: 'Subtracted from the federal amount still due, so you only set aside the gap.',
+    labelKids: 'Children under 17 (qualifying children)',
+    hintKids: 'Child Tax Credit: $2,200 per child for 2026.',
+    labelOtherDeps: 'Other dependents (17 or older, or not a qualifying child)',
+    hintOtherDeps: 'Credit for Other Dependents: $500 each.',
+    w4Note: 'Credits are estimates: the non-refundable part lowers federal tax here, the refundable part is not deducted. Confirm on Schedule 8812.',
+    errW4: 'Enter W-2 wages and withholding between $0 and $100,000,000, and each dependent count as a whole number from 0 to 20.',
     btnBack: '← Back',
     btnCalculate: 'See my estimate',
     btnSeeW8: 'See the W-8BEN boundary →',
@@ -766,7 +843,7 @@ const I18N = {
     rowTaxable: 'Taxable income',
     rowFedTax: 'Estimated federal income tax',
     rowMarginal: 'Marginal bracket',
-    noteFed: 'Excludes tax credits, the QBI deduction (§199A), itemized deductions, and other income or withholding.',
+    noteFed: 'Excludes tax credits other than the Child Tax Credit and Credit for Other Dependents, the QBI deduction (§199A), itemized deductions, and investment or retirement income.',
     stateTitle: 'State income tax estimate',
     rowCAStd: 'California standard deduction (2026)',
     rowCATaxable: 'California taxable income (simplified)',
@@ -774,6 +851,21 @@ const I18N = {
     stateNoneText: 'No broad state individual income tax is included — $0 estimated here. Local or special taxes are not included.',
     stateOtherText: 'Rough flat-rate estimate at {rate}%: {amount}. Ignores state brackets and deductions.',
     noteCA: 'California does not allow the federal deduction for half of self-employment tax. This estimate excludes California exemption credits, the 1% Mental Health Services surcharge over $1M, and other Schedule CA adjustments.',
+    w4CardTitle: 'W-2 job, withholding & dependents applied',
+    w4RowW2: 'W-2 wages added',
+    w4RowCombined: 'Income taxed (W-2 + net self-employment)',
+    w4RowSSBase: 'Social Security wage base left after W-2 wages',
+    w4RowChildCredit: 'Child Tax Credit ({n} × $2,200)',
+    w4RowOtherCredit: 'Credit for Other Dependents ({n} × $500)',
+    w4RowPhaseout: 'Credit phase-out (income over {limit})',
+    w4RowCreditApplied: 'Credits applied to federal income tax',
+    w4RowRefundable: 'Refundable part (not deducted, up to $1,700 per child)',
+    w4RowWithheld: 'Federal income tax already withheld (W-2 box 2)',
+    w4RowFederalDue: 'Federal still due after credits and withholding',
+    w4NoteSS: 'Your W-2 wages use the $184,500 Social Security wage base first, so only the remaining {left} can be taxed at 12.4% on your self-employment earnings.',
+    w4NoteRefund: 'The refundable Additional Child Tax Credit (up to $1,700 per child, 15% of earned income over $2,500) may come back to you at filing. It is shown for reference and not subtracted from this set-aside.',
+    w4NoteCA: 'California tax is figured on the combined income. California income tax withheld on your W-2 is not subtracted here — check your W-2.',
+    w4CardNote: 'Simplified estimate only. Confirm the credits on Schedule 8812 and your return.',
     llcTitle: 'California LLC $800 annual tax',
     llcRowTax: 'Annual LLC tax (FTB 3522)',
     llcDue: 'Due April 15 each year for calendar-year LLCs. First year: the 15th day of the 4th month after registering with the California Secretary of State. Use Form FTB 3522.',
@@ -819,9 +911,10 @@ const I18N = {
     inc4: 'California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.',
     inc5: 'California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.',
     inc6: 'Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4) in four equal 25% installments. California FTB 540-ES uses the same dates but a 30% / 40% / 0% / 30% split (June 40%, September 0%).',
+    inc7: 'Optional W-4-style inputs: W-2 wages, the federal income tax already withheld, and dependents. W-2 wages share the $184,500 Social Security wage base with your 1099 earnings, add to federal and California taxable income, and reduce the federal amount still due together with withholding and the 2026 Child Tax Credit ($2,200 per child under 17) and Credit for Other Dependents ($500 each).',
     exclTitle: 'Not included (confirm separately)',
-    excl1: 'Tax credits (child, education, earned income, etc.), itemized deductions, and the QBI deduction (§199A).',
-    excl2: 'Other income or withholding: W-2 wages, investments, retirement distributions, prior-year safe harbor, or payments already made.',
+    excl1: 'Tax credits other than the Child Tax Credit and Credit for Other Dependents (education, earned income, child care, and others), itemized deductions, and the QBI deduction (§199A).',
+    excl2: 'Other income or withholding: investment and retirement income, prior-year safe harbor, estimated payments already made, and California income tax withheld on your W-2.',
     excl3: 'Treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections and salary optimization, and other states\' brackets or local taxes.',
     excl4: 'Additional Medicare Tax (0.9% over $200,000 single / $250,000 joint), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.',
     excl5: 'California LLC first-year exceptions, the $800 annual tax due in a different taxable year, or the LLC fee based on total California income rather than net profit alone.',
@@ -830,6 +923,8 @@ const I18N = {
     srcRP: '— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction',
     srcSE: '— 92.35% net earnings, 15.3% combined rate',
     srcSSA: '— no maximum for Medicare',
+    srcSSACola: '— W-2 wages and self-employment income share the one $184,500 base',
+    srcCTC: '— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 / $400,000, up to $1,700 refundable',
     srcES: '— due dates, four equal 25% installments, and the January 15, 2027 payment rule',
     src505: '— $1,000 rule and 90% / 100% / 110% safe harbor',
     srcW8: '— who signs it, give it to the payer, not the IRS',
@@ -860,6 +955,8 @@ const I18N = {
     faqA8: 'Generally, if you expect to owe $1,000 or more in federal tax after withholding and credits, estimated payments are required to avoid an underpayment penalty. A common safe harbor is paying at least 90% of the current year\'s tax, or 100% of the prior year\'s tax (110% if your prior-year adjusted gross income was over $150,000, or $75,000 if married filing separately). California has its own threshold and rules on Form 540-ES. This estimator does not compute safe-harbor amounts, penalties, or interest — confirm with IRS Publication 505 and the FTB 540-ES instructions, or a qualified tax professional.',
     faqQ9: 'What is the difference between Form W-9 and Form W-8BEN?',
     faqA9: 'Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.',
+    faqQ10: 'How do a W-2 job, withholding and children change my 1099 set-aside?',
+    faqA10: 'Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.',
     bundleTitle: '2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO)',
     bundleDesc: 'The complete 2026 pack: an offline 1099 set-aside calculator, a W-9 / W-8BEN document checklist, a quarterly payment calendar (federal 25% × 4 vs California 30% / 40% / 0% / 30%), a Schedule C expense tracker, an invoice template, and a California pre-LLC checklist — English and Korean. $39 regular · $29 launch price.',
     bundleCta: 'Get the pack on Gumroad — $29 launch price',
@@ -867,7 +964,7 @@ const I18N = {
     bundlePending: 'One-time purchase · instant download · $39 regular · $29 launch price',
     footerPrivacy: 'Your inputs stay in your browser — nothing is uploaded or sent. Anonymous, cookieless page views and button clicks are counted with Umami; income amounts are never included in analytics events.',
     footerDisclaimer: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
-    footerData: 'Tax year 2026 · last verified 2026-12-16 · data version 2026.1',
+    footerData: 'Tax year 2026 · last verified 2026-12-16 · data version 2026.2',
     footerAffiliation: 'Not affiliated with the IRS or the California Franchise Tax Board.',
     footerToolsLead: 'More free tools from Dongho Digital',
     footerToolsAeo: 'AEO Readiness Checker',
@@ -889,7 +986,7 @@ const I18N = {
     lede: '2026년 미국 프리랜서, 캘리포니아 LLC 소유자, 국제 크리에이터를 위한 무료 브라우저 전용 추정기: 자영업세, 연방·캘리포니아 소득세, 1040-ES 분기 납부 기한 4회를 한 번에.',
     metaLine: '2026-12-16 최종 확인 (IRS Rev. Proc. 2025-32 · FTB 2026년 10월 인덱싱) · 2026 과세연도 · 브라우저에서만 실행',
     disclaimerShort: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
-    disclaimerDetail: '단순화된 가정을 사용하며 세액공제, QBI 공제, 다른 소득, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
+    disclaimerDetail: '단순화된 가정을 사용하며, 자녀 세액공제와 기타 부양가족 세액공제만 추정하고 그 밖의 세액공제, QBI 공제, 투자·연금 소득, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
     estimatorTitle: '2026 미국 프리랜서·크리에이터 세금/컴플라이언스 추정기',
     step1Label: '프로필',
     step2Label: '소득',
@@ -924,6 +1021,18 @@ const I18N = {
     labelOtherRate: '주 소득세율 (%)',
     hintOtherRate: '단순 정률 추정치 — 주별 구간·공제는 반영하지 않습니다.',
     llcStateLocked: '캘리포니아 LLC 프로필은 캘리포니아 세율을 사용합니다.',
+    w4Summary: '선택 입력: 본업(W-2) 급여·기납부 세액·부양가족 (W-4 스타일)',
+    w4Intro: '월급(W-2), 이미 뗀 세금, 자녀가 있으면 계산이 달라집니다. 해당되는 것만 입력하세요. 비워 두면 기존 추정치와 똑같습니다.',
+    labelW2: 'W-2 연간 급여 (USD)',
+    hintW2: '직장에서 받은 W-2 box 1 급여입니다. 1099 이익과 합쳐 연방·캘리포니아 소득세를 계산하고, $184,500 사회보장 상한을 먼저 사용합니다.',
+    labelWithheld: '이미 뗀 연방 소득세 (W-2 box 2)',
+    hintWithheld: '연방 세금 잔액에서 빼므로 남은 차액만 적립하면 됩니다.',
+    labelKids: '17세 미만 자녀 수 (적격 자녀)',
+    hintKids: '자녀 세액공제: 2026년 자녀 1명당 $2,200.',
+    labelOtherDeps: '기타 부양가족 수 (17세 이상 또는 적격 자녀가 아닌 경우)',
+    hintOtherDeps: '기타 부양가족 세액공제: 1명당 $500.',
+    w4Note: '세액공제는 추정치입니다. 환급 불가 부분만 연방 세금에서 빼고, 환급 가능 부분은 빼지 않습니다. Schedule 8812로 확인하세요.',
+    errW4: 'W-2 급여·기납부 세액은 $0~$100,000,000, 부양가족 수는 0~20 사이 정수로 입력하세요.',
     btnBack: '← 이전',
     btnCalculate: '추정치 보기',
     btnSeeW8: 'W-8BEN 경계 보기 →',
@@ -957,7 +1066,7 @@ const I18N = {
     rowTaxable: '과세소득',
     rowFedTax: '연방 소득세 추정액',
     rowMarginal: '한계세율 구간',
-    noteFed: '세액공제, QBI 공제(§199A), 항목별 공제, 다른 소득·원천징수는 제외합니다.',
+    noteFed: '자녀 세액공제·기타 부양가족 세액공제를 뺀 나머지 세액공제, QBI 공제(§199A), 항목별 공제, 투자·연금 소득은 제외합니다.',
     stateTitle: '주 소득세 추정',
     rowCAStd: '캘리포니아 표준공제 (2026)',
     rowCATaxable: '캘리포니아 과세소득 (단순화)',
@@ -965,6 +1074,21 @@ const I18N = {
     stateNoneText: '일반 주 개인 소득세가 없는 주로 — 여기서는 $0으로 추정합니다. 지방세·특별세는 제외합니다.',
     stateOtherText: '{rate}% 정률 단순 추정: {amount}. 주별 구간·공제는 반영하지 않습니다.',
     noteCA: '캘리포니아는 자영업세 1/2 연방 공제를 허용하지 않습니다. 이 추정치는 캘리포니아 면세점(개인 예외) 공제, $1M 초과 1% 정신건강서비스 부가세, 기타 Schedule CA 조정을 제외합니다.',
+    w4CardTitle: 'W-2·기납부 세액·부양가족 반영 내역',
+    w4RowW2: '합산한 W-2 급여',
+    w4RowCombined: '과세 대상 소득 (W-2 + 자영업 순소득)',
+    w4RowSSBase: 'W-2 급여 차감 후 남은 사회보장 상한',
+    w4RowChildCredit: '자녀 세액공제 ({n}명 × $2,200)',
+    w4RowOtherCredit: '기타 부양가족 세액공제 ({n}명 × $500)',
+    w4RowPhaseout: '세액공제 감액 (소득 {limit} 초과)',
+    w4RowCreditApplied: '연방 소득세에 적용한 세액공제',
+    w4RowRefundable: '환급 가능 부분 (공제하지 않음, 자녀 1명당 최대 $1,700)',
+    w4RowWithheld: '이미 뗀 연방 소득세 (W-2 box 2)',
+    w4RowFederalDue: '세액공제·기납부 반영 후 남은 연방 세금',
+    w4NoteSS: 'W-2 급여가 사회보장 상한 $184,500을 먼저 사용하므로, 자영업 소득에는 남은 {left}까지만 12.4%가 붙습니다.',
+    w4NoteRefund: '환급 가능한 추가 자녀 세액공제(자녀 1명당 최대 $1,700, 근로소득 $2,500 초과분의 15%)는 신고 시 돌려받을 수 있는 금액으로 참고용이며, 이번 적립액에서는 빼지 않았습니다.',
+    w4NoteCA: '캘리포니아 세금은 합산 소득으로 계산합니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았으니 W-2로 확인하세요.',
+    w4CardNote: '단순화한 추정치입니다. 실제 금액은 Schedule 8812와 Form 1040으로 확인하세요.',
     llcTitle: '캘리포니아 LLC 연 $800 세금',
     llcRowTax: '연간 LLC 세금 (FTB 3522)',
     llcDue: '캘린더 연도 LLC는 매년 4월 15일까지입니다. 첫 해: 캘리포니아 주무장관(Secretary of State) 등록 후 4개월째 15일. Form FTB 3522로 납부합니다.',
@@ -1010,9 +1134,10 @@ const I18N = {
     inc4: '캘리포니아 소득세: 2026 FTB 세율표와 표준공제(싱글 $5,900, 공동·세대주 $11,800)를 단순화해 적용. 캘리포니아는 자영업세 1/2 연방 공제를 허용하지 않습니다.',
     inc5: '캘리포니아 LLC: 연 $800 세금 알림, 캘리포니아 총소득 $250,000 이상 시 LLC 수수료 구간.',
     inc6: '분기 기한: 2026년 Form 1040-ES 마감일 2026년 4월 15일, 6월 15일, 9월 15일, 2027년 1월 15일(2026 Q4), 4회 각 25% 균등. 캘리포니아 FTB 540-ES는 같은 기한에 30% / 40% / 0% / 30% 분할(4/15 30% · 6/15 40% · 9/15 납부 없음 · 1/15 30%).',
+    inc7: '선택 입력(W-4 스타일): W-2 급여, 이미 뗀 연방 소득세, 부양가족. W-2 급여는 $184,500 사회보장 상한을 1099 소득과 나눠 쓰고, 연방·캘리포니아 과세소득에 더해지며, 원천징수와 2026년 자녀 세액공제(17세 미만 1명당 $2,200)·기타 부양가족 세액공제(1명당 $500)와 함께 연방 잔여 세금을 낮춥니다.',
     exclTitle: '제외되는 항목 (별도 확인)',
-    excl1: '세액공제(자녀·교육·근로장려금 등), 항목별 공제, QBI 공제(§199A).',
-    excl2: '다른 소득·원천징수: W-2 급여, 투자, 연금 분배, 전년도 안전항 기준, 이미 낸 추정세.',
+    excl1: '자녀 세액공제·기타 부양가족 세액공제를 뺀 나머지 세액공제(교육·근로장려금·보육 등), 항목별 공제, QBI 공제(§199A).',
+    excl2: '다른 소득·원천징수: 투자·연금 소득, 전년도 안전항 기준, 이미 낸 추정세, W-2에서 뗀 캘리포니아 소득세.',
     excl3: '조약 원천징수 세율 계산, 비거주자(Form 1040-NR) 세금, S-Corp 선택·급여 최적화, 다른 주 세율 구간·지방세.',
     excl4: '추가 메디케어세(싱글 $200,000/부부 $250,000 초과 0.9%), 순투자소득세, 캘리포니아 개인 예외 공제, $1M 초과 1% 정신건강서비스 부가세, 페널티·이자.',
     excl5: '캘리포니아 LLC 첫 해 예외, 다른 과세연도에 납부하는 $800, 순이익이 아닌 캘리포니아 총소득 기준 LLC 수수료.',
@@ -1021,6 +1146,8 @@ const I18N = {
     srcRP: '— 2026 세율 구간, 표준공제 $16,100 / $32,200 / $24,150',
     srcSE: '— 순이익 92.35%, 합산 세율 15.3%',
     srcSSA: '— 메디케어에는 상한 없음',
+    srcSSACola: '— W-2 급여와 자영업 소득이 하나의 $184,500 상한을 나눠 씀',
+    srcCTC: '— 17세 미만 1명당 $2,200, 기타 부양가족 1명당 $500, $200,000 / $400,000 초과 시 $1,000당 $50 감액, 환급 최대 $1,700',
     srcES: '— 납부 기한, 25%씩 4회 균등 분할, 2027년 1월 15일 납부 규칙',
     src505: '— $1,000 기준, 90% / 100% / 110% 안전항',
     srcW8: '— 서명자, 지급인에게 제출(IRS 아님)',
@@ -1051,6 +1178,8 @@ const I18N = {
     faqA8: '일반적으로 원천징수와 세액공제 후 연방 세금이 $1,000 이상 나올 것으로 예상되면, 과소납부 가산세를 피하기 위해 추정세 납부가 필요합니다. 흔히 쓰는 안전 기준(safe harbor)은 당해 연도 세금의 90% 이상, 또는 전년도 세금의 100%(전년도 조정총소득이 $150,000 초과, 부부 별도 신고는 $75,000 초과이면 110%) 이상을 내는 것입니다. 캘리포니아는 540-ES에 별도 기준이 있습니다. 이 추정기는 안전 기준 금액·가산세·이자를 계산하지 않으니 IRS Publication 505와 FTB 540-ES 지침 또는 자격 있는 세무 전문가로 확인하세요.',
     faqQ9: 'W-9과 W-8BEN은 무엇이 다른가요?',
     faqA9: 'W-9은 미국인(시민·거주 외국인)이 지급자에게 납세자 식별번호를 알려 주는 양식입니다. W-8BEN은 미국 원천소득의 수익적 소유자인 외국인 개인이 지급자·원천징수 의무자에게 외국인 지위를 증명하는 양식으로, IRS에 제출하는 것이 아닙니다. 어느 양식이 맞는지는 플랫폼 소재지가 아니라 본인의 세법상 거주 지위로 정해집니다. 이 추정기는 조약 원천징수율이나 비거주자(1040-NR) 세금을 계산하지 않습니다.',
+    faqQ10: 'W-2 직장과 부양가족이 있으면 1099 적립액이 어떻게 달라지나요?',
+    faqA10: '소득 입력 단계의 “선택 입력: 본업(W-2) 급여·기납부 세액·부양가족”을 열어 입력하세요. W-2 급여는 1099 이익과 합쳐져 연방·캘리포니아 소득세 과세표준이 되고, 2026년 사회보장 상한 $184,500을 먼저 사용하므로 자영업 소득에는 남은 금액까지만 12.4%가 붙습니다(메디케어 2.9%는 상한 없음). 이미 뗀 연방 소득세(W-2 box 2)는 빼고 남은 차액만 적립하면 됩니다. 부양가족은 2026년 자녀 세액공제(17세 미만 1명당 $2,200)와 기타 부양가족 세액공제(1명당 $500)로 추정치를 낮추며, 두 공제 모두 수정 조정총소득이 $200,000(부부 공동 $400,000)을 넘으면 $1,000당 $50씩 줄어듭니다. 환급 불가 부분만 반영하고, 환급 가능한 추가 자녀 세액공제(자녀 1명당 최대 $1,700)는 참고용으로 보여 주되 빼지 않습니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았습니다. 이 항목을 비워 두면 입력 전과 같은 추정치가 나옵니다. 교육용 추정치이며 Schedule 8812와 자격 있는 세무 전문가로 확인하세요.',
     bundleTitle: '2026 프리랜서 세금 적립 팩 — 연방 + 캘리포니아 (영·한)',
     bundleDesc: '2026년 완성 세트: 오프라인 1099 적립 계산기, W-9 / W-8BEN 서류 체크리스트, 분기 납부 달력(연방 25% × 4 vs 캘리포니아 30% / 40% / 0% / 30%), Schedule C 경비 추적표, 인보이스 템플릿, 캘리포니아 LLC 설립 전 체크리스트 — 영어·한국어. 정가 $39 · 런칭가 $29.',
     bundleCta: 'Gumroad에서 받기 — 런칭가 $29',
@@ -1058,7 +1187,7 @@ const I18N = {
     bundlePending: '1회 구매 · 즉시 다운로드 · 정가 $39, 런칭가 $29',
     footerPrivacy: '입력값은 브라우저 안에만 머물며 업로드·전송되지 않습니다. 쿠키 없는 익명 페이지 조회와 버튼 클릭만 Umami로 집계하고, 소득 금액은 분석 이벤트에 포함되지 않습니다.',
     footerDisclaimer: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
-    footerData: '2026 과세연도 · 2026-12-16 최종 확인 · 데이터 버전 2026.1',
+    footerData: '2026 과세연도 · 2026-12-16 최종 확인 · 데이터 버전 2026.2',
     footerAffiliation: 'IRS 또는 캘리포니아 프랜차이즈 세무위원회(FTB)와 제휴하지 않았습니다.',
     footerToolsLead: 'Dongho Digital의 다른 무료 도구',
     footerToolsAeo: 'AEO 진단기',
@@ -1070,7 +1199,7 @@ const I18N = {
 const PROFILE_IDS = ['resident_1099', 'ca_llc', 'international'];
 const FILING_IDS = ['single', 'mfj', 'hoh'];
 const STATE_IDS = ['ca', 'none', 'other'];
-const FAQ_KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const FAQ_KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 /* =========================================================
    Utilities
@@ -1144,16 +1273,34 @@ function todayISO(now) {
    ========================================================= */
 function validFiling(status) { return FILING_IDS.indexOf(status) !== -1 ? status : 'single'; }
 
-function calcSE(netProfit) {
+/* Input guards for the optional W-4-style block. Anything unusable becomes 0
+   so an untouched (empty) optional block never changes the estimate. */
+function clampMoney(n) {
+  const v = Number(n);
+  if (!isFinite(v)) return 0;
+  return Math.min(100000000, Math.max(0, round2(v)));
+}
+function clampCount(n) {
+  const v = Number(n);
+  if (!isFinite(v)) return 0;
+  return Math.min(20, Math.max(0, Math.floor(v)));
+}
+
+function calcSE(netProfit, w2Wages) {
   const profit = Math.max(0, Number(netProfit) || 0);
+  const wages = Math.max(0, Number(w2Wages) || 0);
+  /* The 2026 Social Security wage base ($184,500) is shared by W-2 wages and
+     self-employment earnings, so only the unused remainder applies here. */
+  const ssBaseAvailable = Math.max(0, DATA.se.ssWageBase - wages);
   const netEarningsRaw = profit * DATA.se.netEarningsFactor;
   if (!(netEarningsRaw >= DATA.se.minNetEarnings)) {
     return {
       netProfit: round2(profit), netEarnings: round2(netEarningsRaw), ssBase: 0,
-      ssTax: 0, medicareTax: 0, total: 0, deductibleHalf: 0, capped: false, belowThreshold: true
+      ssTax: 0, medicareTax: 0, total: 0, deductibleHalf: 0, capped: false, belowThreshold: true,
+      w2Wages: round2(wages), ssBaseAvailable: round2(ssBaseAvailable)
     };
   }
-  const ssBase = Math.min(netEarningsRaw, DATA.se.ssWageBase);
+  const ssBase = Math.min(netEarningsRaw, ssBaseAvailable);
   const ssTax = ssBase * DATA.se.socialSecurityRate;
   const medicareTax = netEarningsRaw * DATA.se.medicareRate;
   const total = ssTax + medicareTax;
@@ -1165,8 +1312,10 @@ function calcSE(netProfit) {
     medicareTax: round2(medicareTax),
     total: round2(total),
     deductibleHalf: round2(total / 2),
-    capped: netEarningsRaw > DATA.se.ssWageBase,
-    belowThreshold: false
+    capped: netEarningsRaw > ssBaseAvailable,
+    belowThreshold: false,
+    w2Wages: round2(wages),
+    ssBaseAvailable: round2(ssBaseAvailable)
   };
 }
 
@@ -1193,17 +1342,20 @@ function marginalRate(taxableIncome, table) {
   return rate;
 }
 
-function calcFederalIncome(netProfit, filingStatus, seRes) {
+function calcFederalIncome(netProfit, filingStatus, seRes, opts) {
   const status = validFiling(filingStatus);
   const profit = Math.max(0, Number(netProfit) || 0);
-  const se = seRes || calcSE(profit);
-  const agi = Math.max(0, profit - se.deductibleHalf);
+  const w2 = Math.max(0, Number(opts && opts.w2Wages) || 0);
+  const se = seRes || calcSE(profit, w2);
+  const agi = Math.max(0, w2 + profit - se.deductibleHalf);
   const std = DATA.federal.standardDeduction[status];
   const taxable = Math.max(0, agi - std);
   const table = DATA.federal.brackets[status];
   const tax = bracketTax(taxable, table);
   return {
     filingStatus: status,
+    w2Wages: round2(w2),
+    totalIncome: round2(w2 + profit),
     agi: round2(agi),
     standardDeduction: std,
     taxableIncome: round2(taxable),
@@ -1212,25 +1364,66 @@ function calcFederalIncome(netProfit, filingStatus, seRes) {
   };
 }
 
-function calcStateTax(netProfit, filingStatus, stateCode, otherRate) {
+/* Child Tax Credit ($2,200 per child under 17 for 2026) and Credit for Other
+   Dependents ($500 each), reduced by $50 for each $1,000 of MAGI over
+   $200,000 single / $400,000 MFJ. Only the non-refundable part is applied to
+   the federal income tax here; the refundable Additional Child Tax Credit is
+   estimated for information only. Simplified from Schedule 8812. */
+function calcDependentCredits(opts) {
+  const o = opts || {};
+  const kids = clampCount(o.kidsUnder17);
+  const others = clampCount(o.otherDependents);
+  const status = validFiling(o.filingStatus);
+  const agi = Math.max(0, Number(o.agi) || 0);
+  const federalTax = Math.max(0, Number(o.federalTax) || 0);
+  const earnedIncome = Math.max(0, Number(o.earnedIncome) || 0);
+  const childBase = round2(kids * DATA.ctc.perChild);
+  const otherBase = round2(others * DATA.ctc.perOtherDependent);
+  const gross = round2(childBase + otherBase);
+  const threshold = DATA.ctc.phaseoutThreshold[status];
+  const over = Math.max(0, agi - threshold);
+  const steps = over > 0 ? Math.ceil(over / DATA.ctc.phaseoutStep) : 0;
+  const phaseout = round2(Math.min(gross, steps * DATA.ctc.phaseoutStep * DATA.ctc.phaseoutRate));
+  const allowed = round2(Math.max(0, gross - phaseout));
+  const nonrefundableApplied = round2(Math.min(allowed, federalTax));
+  const childAllowed = round2(Math.min(childBase, allowed));
+  const refundableCap = round2(kids * DATA.ctc.refundableMaxPerChild);
+  const earnedLimit = round2(Math.max(0, earnedIncome - DATA.ctc.earnedIncomeFloor) * DATA.ctc.actcRate);
+  const unused = round2(Math.max(0, allowed - nonrefundableApplied));
+  const refundableEstimate = kids > 0
+    ? round2(Math.min(refundableCap, earnedLimit, unused, childAllowed))
+    : 0;
+  return {
+    kids: kids, others: others,
+    childBase: childBase, otherBase: otherBase, gross: gross,
+    phaseoutThreshold: threshold, phaseoutSteps: steps, phaseout: phaseout,
+    allowed: allowed, nonrefundableApplied: nonrefundableApplied,
+    refundableCap: refundableCap, earnedLimit: earnedLimit,
+    refundableEstimate: refundableEstimate
+  };
+}
+
+function calcStateTax(netProfit, filingStatus, stateCode, otherRate, opts) {
   const status = validFiling(filingStatus);
   const profit = Math.max(0, Number(netProfit) || 0);
+  const w2 = Math.max(0, Number(opts && opts.w2Wages) || 0);
+  const combined = round2(profit + w2);
   const code = STATE_IDS.indexOf(stateCode) !== -1 ? stateCode : 'ca';
   if (code === 'none') {
-    return { code: 'none', standardDeduction: 0, taxableIncome: 0, tax: 0, marginalRate: 0 };
+    return { code: 'none', w2Wages: round2(w2), combinedIncome: combined, standardDeduction: 0, taxableIncome: 0, tax: 0, marginalRate: 0 };
   }
   if (code === 'other') {
     const rate = Math.min(20, Math.max(0, Number(otherRate) || 0));
     return {
-      code: 'other', rate: rate, standardDeduction: 0,
-      taxableIncome: round2(profit), tax: round2(profit * rate / 100), marginalRate: rate / 100
+      code: 'other', rate: rate, w2Wages: round2(w2), combinedIncome: combined, standardDeduction: 0,
+      taxableIncome: combined, tax: round2(combined * rate / 100), marginalRate: rate / 100
     };
   }
   const std = DATA.california.standardDeduction[status];
-  const taxable = Math.max(0, profit - std);
+  const taxable = Math.max(0, combined - std);
   const table = DATA.california.brackets[status];
   return {
-    code: 'ca', standardDeduction: std, taxableIncome: round2(taxable),
+    code: 'ca', w2Wages: round2(w2), combinedIncome: combined, standardDeduction: std, taxableIncome: round2(taxable),
     tax: bracketTax(taxable, table), marginalRate: marginalRate(taxable, table)
   };
 }
@@ -1288,9 +1481,13 @@ function splitInstallmentAmounts(base, pct) {
 
 /* Federal = self-employment tax + federal income tax (Form 1040-ES, 25% × 4).
    California = California income tax (FTB 540-ES, 30% / 40% / 0% / 30%).
-   Other states keep a single equal 4-way estimate across federal + state. */
-function calcQuarterlyInstallments(seTotal, federalTax, stateTax, stateCode) {
-  const fedBase = round2(Math.max(0, Number(seTotal) || 0) + Math.max(0, Number(federalTax) || 0));
+   Other states keep a single equal 4-way estimate across federal + state.
+   federalRemaining, when given, is the federal amount still owed after
+   credits and W-2 withholding (the W-4-style optional inputs). */
+function calcQuarterlyInstallments(seTotal, federalTax, stateTax, stateCode, federalRemaining) {
+  const fedBase = (federalRemaining == null)
+    ? round2(Math.max(0, Number(seTotal) || 0) + Math.max(0, Number(federalTax) || 0))
+    : round2(Math.max(0, Number(federalRemaining) || 0));
   const stBase = round2(Math.max(0, Number(stateTax) || 0));
   const isCA = stateCode === 'ca';
   const fedPct = DATA.installments.federal.pct;
@@ -1325,30 +1522,50 @@ function calculate(input) {
   if (profile === 'international') {
     return {
       profile: 'international', income: 0, filingStatus: filingStatus, stateCode: 'na',
-      se: null, federal: null, state: null, llc: null,
+      se: null, federal: null, state: null, llc: null, credits: null,
+      w2Wages: 0, fedWithheld: 0, kidsUnder17: 0, otherDependents: 0, w2Applied: false,
+      combinedIncome: 0, federalRemaining: 0,
       quarterlyBase: 0, totalAnnual: 0, perQuarter: 0, effectiveRate: 0, excluded: true,
       federalQuarterlyBase: 0, stateQuarterlyBase: 0, caSplit: false, quarterlyInstallments: []
     };
   }
   const stateCode = profile === 'ca_llc' ? 'ca' : (STATE_IDS.indexOf(src.state) !== -1 ? src.state : 'ca');
   const otherRate = Math.min(20, Math.max(0, Number(src.otherRate) || 0));
-  const se = calcSE(income);
-  const federal = calcFederalIncome(income, filingStatus, se);
-  const state = calcStateTax(income, filingStatus, stateCode, otherRate);
+  /* Optional W-4-style inputs — all default to 0, which reproduces the
+     original estimate exactly. */
+  const w2Wages = clampMoney(src.w2Wages);
+  const fedWithheld = clampMoney(src.fedWithheld);
+  const kidsUnder17 = clampCount(src.kidsUnder17);
+  const otherDependents = clampCount(src.otherDependents);
+  const w2Applied = (w2Wages + fedWithheld + kidsUnder17 + otherDependents) > 0;
+  const se = calcSE(income, w2Wages);
+  const federal = calcFederalIncome(income, filingStatus, se, { w2Wages: w2Wages });
+  const state = calcStateTax(income, filingStatus, stateCode, otherRate, { w2Wages: w2Wages });
+  const credits = calcDependentCredits({
+    kidsUnder17: kidsUnder17, otherDependents: otherDependents, filingStatus: filingStatus,
+    agi: federal.agi, federalTax: federal.tax, earnedIncome: w2Wages + se.netEarnings
+  });
+  const combinedIncome = round2(income + w2Wages);
+  const federalAfterCredit = round2(Math.max(0, federal.tax - credits.nonrefundableApplied));
+  const federalRemaining = round2(Math.max(0, se.total + federalAfterCredit - fedWithheld));
   const llc = profile === 'ca_llc'
-    ? { annualTax: DATA.llc.annualTax, fee: calcLlcFee(income), tier: llcFeeTier(income) }
+    ? { annualTax: DATA.llc.annualTax, fee: calcLlcFee(combinedIncome), tier: llcFeeTier(combinedIncome) }
     : null;
-  const inst = calcQuarterlyInstallments(se.total, federal.tax, state.tax, stateCode);
-  const quarterlyBase = round2(se.total + federal.tax + state.tax);
+  const inst = calcQuarterlyInstallments(se.total, federal.tax, state.tax, stateCode, federalRemaining);
+  const quarterlyBase = round2(inst.federalBase + state.tax);
   const totalAnnual = round2(quarterlyBase + (llc ? llc.annualTax : 0));
   const perQuarter = round2(quarterlyBase / 4);
   return {
     profile: profile, income: income, filingStatus: filingStatus, stateCode: stateCode,
     otherRate: otherRate, se: se, federal: federal, state: state, llc: llc,
+    w2Wages: w2Wages, fedWithheld: fedWithheld, kidsUnder17: kidsUnder17,
+    otherDependents: otherDependents, w2Applied: w2Applied,
+    credits: credits, combinedIncome: combinedIncome,
+    federalAfterCredit: federalAfterCredit, federalRemaining: federalRemaining,
     quarterlyBase: quarterlyBase, totalAnnual: totalAnnual, perQuarter: perQuarter,
     federalQuarterlyBase: inst.federalBase, stateQuarterlyBase: inst.stateBase,
     caSplit: inst.split, quarterlyInstallments: inst.rows,
-    effectiveRate: income > 0 ? totalAnnual / income : 0, excluded: false
+    effectiveRate: combinedIncome > 0 ? totalAnnual / combinedIncome : 0, excluded: false
   };
 }
 
@@ -1366,10 +1583,13 @@ function track(name, data) {
 }
 function analyticsPayloadFor(result) {
   if (!result) return { profile: 'unknown', tier: 'na' };
-  return {
+  const payload = {
     profile: result.profile === 'ca_llc' ? 'ca_llc' : (result.profile === 'international' ? 'international' : 'resident_1099'),
     tier: result.profile === 'international' ? 'na' : tierForIncome(result.income)
   };
+  /* Only a yes/no flag — never the wage, withholding or dependent counts. */
+  if (result.w2Applied) payload.w4 = 'yes';
+  return payload;
 }
 
 /* =========================================================
@@ -1385,6 +1605,10 @@ const state = {
   filingStatus: 'single',
   stateCode: 'ca',
   otherRate: 5,
+  w2Wages: 0,
+  fedWithheld: 0,
+  kidsUnder17: 0,
+  otherDependents: 0,
   result: null
 };
 
@@ -1486,9 +1710,38 @@ function parseMoney(raw) {
   if (s === '' || !/^\d+(\.\d+)?$/.test(s)) return NaN;
   return Number(s);
 }
+/* The optional W-4-style block is empty by default; blank means 0. */
+function parseOptionalMoney(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (s === '') return 0;
+  return parseMoney(s);
+}
+function parseOptionalCount(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (s === '') return 0;
+  if (!/^\d+$/.test(s)) return NaN;
+  const n = Number(s);
+  return n <= 20 ? n : NaN;
+}
+function readW4Inputs() {
+  const bad = [];
+  const w2 = parseOptionalMoney($('#w2-wages') ? $('#w2-wages').value : '');
+  if (!isFinite(w2) || isNaN(w2) || w2 < 0 || w2 > 100000000) bad.push('w2-wages');
+  const wh = parseOptionalMoney($('#fed-withheld') ? $('#fed-withheld').value : '');
+  if (!isFinite(wh) || isNaN(wh) || wh < 0 || wh > 100000000) bad.push('fed-withheld');
+  const kids = parseOptionalCount($('#kids-u17') ? $('#kids-u17').value : '');
+  if (isNaN(kids)) bad.push('kids-u17');
+  const others = parseOptionalCount($('#other-deps') ? $('#other-deps').value : '');
+  if (isNaN(others)) bad.push('other-deps');
+  return {
+    ok: bad.length === 0, bad: bad,
+    w2Wages: w2 || 0, fedWithheld: wh || 0,
+    kidsUnder17: kids || 0, otherDependents: others || 0
+  };
+}
 
 function clearErrors() {
-  ['#err-profile', '#err-income', '#err-rate'].forEach(function (sel) {
+  ['#err-profile', '#err-income', '#err-rate', '#err-w4'].forEach(function (sel) {
     const el = $(sel);
     if (el) el.textContent = '';
   });
@@ -1539,9 +1792,24 @@ function computeFromInputs() {
   state.filingStatus = FILING_IDS.indexOf(filing) !== -1 ? filing : 'single';
   state.stateCode = stateCode;
   state.otherRate = otherRate;
+  const w4 = readW4Inputs();
+  if (!w4.ok) {
+    const box = $('#w4-details');
+    if (box) box.open = true;
+    const e = $('#err-w4'); if (e) e.textContent = t('errW4');
+    const firstBad = w4.bad.length ? $('#' + w4.bad[0]) : null;
+    if (firstBad) firstBad.focus();
+    return;
+  }
+  state.w2Wages = w4.w2Wages;
+  state.fedWithheld = w4.fedWithheld;
+  state.kidsUnder17 = w4.kidsUnder17;
+  state.otherDependents = w4.otherDependents;
   state.result = calculate({
     profile: state.profile, income: income, filingStatus: state.filingStatus,
-    state: stateCode, otherRate: otherRate
+    state: stateCode, otherRate: otherRate,
+    w2Wages: state.w2Wages, fedWithheld: state.fedWithheld,
+    kidsUnder17: state.kidsUnder17, otherDependents: state.otherDependents
   });
   renderResults();
   setStep(3);
@@ -1609,6 +1877,27 @@ function renderEstimate(r) {
     html += '<p>' + esc(t('stateOtherText', { rate: String(st.rate), amount: fmtUSD(st.tax) })) + '</p>';
   }
   html += '</div>';
+
+  /* Optional W-4-style inputs: W-2 wages, withholding, dependents */
+  if (r.w2Applied && r.credits) {
+    const cr = r.credits;
+    html += '<div class="card wide" id="card-w4"><h3>' + esc(t('w4CardTitle')) + ' <span class="badge ok">W-4</span></h3><table class="rows"><tbody>';
+    if (r.w2Wages > 0) html += resultRow(t('w4RowW2'), fmtUSD(r.w2Wages));
+    html += resultRow(t('w4RowCombined'), fmtUSD(r.combinedIncome));
+    if (r.w2Wages > 0) html += resultRow(t('w4RowSSBase'), fmtUSD(se.ssBaseAvailable));
+    if (cr.kids > 0) html += resultRow(t('w4RowChildCredit', { n: cr.kids }), fmtUSD(cr.childBase));
+    if (cr.others > 0) html += resultRow(t('w4RowOtherCredit', { n: cr.others }), fmtUSD(cr.otherBase));
+    if (cr.phaseout > 0) html += resultRow(t('w4RowPhaseout', { limit: fmtUSD(cr.phaseoutThreshold) }), '-' + fmtUSD(cr.phaseout));
+    if (cr.gross > 0) html += resultRow(t('w4RowCreditApplied'), fmtUSD(cr.nonrefundableApplied));
+    if (cr.refundableEstimate > 0) html += resultRow(t('w4RowRefundable'), fmtUSD(cr.refundableEstimate));
+    if (r.fedWithheld > 0) html += resultRow(t('w4RowWithheld'), '-' + fmtUSD(r.fedWithheld));
+    html += resultRow(t('w4RowFederalDue'), fmtUSD(r.federalRemaining), 'total');
+    html += '</tbody></table>';
+    if (r.w2Wages > 0) html += '<p class="note" id="note-w4-ss">' + esc(t('w4NoteSS', { left: fmtUSD(se.ssBaseAvailable), total: fmtUSD(DATA.se.ssWageBase) })) + '</p>';
+    if (cr.refundableEstimate > 0) html += '<p class="note" id="note-w4-refundable">' + esc(t('w4NoteRefund')) + '</p>';
+    if (r.stateCode === 'ca') html += '<p class="note" id="note-w4-ca">' + esc(t('w4NoteCA')) + '</p>';
+    html += '<p class="note" id="note-w4">' + esc(t('w4CardNote')) + '</p></div>';
+  }
 
   /* CA LLC */
   if (r.llc) {
@@ -1733,6 +2022,11 @@ function init() {
     const first = document.querySelector('input[name="profile"][value="resident_1099"]');
     if (first) first.checked = true;
     state.profile = 'resident_1099';
+    state.w2Wages = 0; state.fedWithheld = 0; state.kidsUnder17 = 0; state.otherDependents = 0;
+    ['#w2-wages', '#fed-withheld', '#kids-u17', '#other-deps'].forEach(function (sel) {
+      const el = $(sel); if (el) el.value = '';
+    });
+    const w4box = $('#w4-details'); if (w4box) w4box.open = false;
     const st = $('#state'); if (st) { st.disabled = false; st.value = 'ca'; }
     clearErrors();
     setStep(1);
@@ -1766,6 +2060,9 @@ window.CreatorTaxHub = {
   calcSE: calcSE,
   calcFederalIncome: calcFederalIncome,
   calcStateTax: calcStateTax,
+  calcDependentCredits: calcDependentCredits,
+  clampCount: clampCount,
+  clampMoney: clampMoney,
   calcLlcFee: calcLlcFee,
   llcFeeTier: llcFeeTier,
   bracketTax: bracketTax,
