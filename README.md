@@ -22,7 +22,7 @@ Static, single-file, browser-only estimator for US freelancers, California LLC o
    - Federal income tax: 2026 brackets + standard deduction after the deductible half of SE tax.
    - California income tax: 2026 FTB brackets + standard deduction (simplified; CA disallows the half-SE-tax deduction).
    - California LLC $800 annual tax (due April 15) and LLC fee tier.
-   - Quarterly set-aside: equal installments with the 2026 Form 1040-ES dates — **Apr 15, Jun 15, Sep 15, 2026 and Jan 15, 2027 (2026 Q4)** — with next/past status.
+   - Quarterly set-aside: federal Form 1040-ES in four equal 25% installments — **Apr 15, Jun 15, Sep 15, 2026 and Jan 15, 2027 (2026 Q4)** — with next/past status. When state is California, the schedule splits **Federal 25% / 25% / 25% / 25%** and **California FTB 540-ES 30% / 40% / 0% / 30%** per quarter (Apr 15 · Jun 15 · Sep 15 · Jan 15) and highlights the June 40% / September 0% trap.
 4. **Prominent YMYL disclaimer** at the top, in the results, and in the footer.
 5. **Privacy**: every calculation runs in the browser. No input is uploaded or sent. Umami counts anonymous, cookieless page views and button clicks only.
 6. **SEO/AEO**: `WebApplication` + `FAQPage` JSON-LD (matching visible EN FAQ copy), `robots.txt` (allows AI crawlers + Bingbot), `sitemap.xml` (hreflang en/ko), `llms.txt`, OG/Twitter meta.
@@ -44,7 +44,8 @@ All figures live in the `DATA` object at the top of the script in `index.html`. 
 | California brackets | 1–12.3%, thresholds in `DATA.california.brackets` | https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf |
 | California LLC annual tax | $800, due April 15 (calendar-year LLCs; first year: 15th day of the 4th month after SOS registration; FTB 3522) | https://www.ftb.ca.gov/forms/2026/2026-3522.pdf |
 | California LLC fee | $900 at $250,000–$499,999; $2,500 at $500,000–$999,999; $6,000 at $1M–$4,999,999; $11,790 at $5M+; estimated fee due 15th day of the 6th month (June 15) via FTB 3536 | https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html |
-| Form 1040-ES due dates | Apr 15, Jun 15, Sep 15, 2026; Jan 15, 2027 | https://www.irs.gov/pub/irs-pdf/f1040es.pdf |
+| Form 1040-ES due dates | Apr 15, Jun 15, Sep 15, 2026; Jan 15, 2027 · four equal 25% installments | https://www.irs.gov/pub/irs-pdf/f1040es.pdf |
+| California FTB 540-ES installments | 30% Apr 15 · 40% Jun 15 · 0% Sep 15 · 30% Jan 15 (same four dates as federal); $500 threshold | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html · https://www.ftb.ca.gov/pay/estimated-tax-payments.html |
 | Estimated tax safe harbor | Owe ≥ $1,000 → generally required; 90% of current year or 100% of prior year (110% if prior AGI > $150,000) | https://www.irs.gov/publications/p505 |
 | Form W-8BEN boundary | Foreign individual → withholding agent/payer, before payment; not sent to IRS; U.S. persons use W-9; entities W-8BEN-E; missing form → possible 30% withholding | https://www.irs.gov/forms-pubs/about-form-w-8-ben · https://www.irs.gov/instructions/iw8ben |
 | CA half-SE-tax deduction | Not allowed in California | https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html |
@@ -74,4 +75,4 @@ When any rate, cap, threshold, due date, or form rule changes:
 /workspace/.tools/node/bin/node tests/run-tests.mjs
 ```
 
-The suite loads the shipped `index.html` in jsdom and verifies: the tax engine math and edge cases (SS cap $184,500, $400 SE threshold, 2026 brackets, CA brackets, CA $800 LLC, LLC fee tiers, $250,000 boundary), quarterly dates including 2026 Q4 Jan 15, 2027, W-8BEN boundary and excluded-scope copy, disclaimers, JSON-LD validity (`WebApplication` + `FAQPage` and FAQ parity with visible copy), `robots.txt`/`sitemap.xml`/`llms.txt`, Umami script and no-PII event payloads, EN/KO dictionary parity and language switching, theme toggle, multi-step UI flow, input validation, privacy (no network calls), and CTA placeholder links.
+The suite loads the shipped `index.html` in jsdom and verifies: the tax engine math and edge cases (SS cap $184,500, $400 SE threshold, 2026 brackets, CA brackets, CA $800 LLC, LLC fee tiers, $250,000 boundary), quarterly dates including 2026 Q4 Jan 15, 2027, the California FTB 540-ES 30% / 40% / 0% / 30% installment split (Sep 15 CA = $0, Jun 15 CA = 40%, sum = 100%, per-quarter federal + CA totals) and its EN/KO rendering (including the June 40% / Sep 0% trap note), W-8BEN boundary and excluded-scope copy, disclaimers, JSON-LD validity (`WebApplication` + `FAQPage` and FAQ parity with visible copy), `robots.txt`/`sitemap.xml`/`llms.txt`, Umami script and no-PII event payloads, EN/KO dictionary parity and language switching, theme toggle, multi-step UI flow, input validation, privacy (no network calls), and CTA placeholder links.

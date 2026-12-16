@@ -24,6 +24,7 @@
  *  12. Umami script, custom events, and no-PII payloads
  *  13. Privacy (no network calls), zero external dependencies, accessibility wiring
  *  14. CTA placeholder links
+ *  15. California FTB 540-ES 30% / 40% / 0% / 30% installment split math and EN/KO rendering
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -477,7 +478,7 @@ ok($$('#card-quarterly .due-item.past').length === 3, 'three 2026 deadlines are 
 ok($$('#card-quarterly .due-item.next').length === 1, 'one deadline marked next');
 ok($('#card-quarterly .due-item.next').getAttribute('data-due') === 'Q4', 'next deadline is Q4');
 ok($('#card-quarterly .due-item.next').textContent.indexOf('Jan 15, 2027') !== -1, 'Q4 row shows Jan 15, 2027');
-ok($('#card-quarterly').textContent.indexOf('$7,704') !== -1, 'quarterly rows show the per-quarter amount');
+ok($('#card-quarterly').textContent.indexOf('$7,957') !== -1 && $('#card-quarterly').textContent.indexOf('$8,464') !== -1 && $('#card-quarterly').textContent.indexOf('$6,436') !== -1, 'CA quarterly rows show the split quarter totals ($7,957 / $8,464 / $6,436 / $7,957)');
 ok($('#card-quarterly').textContent.indexOf('90%') !== -1 && $('#card-quarterly').textContent.indexOf('Jan 15, 2027') !== -1, 'quarterly card carries safe harbor and Jan 15, 2027 notes');
 ok($('#result-disclaimer').textContent.indexOf('not tax, legal, or CPA advice') !== -1, 'results carry the YMYL disclaimer');
 ok($('#result-disclaimer').textContent.indexOf('no tax savings guaranteed') !== -1, 'results carry the no-savings-guarantee disclaimer');
@@ -813,6 +814,146 @@ eq(cta2.getAttribute('href'), 'https://payhip.com/odongho', 'secondary CTA point
 eq(cta2.getAttribute('data-pending'), 'true', 'Payhip CTA marked pending placeholder');
 ok($('#bundle').textContent.indexOf('$29') !== -1 && $('#bundle').textContent.indexOf('$39') !== -1, 'bundle section shows planned $29/$39 pricing');
 ok($('#bundle').textContent.indexOf('Placeholder link') !== -1, 'bundle section labels the placeholder link');
+
+/* =========================================================
+   15. California FTB 540-ES 30% / 40% / 0% / 30% installment split
+   ========================================================= */
+eq(JSON.stringify(H.DATA.installments.federal.pct), JSON.stringify([0.25, 0.25, 0.25, 0.25]), 'federal 1040-ES split is 25% × 4');
+eq(JSON.stringify(H.DATA.installments.california.pct), JSON.stringify([0.3, 0.4, 0, 0.3]), 'California FTB 540-ES split is 30% / 40% / 0% / 30%');
+near(H.DATA.installments.federal.pct.reduce(function (a, b) { return a + b; }, 0), 1, 'federal installment split sums to 100%');
+near(H.DATA.installments.california.pct.reduce(function (a, b) { return a + b; }, 0), 1, 'California installment split sums to 100%');
+eq(H.DATA.installments.california.threshold, 500, 'CA estimated tax threshold is $500');
+ok(H.DATA.sources.ftb540es.indexOf('ftb.ca.gov') !== -1, 'FTB 540-ES official source URL is recorded in DATA.sources');
+
+const caRes = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'ca' });
+eq(caRes.caSplit, true, 'state CA sets caSplit true');
+near(caRes.federalQuarterlyBase, r2(caRes.se.total + caRes.federal.tax), 'federal quarterly base = SE tax + federal income tax');
+eq(caRes.stateQuarterlyBase, caRes.state.tax, 'CA quarterly base = California income tax');
+eq(caRes.quarterlyInstallments.length, 4, 'CA schedule has four installments');
+near(caRes.quarterlyInstallments[0].statePct, 0.30, 'Apr 15 (Q1) CA share is 30%');
+near(caRes.quarterlyInstallments[1].statePct, 0.40, 'Jun 15 (Q2) CA share is 40%');
+eq(caRes.quarterlyInstallments[2].statePct, 0, 'Sep 15 (Q3) CA share is 0%');
+near(caRes.quarterlyInstallments[3].statePct, 0.30, 'Jan 15 (Q4) CA share is 30%');
+eq(caRes.quarterlyInstallments[2].stateAmount, 0, 'Sep 15 CA installment is $0');
+near(caRes.quarterlyInstallments[0].stateAmount, r2(caRes.state.tax * 0.30), 'Apr 15 CA installment = 30% of CA tax', 0.011);
+near(caRes.quarterlyInstallments[1].stateAmount, r2(caRes.state.tax * 0.40), 'Jun 15 CA installment = 40% of CA tax', 0.011);
+near(caRes.quarterlyInstallments[3].stateAmount, r2(caRes.state.tax * 0.30), 'Jan 15 CA installment = 30% of CA tax', 0.011);
+caRes.quarterlyInstallments.forEach(function (row) { near(row.federalPct, 0.25, row.id + ' federal share is 25%'); });
+[0, 1, 2, 3].forEach(function (i) {
+  near(caRes.quarterlyInstallments[i].federalAmount, r2(caRes.federalQuarterlyBase * 0.25), caRes.quarterlyInstallments[i].id + ' federal installment = 25% of federal base', 0.02);
+});
+caRes.quarterlyInstallments.forEach(function (row) {
+  near(row.total, r2(row.federalAmount + row.stateAmount), row.id + ' quarter total = federal + California');
+});
+near(r2(caRes.quarterlyInstallments.reduce(function (a, row) { return a + row.total; }, 0)), caRes.quarterlyBase, 'four quarterly totals sum to the quarterly base', 0.011);
+near(caRes.quarterlyInstallments[1].total, r2(caRes.quarterlyInstallments[0].federalAmount + caRes.state.tax * 0.40), 'Jun 15 total = 25% federal + 40% CA', 0.02);
+ok(caRes.quarterlyInstallments[1].total > caRes.quarterlyInstallments[2].total, 'Jun 15 total is larger than Sep 15 (CA 40% vs 0%)');
+near(caRes.quarterlyInstallments[2].total, caRes.quarterlyInstallments[2].federalAmount, 'Sep 15 total is the federal installment only');
+ok(caRes.quarterlyInstallments[0].stateAmount * 2 + caRes.quarterlyInstallments[1].stateAmount === caRes.state.tax || Math.abs((caRes.quarterlyInstallments[0].stateAmount * 2 + caRes.quarterlyInstallments[1].stateAmount) - caRes.state.tax) <= 0.011, 'CA 30% + 40% + 0% + 30% adds back to the CA tax');
+
+const instDirect = H.calcQuarterlyInstallments(14129.55, 11615.75, 5068.86, 'ca');
+eq(instDirect.split, true, 'calcQuarterlyInstallments returns split=true for ca');
+eq(instDirect.rows[2].stateAmount, 0, 'calcQuarterlyInstallments: Sep 15 CA = $0');
+near(r2(instDirect.rows.reduce(function (a, row) { return a + row.total; }, 0)), r2(14129.55 + 11615.75 + 5068.86), 'calcQuarterlyInstallments totals add to federal base + CA base');
+
+/* sweep: cents reconcile for every income/filing status */
+let caMathBad = 0;
+[0, 1000, 25000, 50000, 100000, 199800, 300000, 750000].forEach(function (inc) {
+  ['single', 'mfj', 'hoh'].forEach(function (fs) {
+    const res = H.calculate({ profile: 'resident_1099', income: inc, filingStatus: fs, state: 'ca' });
+    const rows = res.quarterlyInstallments;
+    if (!res.caSplit || rows.length !== 4) caMathBad++;
+    if (rows[2].stateAmount !== 0 || rows[2].statePct !== 0) caMathBad++;
+    const caSum = r2(rows.reduce(function (a, x) { return a + x.stateAmount; }, 0));
+    const fedSum = r2(rows.reduce(function (a, x) { return a + x.federalAmount; }, 0));
+    const totSum = r2(rows.reduce(function (a, x) { return a + x.total; }, 0));
+    if (Math.abs(caSum - res.state.tax) > 0.011) caMathBad++;
+    if (Math.abs(fedSum - res.federalQuarterlyBase) > 0.011) caMathBad++;
+    if (Math.abs(totSum - res.quarterlyBase) > 0.011) caMathBad++;
+    rows.forEach(function (x) { if (Math.abs(x.total - r2(x.federalAmount + x.stateAmount)) > 0.011) caMathBad++; });
+  });
+});
+eq(caMathBad, 0, 'CA split sweep: Sep CA = $0, CA rows sum to CA tax, federal rows sum to federal base, totals sum to quarterly base');
+
+/* CA LLC profile also uses the CA split */
+const llcCa = H.calculate({ profile: 'ca_llc', income: 300000, filingStatus: 'single' });
+eq(llcCa.caSplit, true, 'CA LLC profile uses the CA split');
+eq(llcCa.quarterlyInstallments[2].stateAmount, 0, 'CA LLC Sep 15 CA installment is $0');
+near(r2(llcCa.quarterlyInstallments.reduce(function (a, x) { return a + x.total; }, 0)), llcCa.quarterlyBase, 'CA LLC quarterly totals sum to the quarterly base (excluding the $800)');
+
+/* non-CA states keep the equal 4-way estimate without a CA split */
+const noneRes = H.calculate({ profile: 'resident_1099', income: 100000, filingStatus: 'single', state: 'none' });
+eq(noneRes.caSplit, false, 'state none does not use the CA split');
+ok(noneRes.quarterlyInstallments.every(function (x) { return x.stateAmount === null && x.statePct === null; }), 'non-CA rows carry no California split fields');
+near(r2(noneRes.quarterlyInstallments.reduce(function (a, x) { return a + x.total; }, 0)), noneRes.quarterlyBase, 'non-CA equal rows sum to the quarterly base');
+const otherRes15 = H.calculate({ profile: 'resident_1099', income: 60000, filingStatus: 'single', state: 'other', otherRate: 7 });
+eq(otherRes15.caSplit, false, 'other state does not use the CA split');
+
+/* EN rendering: CA $100k single */
+ensureStep1();
+click($('#btn-to-step2'));
+setRaw($('#income'), '100000');
+setRaw($('#state'), 'ca');
+setRaw($('#filing'), 'single');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'CA split flow reaches results');
+ok($('#card-quarterly h3').textContent.indexOf('California 540-ES') !== -1, 'CA quarterly card title names Federal 1040-ES vs California 540-ES');
+ok($('#res-per-quarter').textContent.indexOf('$7,704') !== -1, 'CA average quarterly stat shows $7,704');
+ok($('#res-per-quarter').parentNode.textContent.indexOf('CA split') !== -1, 'CA quarterly stat carries the CA split sub-label');
+const caCard = $('#card-quarterly');
+ok(caCard.textContent.indexOf('June 40% / September 0% trap') !== -1, 'CA card renders the June 40% / Sep 0% trap heading');
+ok(caCard.textContent.indexOf('30% on April 15') !== -1 && caCard.textContent.indexOf('40% on June 15') !== -1 && caCard.textContent.indexOf('0% on September 15') !== -1, 'CA card states the 30 / 40 / 0 / 30 rule');
+ok(caCard.textContent.indexOf('FTB 540-ES') !== -1 && caCard.textContent.indexOf('Form 1040-ES') !== -1, 'CA card cites both Form 1040-ES and FTB 540-ES');
+ok(caCard.textContent.indexOf('70%') !== -1, 'CA trap note mentions 70% due by June 15');
+ok(caCard.textContent.indexOf('self-employment tax + federal income tax') !== -1, 'CA card explains the federal share basis');
+const caRows = $$('#card-quarterly .due-item');
+eq(caRows.length, 4, 'CA schedule renders four due items');
+eq($$('#card-quarterly .due-item .split').length, 4, 'each CA due item shows a federal/California split');
+ok(caRows[0].querySelector('[data-share="federal"]').textContent.indexOf('25%') !== -1 && caRows[0].querySelector('[data-share="federal"]').textContent.indexOf(H.fmtUSD(caRes.quarterlyInstallments[0].federalAmount)) !== -1, 'Q1 federal row shows 25% and amount');
+ok(caRows[0].querySelector('[data-share="california"]').textContent.indexOf('30%') !== -1 && caRows[0].querySelector('[data-share="california"]').textContent.indexOf(H.fmtUSD(caRes.quarterlyInstallments[0].stateAmount)) !== -1, 'Q1 CA row shows 30% and amount');
+ok(caRows[1].querySelector('[data-share="california"]').textContent.indexOf('40%') !== -1 && caRows[1].querySelector('[data-share="california"]').textContent.indexOf(H.fmtUSD(caRes.quarterlyInstallments[1].stateAmount)) !== -1, 'Q2 CA row shows 40% and amount');
+ok(caRows[2].querySelector('[data-share="california"]').textContent.indexOf('0%') !== -1 && caRows[2].querySelector('[data-share="california"]').textContent.indexOf('$0') !== -1, 'Q3 CA row shows 0% and $0');
+ok(caRows[2].textContent.indexOf('No California payment due') !== -1, 'Q3 row says no California payment due');
+ok(caRows[2].querySelector('[data-role="quarter-total"]').textContent === H.fmtUSD(caRes.quarterlyInstallments[2].federalAmount), 'Q3 quarter total equals the federal installment only');
+[0, 1, 2, 3].forEach(function (i) {
+  eq(caRows[i].querySelector('[data-role="quarter-total"]').textContent, H.fmtUSD(caRes.quarterlyInstallments[i].total), caRows[i].getAttribute('data-due') + ' quarter total matches the engine (federal + CA)');
+});
+ok(caRows[1].textContent.indexOf('$8,464') !== -1 && caRows[1].textContent.indexOf('$2,028') !== -1 && caRows[1].textContent.indexOf('$6,436') !== -1, 'Q2 (Jun 15) renders federal $6,436 + CA $2,028 = $8,464');
+ok(caRows[2].textContent.indexOf('$6,436') !== -1 && caRows[2].textContent.indexOf('$0') !== -1, 'Q3 (Sep 15) renders federal $6,436 + CA $0');
+
+/* KO rendering of the CA split */
+H.setLang('ko');
+const koCard = $('#card-quarterly');
+ok(koCard.textContent.indexOf('연방 (IRS 1040-ES)') !== -1 && koCard.textContent.indexOf('캘리포니아 (FTB 540-ES)') !== -1, 'KO rendering shows the federal and California split labels');
+ok(koCard.textContent.indexOf('6월 40% / 9월 0% 함정') !== -1, 'KO rendering shows the June 40% / Sep 0% trap heading');
+ok(koCard.textContent.indexOf('30% / 40% / 0% / 30%') !== -1, 'KO rendering shows the 30 / 40 / 0 / 30 rule');
+ok(koCard.textContent.indexOf('캘리포니아 납부액 없음') !== -1, 'KO Q3 row says no California payment due');
+ok($('#card-quarterly .due-item.next').textContent.indexOf('1월 15일') !== -1, 'KO due date renders in Korean (1월 15일)');
+ok($('#card-quarterly').textContent.indexOf('Quarter total') === -1 && $('#card-quarterly').textContent.indexOf('California (FTB 540-ES)') === -1, 'KO rendering is not left in English for the new labels');
+ok($('#card-quarterly').textContent.indexOf('분기 합계') !== -1 && $('#card-quarterly').textContent.indexOf('40%') !== -1, 'KO rendering carries 분기 합계 and 40%');
+H.setLang('en');
+ok($('#card-quarterly').textContent.indexOf('June 40% / September 0% trap') !== -1, 'switching back to EN restores the English split card');
+
+/* non-CA flow hides the CA split and trap */
+ensureStep1();
+click($('#btn-to-step2'));
+setRaw($('#income'), '50000');
+setRaw($('#state'), 'none');
+click($('#btn-calculate'));
+eq($$('#card-quarterly .split').length, 0, 'non-CA state renders no federal/CA split rows');
+eq($('#ca-trap'), null, 'non-CA state hides the CA trap note');
+ok($('#card-quarterly').textContent.indexOf('June 40% / September 0% trap') === -1, 'non-CA state has no CA trap copy');
+ok($('#res-per-quarter').parentNode.textContent.indexOf('CA split') === -1, 'non-CA state keeps the standard quarterly label');
+const noneRes2 = H.calculate({ profile: 'resident_1099', income: 50000, filingStatus: 'single', state: 'none' });
+ok($('#card-quarterly .due-item').textContent.indexOf(H.fmtUSD(noneRes2.perQuarter)) !== -1, 'non-CA quarterly row shows the equal per-quarter amount');
+
+/* FAQ, README, llms.txt and source links cover the CA split */
+ok(H.I18N.en.faqA2.indexOf('30%') !== -1 && H.I18N.en.faqA2.indexOf('40%') !== -1 && H.I18N.en.faqA2.indexOf('0%') !== -1, 'EN FAQ answer explains the CA 30 / 40 / 0 / 30 split');
+ok(H.I18N.ko.faqA2.indexOf('30%') !== -1 && H.I18N.ko.faqA2.indexOf('40%') !== -1 && H.I18N.ko.faqA2.indexOf('0%') !== -1, 'KO FAQ answer explains the CA 30 / 40 / 0 / 30 split');
+ok(readme.indexOf('540-ES') !== -1 && readme.indexOf('30%') !== -1, 'README documents the CA 540-ES split');
+ok(llmsTxt.indexOf('540-ES') !== -1 && llmsTxt.indexOf('30% / 40% / 0% / 30%') !== -1, 'llms.txt documents the CA 540-ES split');
+ok(html.indexOf('2026-540-es-instructions.html') !== -1, 'page links the official FTB 540-ES instructions');
+ok(html.indexOf('30% / 40% / 0% / 30%') !== -1, 'page copy includes the 30 / 40 / 0 / 30 split text');
 
 /* =========================================================
    Done

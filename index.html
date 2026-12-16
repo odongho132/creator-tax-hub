@@ -31,7 +31,7 @@
       "name": "Creator Tax Hub — 1099 Tax Set-Aside Calculator 2026",
       "alternateName": "1099 세금 적립 계산기 2026",
       "url": "https://odongho132.github.io/creator-tax-hub/",
-      "description": "Free browser-only 2026 estimator for US freelancers, California LLC owners and international creators: self-employment tax (92.35% × 15.3%, Social Security wage base $184,500), federal income tax, California income tax, the California LLC $800 annual tax, W-8BEN boundary notes, and 1040-ES quarterly due dates including 2026 Q4 on January 15, 2027. Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.",
+      "description": "Free browser-only 2026 estimator for US freelancers, California LLC owners and international creators: self-employment tax (92.35% × 15.3%, Social Security wage base $184,500), federal income tax, California income tax, the California LLC $800 annual tax, W-8BEN boundary notes, and 1040-ES quarterly due dates including 2026 Q4 on January 15, 2027. When state is California, the quarterly schedule shows federal 25% × 4 and California FTB 540-ES 30% / 40% / 0% / 30% separately (June 40%, September 0%). Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Tax calculator",
       "operatingSystem": "Any",
@@ -44,6 +44,7 @@
         "California income tax estimate with FTB 2026 rate schedules and standard deduction",
         "California LLC $800 annual tax reminder and $250,000+ LLC fee tiers",
         "1040-ES quarterly due dates including 2026 Q4 due January 15, 2027",
+        "California FTB 540-ES 30% / 40% / 0% / 30% quarterly installment split shown separately from the federal 25% × 4 schedule when state is California",
         "W-8BEN boundary guidance for international creators (treaty rates not calculated)",
         "Runs entirely in the browser; no upload, no account"
       ],
@@ -76,7 +77,7 @@
           "name": "When are the 2026 quarterly estimated tax payments due?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For the 2026 tax year, Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. You can skip the January 15, 2027 payment if you file your 2026 return by February 1, 2027 and pay the balance due."
+            "text": "For the 2026 tax year, federal Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027, in four equal 25% installments. California FTB 540-ES uses the same four dates but a different split: 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15 — no California payment is due September 15, and 70% is due by June 15. You can skip the January 15, 2027 federal payment if you file your 2026 return by February 1, 2027 and pay the balance due."
           }
         },
         {
@@ -217,11 +218,23 @@ input[type="text"]:focus,input[type="number"]:focus,select:focus{border-color:va
 .badge.ok{background:var(--ok-bg);color:var(--ok-text)}
 .badge.warn{background:var(--warn-bg);color:var(--warn-text)}
 .due-list{list-style:none;margin:0;padding:0}
-.due-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.due-item{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
 .due-item:last-child{border-bottom:0}
+.due-item .due-main{flex:1 1 200px;min-width:0}
 .due-item .q{font-weight:700}
 .due-item .d{color:var(--muted);font-size:.83rem}
 .due-item .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-item .amt-wrap{text-align:right}
+.due-item .amt-cap{display:block;font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.due-item .split{flex-basis:100%;margin:2px 0 0;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;display:grid;gap:4px;font-size:.84rem}
+.due-item.next .split{background:var(--surface)}
+.due-item .split-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.due-item .split-name{color:var(--muted)}
+.due-item .split-val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-item .split-row.zero .split-val{font-weight:600;color:var(--muted)}
+.due-item .split-note{font-size:.78rem;color:var(--muted);margin:0}
+.ca-trap{margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-text);border-radius:11px;font-size:.86rem;font-weight:600}
+.ca-trap strong{display:block;margin-bottom:2px}
 .due-item.past{opacity:.62}
 .due-item.next{background:color-mix(in srgb,var(--brand) 10%,transparent);border-radius:10px;padding:10px 12px;margin:0 -6px;border-bottom:0;box-shadow:inset 0 0 0 1px var(--brand)}
 .status{font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
@@ -435,7 +448,7 @@ footer p{margin:0 0 8px;max-width:90ch}
             <li data-i18n="inc3">Federal income tax: 2026 brackets and standard deduction (Single $16,100; Married filing jointly $32,200; Head of household $24,150) from IRS Rev. Proc. 2025-32, after the deductible half of self-employment tax.</li>
             <li data-i18n="inc4">California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.</li>
             <li data-i18n="inc5">California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.</li>
-            <li data-i18n="inc6">Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4).</li>
+            <li data-i18n="inc6">Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4) in four equal 25% installments. California FTB 540-ES uses the same dates but a 30% / 40% / 0% / 30% split (June 40%, September 0%).</li>
           </ul>
         </div>
         <div class="panel">
@@ -458,12 +471,13 @@ footer p{margin:0 0 8px;max-width:90ch}
             <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32 — 2026 tax rate tables and standard deduction</a> <span data-i18n="srcRP">— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">Self-employment tax (Social Security and Medicare taxes)</a> <span data-i18n="srcSE">— 92.35% net earnings, 15.3% combined rate</span></td></tr>
             <tr><td>SSA</td><td><a href="https://www.ssa.gov/faqs/en/questions/KA-02387.html" target="_blank" rel="noopener">2026 maximum taxable earnings for Social Security: $184,500</a> <span data-i18n="srcSSA">— no maximum for Medicare</span></td></tr>
-            <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" target="_blank" rel="noopener">2026 Form 1040-ES — Estimated Tax for Individuals</a> <span data-i18n="srcES">— due dates and the January 15, 2027 payment rule</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" target="_blank" rel="noopener">2026 Form 1040-ES — Estimated Tax for Individuals</a> <span data-i18n="srcES">— due dates, four equal 25% installments, and the January 15, 2027 payment rule</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener">Publication 505 (2026) — Tax Withholding and Estimated Tax</a> <span data-i18n="src505">— $1,000 rule and 90% / 100% / 110% safe harbor</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener">About Form W-8BEN</a> · <a href="https://www.irs.gov/instructions/iw8ben" target="_blank" rel="noopener">Instructions for Form W-8BEN</a> <span data-i18n="srcW8">— who signs it, give it to the payer, not the IRS</span></td></tr>
             <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html" target="_blank" rel="noopener">Limited liability company — $800 annual tax and LLC fee</a> <span data-i18n="srcLLC">— $800 annual tax, $250,000+ fee tiers</span></td></tr>
             <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" target="_blank" rel="noopener">2026 California Tax Rate Schedules</a> <span data-i18n="srcCARates">— 2026 California brackets</span></td></tr>
             <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" target="_blank" rel="noopener">Tax News, October 2026 — 2026 indexing</a> <span data-i18n="srcCAIndex">— standard deduction $5,900 / $11,800</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html" target="_blank" rel="noopener">2026 Instructions for Form 540-ES — Estimated Tax for Individuals</a> · <a href="https://www.ftb.ca.gov/pay/estimated-tax-payments.html" target="_blank" rel="noopener">Estimated tax payments</a> <span data-i18n="srcCAES">— 30% / 40% / 0% / 30% installment split; $500 threshold</span></td></tr>
             <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/forms/2026/2026-3522.pdf" target="_blank" rel="noopener">2026 Instructions for Form FTB 3522 — LLC Tax Voucher</a> <span data-i18n="src3522">— April 15, 2026 due date for calendar-year LLCs</span></td></tr>
             <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html" target="_blank" rel="noopener">Employee or independent contractor — Schedule CA adjustments</a> <span data-i18n="srcCASchedCA">— California does not allow the self-employment tax deduction</span></td></tr>
           </tbody>
@@ -588,6 +602,18 @@ const DATA = Object.freeze({
     Object.freeze({ id: 'Q3', period: 'Jun 1 – Aug 31', due: '2026-09-15' }),
     Object.freeze({ id: 'Q4', period: 'Sep 1 – Dec 31', due: '2027-01-15' })
   ]),
+  installments: Object.freeze({
+    federal: Object.freeze({
+      pct: Object.freeze([0.25, 0.25, 0.25, 0.25]),
+      source: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf'
+    }),
+    california: Object.freeze({
+      pct: Object.freeze([0.30, 0.40, 0, 0.30]),
+      threshold: 500,
+      source: 'https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html',
+      sourcePayments: 'https://www.ftb.ca.gov/pay/estimated-tax-payments.html'
+    })
+  }),
   estimatedTaxThreshold: 1000,
   safeHarbor: Object.freeze({ currentYearPct: 0.90, priorYearPct: 1.00, highIncomePriorYearPct: 1.10, highIncomeAGI: 150000 }),
   sources: Object.freeze({
@@ -599,6 +625,8 @@ const DATA = Object.freeze({
     ssaWageBase: 'https://www.ssa.gov/faqs/en/questions/KA-02387.html',
     ftbLLC: 'https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html',
     ftb3522: 'https://www.ftb.ca.gov/forms/2026/2026-3522.pdf',
+    ftb540es: 'https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html',
+    ftbEstimatedPayments: 'https://www.ftb.ca.gov/pay/estimated-tax-payments.html',
     ftbScheduleCA: 'https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html'
   })
 });
@@ -669,6 +697,8 @@ const I18N = {
     resultSub: 'Simplified estimate for the 2026 tax year. Figures are rounded.',
     bigLabel: 'Estimated annual set-aside',
     perQuarterLabel: 'Quarterly set-aside (4 equal payments)',
+    perQuarterLabelCA: 'Average quarterly set-aside (CA split below)',
+    perQuarterCASub: 'CA split: 30% / 40% / 0% / 30% (Jun 40%, Sep 0%)',
     effectiveLabel: 'Effective rate on net income',
     nextDueLabel: 'Next due date',
     noUpcoming: 'No 2026 payments remaining',
@@ -703,9 +733,18 @@ const I18N = {
     llcFeeHit: 'At this income level an estimated LLC fee of {fee} may apply ({range}) — due the 15th day of the 6th month (June 15 for calendar-year LLCs) using FTB 3536.',
     llcNotIncluded: 'The $800 is included in the annual set-aside total but not in the four quarterly 1040-ES installments.',
     qTitle: '2026 quarterly due dates (Form 1040-ES)',
+    qTitleCA: '2026 quarterly due dates — Federal 1040-ES vs California 540-ES',
+    qFedName: 'Federal (IRS 1040-ES)',
+    qCAName: 'California (FTB 540-ES)',
+    qQuarterTotal: 'Quarter total',
+    qCAPaymentNone: 'No California payment due',
+    qSplitBasis: 'Federal share = self-employment tax + federal income tax (Form 1040-ES). California share = California income tax (FTB 540-ES).',
+    qCATrapTitle: 'June 40% / September 0% trap',
+    qCATrap: 'California is not 25% × 4: by June 15, 70% of the California estimate is due, and nothing is due for California on September 15. Paying only 25% on June 15 leaves the 40% installment 15% short.',
+    qCAAnnual: 'If income is not earned evenly during the year, California allows the annualized income installment method (see FTB 540-ES instructions); this estimator assumes the standard 30% / 40% / 0% / 30% schedule.',
     qSafeHarbor: 'Estimated tax is generally required if you expect to owe $1,000 or more for 2026. To avoid the underpayment penalty, pay at least 90% of your 2026 tax or 100% of your 2025 tax (110% if your 2025 AGI was over $150,000).',
     q4Note: 'The January 15, 2027 payment is not required if you file your 2026 return by February 1, 2027 and pay the balance due. If a due date falls on a weekend or holiday, use the next business day.',
-    qCAHint: 'California estimated tax (FTB 540-ES) uses the same four dates for most calendar-year filers.',
+    qCAHint: 'California (FTB 540-ES) uses the same four dates but a non-uniform split: 30% on April 15, 40% on June 15, 0% on September 15, and 30% on January 15.',
     statusPast: 'Past due',
     statusNext: 'Next due',
     statusUpcoming: 'Scheduled',
@@ -731,7 +770,7 @@ const I18N = {
     inc3: 'Federal income tax: 2026 brackets and standard deduction (Single $16,100; Married filing jointly $32,200; Head of household $24,150) from IRS Rev. Proc. 2025-32, after the deductible half of self-employment tax.',
     inc4: 'California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.',
     inc5: 'California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.',
-    inc6: 'Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4).',
+    inc6: 'Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4) in four equal 25% installments. California FTB 540-ES uses the same dates but a 30% / 40% / 0% / 30% split (June 40%, September 0%).',
     exclTitle: 'Not included (confirm separately)',
     excl1: 'Tax credits (child, education, earned income, etc.), itemized deductions, and the QBI deduction (§199A).',
     excl2: 'Other income or withholding: W-2 wages, investments, retirement distributions, prior-year safe harbor, or payments already made.',
@@ -743,19 +782,20 @@ const I18N = {
     srcRP: '— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction',
     srcSE: '— 92.35% net earnings, 15.3% combined rate',
     srcSSA: '— no maximum for Medicare',
-    srcES: '— due dates and the January 15, 2027 payment rule',
+    srcES: '— due dates, four equal 25% installments, and the January 15, 2027 payment rule',
     src505: '— $1,000 rule and 90% / 100% / 110% safe harbor',
     srcW8: '— who signs it, give it to the payer, not the IRS',
     srcLLC: '— $800 annual tax, $250,000+ fee tiers',
     srcCARates: '— 2026 California brackets',
     srcCAIndex: '— standard deduction $5,900 / $11,800',
     src3522: '— April 15, 2026 due date for calendar-year LLCs',
+    srcCAES: '— 30% / 40% / 0% / 30% installment split; $500 threshold',
     srcCASchedCA: '— California does not allow the self-employment tax deduction',
     faqTitle: 'Frequently asked questions',
     faqQ1: 'How is self-employment tax calculated for 2026?',
     faqA1: 'Multiply your net self-employment profit by 92.35% to get net earnings. Apply 12.4% Social Security tax on net earnings up to the 2026 wage base of $184,500, plus 2.9% Medicare tax on all net earnings with no cap — 15.3% combined. If net earnings are under $400, Schedule SE is not required.',
     faqQ2: 'When are the 2026 quarterly estimated tax payments due?',
-    faqA2: 'For the 2026 tax year, Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. You can skip the January 15, 2027 payment if you file your 2026 return by February 1, 2027 and pay the balance due.',
+    faqA2: 'For the 2026 tax year, federal Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027, in four equal 25% installments. California FTB 540-ES uses the same four dates but a different split: 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15 — no California payment is due September 15, and 70% is due by June 15. You can skip the January 15, 2027 federal payment if you file your 2026 return by February 1, 2027 and pay the balance due.',
     faqQ3: 'What is Form W-8BEN used for?',
     faqA3: 'Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits.',
     faqQ4: 'How much is the California LLC annual tax?',
@@ -837,6 +877,8 @@ const I18N = {
     resultSub: '2026 과세연도 단순화 추정치입니다. 금액은 반올림했습니다.',
     bigLabel: '연간 적립 추정액',
     perQuarterLabel: '분기 적립액 (4회 균등)',
+    perQuarterLabelCA: '분기 평균 적립액 (CA 분할은 아래 참조)',
+    perQuarterCASub: 'CA 분할: 30% / 40% / 0% / 30% (6월 40%, 9월 0%)',
     effectiveLabel: '순소득 대비 실효세율',
     nextDueLabel: '다음 납부 기한',
     noUpcoming: '남은 2026년 납부 일정 없음',
@@ -871,9 +913,18 @@ const I18N = {
     llcFeeHit: '이 소득 수준은 LLC 수수료 {fee}({range}) 대상일 수 있습니다 — 6개월째 15일(캘린더 연도 기준 6월 15일)까지 FTB 3536으로 예납합니다.',
     llcNotIncluded: '$800은 연간 적립 총액에는 포함되지만 분기 1040-ES 4회 납부액에는 포함되지 않습니다.',
     qTitle: '2026년 분기 납부 기한 (Form 1040-ES)',
+    qTitleCA: '2026년 분기 납부 기한 — 연방 1040-ES vs 캘리포니아 540-ES',
+    qFedName: '연방 (IRS 1040-ES)',
+    qCAName: '캘리포니아 (FTB 540-ES)',
+    qQuarterTotal: '분기 합계',
+    qCAPaymentNone: '캘리포니아 납부액 없음',
+    qSplitBasis: '연방 몫 = 자영업세 + 연방 소득세(Form 1040-ES). 캘리포니아 몫 = 캘리포니아 소득세(FTB 540-ES).',
+    qCATrapTitle: '6월 40% / 9월 0% 함정',
+    qCATrap: '캘리포니아는 25% × 4가 아닙니다. 6월 15일까지 캘리포니아 추정세의 70%가 만기이고, 9월 15일에는 캘리포니아 납부액이 없습니다. 6월 15일에 25%만 내면 40% 분할액에 15%가 부족합니다.',
+    qCAAnnual: '소득이 연중 고르게 발생하지 않으면 캘리포니아는 연간화 소득 분할 방식을 허용합니다(FTB 540-ES 지침 참조). 이 계산기는 표준 30% / 40% / 0% / 30% 일정을 가정합니다.',
     qSafeHarbor: '2026년에 $1,000 이상 낼 것으로 예상되면 일반적으로 추정세 납부가 필요합니다. 과소납부 페널티를 피하려면 2026년 세금의 90% 이상 또는 2025년 세금의 100%(2025년 AGI $150,000 초과 시 110%) 이상을 내세요.',
     q4Note: '2027년 1월 15일 납부는 2027년 2월 1일까지 2026년 신고서를 제출하고 잔액을 함께 납부하면 필요하지 않습니다. 기한이 주말·공휴일이면 다음 영업일이 기한입니다.',
-    qCAHint: '캘리포니아 추정세(FTB 540-ES)도 대부분의 캘린더 연도 신고자에게 같은 4개 기한을 씁니다.',
+    qCAHint: '캘리포니아(FTB 540-ES)는 같은 4개 기한을 쓰지만 분할 비율이 다릅니다: 4월 15일 30%, 6월 15일 40%, 9월 15일 0%, 1월 15일 30%.',
     statusPast: '지난 기한',
     statusNext: '다음 기한',
     statusUpcoming: '예정',
@@ -899,7 +950,7 @@ const I18N = {
     inc3: '연방 소득세: IRS Rev. Proc. 2025-32의 2026년 세율 구간과 표준공제(싱글 $16,100, 부부 공동 $32,200, 세대주 $24,150)를 자영업세 1/2 공제 후 적용.',
     inc4: '캘리포니아 소득세: 2026 FTB 세율표와 표준공제(싱글 $5,900, 공동·세대주 $11,800)를 단순화해 적용. 캘리포니아는 자영업세 1/2 연방 공제를 허용하지 않습니다.',
     inc5: '캘리포니아 LLC: 연 $800 세금 알림, 캘리포니아 총소득 $250,000 이상 시 LLC 수수료 구간.',
-    inc6: '분기 기한: 2026년 Form 1040-ES 마감일 2026년 4월 15일, 6월 15일, 9월 15일, 2027년 1월 15일(2026 Q4).',
+    inc6: '분기 기한: 2026년 Form 1040-ES 마감일 2026년 4월 15일, 6월 15일, 9월 15일, 2027년 1월 15일(2026 Q4), 4회 각 25% 균등. 캘리포니아 FTB 540-ES는 같은 기한에 30% / 40% / 0% / 30% 분할(6월 40%, 9월 0%).',
     exclTitle: '제외되는 항목 (별도 확인)',
     excl1: '세액공제(자녀·교육·근로장려금 등), 항목별 공제, QBI 공제(§199A).',
     excl2: '다른 소득·원천징수: W-2 급여, 투자, 연금 분배, 전년도 안전항 기준, 이미 낸 추정세.',
@@ -911,19 +962,20 @@ const I18N = {
     srcRP: '— 2026 세율 구간, 표준공제 $16,100 / $32,200 / $24,150',
     srcSE: '— 순이익 92.35%, 합산 세율 15.3%',
     srcSSA: '— 메디케어에는 상한 없음',
-    srcES: '— 납부 기한과 2027년 1월 15일 납부 규칙',
+    srcES: '— 납부 기한, 25%씩 4회 균등 분할, 2027년 1월 15일 납부 규칙',
     src505: '— $1,000 기준, 90% / 100% / 110% 안전항',
     srcW8: '— 서명자, 지급인에게 제출(IRS 아님)',
     srcLLC: '— 연 $800 세금, $250,000 이상 수수료 구간',
     srcCARates: '— 2026 캘리포니아 세율 구간',
     srcCAIndex: '— 표준공제 $5,900 / $11,800',
     src3522: '— 캘린더 연도 LLC 2026년 4월 15일 기한',
+    srcCAES: '— 30% / 40% / 0% / 30% 분할 납부, $500 기준',
     srcCASchedCA: '— 캘리포니아는 자영업세 공제를 허용하지 않음',
     faqTitle: '자주 묻는 질문',
     faqQ1: '2026년 자영업세는 어떻게 계산하나요?',
     faqA1: '자영업 순이익에 92.35%를 곱해 자영업 순이익을 구합니다. 2026년 사회보장 상한 $184,500까지는 12.4%, 모든 순이익에는 상한 없이 2.9% 메디케어세를 적용합니다 — 합계 15.3%. 순이익이 $400 미만이면 Schedule SE 제출 의무가 없습니다.',
     faqQ2: '2026년 분기 추정세 납부 기한은 언제인가요?',
-    faqA2: '2026 과세연도 Form 1040-ES 납부 기한은 2026년 4월 15일, 2026년 6월 15일, 2026년 9월 15일, 2027년 1월 15일입니다. 2027년 2월 1일까지 2026년 신고서를 제출하고 잔액을 납부하면 2027년 1월 15일 납부는 건너뛸 수 있습니다.',
+    faqA2: '2026 과세연도 연방 Form 1040-ES 납부 기한은 2026년 4월 15일, 2026년 6월 15일, 2026년 9월 15일, 2027년 1월 15일이며 25%씩 4회 균등입니다. 캘리포니아 FTB 540-ES는 같은 4개 기한을 쓰지만 분할이 다릅니다: 4월 15일 30%, 6월 15일 40%, 9월 15일 0%, 1월 15일 30% — 9월 15일에는 캘리포니아 납부액이 없고, 6월 15일까지 70%가 만기입니다. 2027년 2월 1일까지 2026년 연방 신고서를 제출하고 잔액을 납부하면 2027년 1월 15일 연방 납부는 건너뛸 수 있습니다.',
     faqQ3: 'Form W-8BEN은 언제 쓰나요?',
     faqA3: 'Form W-8BEN은 미국 원천 소득의 수익적 소유자인 외국 개인이 원천징수의무자·지급인에게 제출하는 서식이며 IRS로 보내는 것이 아닙니다. 외국인 지위와 수익적 소유자임을 확인하고, 자격이 되면 Part II에서 조세조약 원천징수 세율을 주장할 수 있습니다. 이 계산기는 조약 세율, 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 세액공제를 계산하지 않습니다.',
     faqQ4: '캘리포니아 LLC 연간 세금은 얼마인가요?',
@@ -1153,6 +1205,48 @@ function getDeadlineStates(now) {
   });
 }
 
+/* Split a base across installments by percentage; the last row absorbs
+   cent-level rounding so the rows always add back to the base exactly. */
+function splitInstallmentAmounts(base, pct) {
+  const b = round2(Math.max(0, Number(base) || 0));
+  const amounts = pct.map(function (p) { return round2(b * p); });
+  let sum = 0;
+  for (let i = 0; i < amounts.length - 1; i++) sum = round2(sum + amounts[i]);
+  amounts[amounts.length - 1] = round2(b - sum);
+  return amounts;
+}
+
+/* Federal = self-employment tax + federal income tax (Form 1040-ES, 25% × 4).
+   California = California income tax (FTB 540-ES, 30% / 40% / 0% / 30%).
+   Other states keep a single equal 4-way estimate across federal + state. */
+function calcQuarterlyInstallments(seTotal, federalTax, stateTax, stateCode) {
+  const fedBase = round2(Math.max(0, Number(seTotal) || 0) + Math.max(0, Number(federalTax) || 0));
+  const stBase = round2(Math.max(0, Number(stateTax) || 0));
+  const isCA = stateCode === 'ca';
+  const fedPct = DATA.installments.federal.pct;
+  const fedAmounts = splitInstallmentAmounts(fedBase, fedPct);
+  let rows;
+  if (isCA) {
+    const caPct = DATA.installments.california.pct;
+    const caAmounts = splitInstallmentAmounts(stBase, caPct);
+    rows = DATA.quarterly.map(function (q, i) {
+      return {
+        id: q.id, due: q.due,
+        federalPct: fedPct[i], federalAmount: fedAmounts[i],
+        statePct: caPct[i], stateAmount: caAmounts[i],
+        total: round2(fedAmounts[i] + caAmounts[i])
+      };
+    });
+    return { split: true, federalBase: fedBase, stateBase: stBase, federalPerQuarter: fedAmounts[0], rows: rows };
+  }
+  const combined = round2(fedBase + stBase);
+  const equal = splitInstallmentAmounts(combined, fedPct);
+  rows = DATA.quarterly.map(function (q, i) {
+    return { id: q.id, due: q.due, federalPct: null, federalAmount: null, statePct: null, stateAmount: null, total: equal[i] };
+  });
+  return { split: false, federalBase: fedBase, stateBase: stBase, federalPerQuarter: round2(fedBase / 4), rows: rows };
+}
+
 function calculate(input) {
   const src = input || {};
   const profile = PROFILE_IDS.indexOf(src.profile) !== -1 ? src.profile : 'resident_1099';
@@ -1162,7 +1256,8 @@ function calculate(input) {
     return {
       profile: 'international', income: 0, filingStatus: filingStatus, stateCode: 'na',
       se: null, federal: null, state: null, llc: null,
-      quarterlyBase: 0, totalAnnual: 0, perQuarter: 0, effectiveRate: 0, excluded: true
+      quarterlyBase: 0, totalAnnual: 0, perQuarter: 0, effectiveRate: 0, excluded: true,
+      federalQuarterlyBase: 0, stateQuarterlyBase: 0, caSplit: false, quarterlyInstallments: []
     };
   }
   const stateCode = profile === 'ca_llc' ? 'ca' : (STATE_IDS.indexOf(src.state) !== -1 ? src.state : 'ca');
@@ -1173,6 +1268,7 @@ function calculate(input) {
   const llc = profile === 'ca_llc'
     ? { annualTax: DATA.llc.annualTax, fee: calcLlcFee(income), tier: llcFeeTier(income) }
     : null;
+  const inst = calcQuarterlyInstallments(se.total, federal.tax, state.tax, stateCode);
   const quarterlyBase = round2(se.total + federal.tax + state.tax);
   const totalAnnual = round2(quarterlyBase + (llc ? llc.annualTax : 0));
   const perQuarter = round2(quarterlyBase / 4);
@@ -1180,6 +1276,8 @@ function calculate(input) {
     profile: profile, income: income, filingStatus: filingStatus, stateCode: stateCode,
     otherRate: otherRate, se: se, federal: federal, state: state, llc: llc,
     quarterlyBase: quarterlyBase, totalAnnual: totalAnnual, perQuarter: perQuarter,
+    federalQuarterlyBase: inst.federalBase, stateQuarterlyBase: inst.stateBase,
+    caSplit: inst.split, quarterlyInstallments: inst.rows,
     effectiveRate: income > 0 ? totalAnnual / income : 0, excluded: false
   };
 }
@@ -1389,6 +1487,8 @@ function renderEstimate(r) {
   const next = deadlines.filter(function (d) { return d.status === 'next'; })[0] || null;
   const nextIdx = next ? deadlines.indexOf(next) : -1;
   const se = r.se, fed = r.federal, st = r.state;
+  const isCA = st.code === 'ca';
+  const instRows = r.quarterlyInstallments || [];
   let html = '';
   html += '<h2>' + esc(t('resultTitle')) + '</h2>';
   html += '<p class="sub">' + esc(t('resultSub')) + '</p>';
@@ -1396,7 +1496,7 @@ function renderEstimate(r) {
   html += '<div class="stat hero-stat"><div class="k">' + esc(t('bigLabel')) + '</div><div class="v" id="res-total">' + esc(fmtUSD(r.totalAnnual)) + '</div>';
   if (r.llc) html += '<div class="s">' + esc(t('llcIncludedNote')) + '</div>';
   html += '</div>';
-  html += '<div class="stat"><div class="k">' + esc(t('perQuarterLabel')) + '</div><div class="v" id="res-per-quarter">' + esc(fmtUSD(r.perQuarter)) + '</div></div>';
+  html += '<div class="stat"><div class="k">' + esc(t(isCA ? 'perQuarterLabelCA' : 'perQuarterLabel')) + '</div><div class="v" id="res-per-quarter">' + esc(fmtUSD(r.perQuarter)) + '</div>' + (isCA ? '<div class="s">' + esc(t('perQuarterCASub')) + '</div>' : '') + '</div>';
   html += '<div class="stat"><div class="k">' + esc(t('effectiveLabel')) + '</div><div class="v" id="res-effective">' + esc(fmtPct(r.effectiveRate)) + '</div></div>';
   html += '<div class="stat"><div class="k">' + esc(t('nextDueLabel')) + '</div><div class="v" id="res-next-due">' + esc(next ? fmtDate(next.due) : t('noUpcoming')) + '</div>' + (next ? '<div class="s">' + esc(t('q' + (nextIdx + 1) + 'Label')) + '</div>' : '') + '</div>';
   html += '</div>';
@@ -1456,19 +1556,35 @@ function renderEstimate(r) {
   }
 
   /* Quarterly */
-  html += '<div class="card wide" id="card-quarterly"><h3>' + esc(t('qTitle')) + '</h3><ul class="due-list">';
+  html += '<div class="card wide" id="card-quarterly"><h3>' + esc(t(isCA ? 'qTitleCA' : 'qTitle')) + '</h3><ul class="due-list">';
   deadlines.forEach(function (d, idx) {
     const qLabel = t('q' + (idx + 1) + 'Label');
     const statusLabel = d.status === 'past' ? t('statusPast') : (d.status === 'next' ? t('statusNext') : t('statusUpcoming'));
+    const row = instRows[idx] || null;
     html += '<li class="due-item ' + d.status + '" data-due="' + d.id + '">';
-    html += '<div><div class="q">' + esc(qLabel) + '<span class="status ' + d.status + '">' + esc(statusLabel) + '</span></div>';
+    html += '<div class="due-main"><div class="q">' + esc(qLabel) + '<span class="status ' + d.status + '">' + esc(statusLabel) + '</span></div>';
     html += '<div class="d">' + esc(fmtDate(d.due)) + '</div></div>';
-    html += '<div class="amt">' + esc(fmtUSD(r.perQuarter)) + '</div></li>';
+    if (isCA && row) {
+      html += '<div class="amt-wrap"><div class="amt" data-role="quarter-total">' + esc(fmtUSD(row.total)) + '</div><div class="amt-cap">' + esc(t('qQuarterTotal')) + '</div></div>';
+      html += '<div class="split" data-split="ca">';
+      html += '<div class="split-row" data-share="federal"><span class="split-name">' + esc(t('qFedName') + ' · ' + fmtPct(row.federalPct, 0)) + '</span><span class="split-val">' + esc(fmtUSD(row.federalAmount)) + '</span></div>';
+      html += '<div class="split-row' + (row.stateAmount === 0 ? ' zero' : '') + '" data-share="california"><span class="split-name">' + esc(t('qCAName') + ' · ' + fmtPct(row.statePct, 0)) + '</span><span class="split-val">' + esc(fmtUSD(row.stateAmount)) + '</span></div>';
+      if (row.stateAmount === 0) html += '<p class="split-note">' + esc(t('qCAPaymentNone')) + '</p>';
+      html += '</div>';
+    } else {
+      html += '<div class="amt">' + esc(fmtUSD(row ? row.total : r.perQuarter)) + '</div>';
+    }
+    html += '</li>';
   });
   html += '</ul>';
+  if (isCA) {
+    html += '<div class="ca-trap" id="ca-trap" role="note"><strong>' + esc(t('qCATrapTitle')) + '</strong>' + esc(t('qCATrap')) + '</div>';
+    html += '<p class="note" id="ca-split-rule">' + esc(t('qCAHint')) + '</p>';
+    html += '<p class="note">' + esc(t('qSplitBasis')) + '</p>';
+    html += '<p class="note">' + esc(t('qCAAnnual')) + '</p>';
+  }
   html += '<p class="note">' + esc(t('qSafeHarbor')) + '</p>';
   html += '<p class="note">' + esc(t('q4Note')) + '</p>';
-  if (st.code === 'ca') html += '<p class="note">' + esc(t('qCAHint')) + '</p>';
   html += '</div>';
 
   html += '</div>'; /* cards */
@@ -1586,6 +1702,8 @@ window.CreatorTaxHub = {
   marginalRate: marginalRate,
   tierForIncome: tierForIncome,
   getDeadlineStates: getDeadlineStates,
+  calcQuarterlyInstallments: calcQuarterlyInstallments,
+  splitInstallmentAmounts: splitInstallmentAmounts,
   analyticsPayloadFor: analyticsPayloadFor,
   track: track,
   fmtUSD: fmtUSD,
