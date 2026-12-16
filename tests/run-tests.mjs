@@ -821,6 +821,44 @@ ok($('#bundle').textContent.indexOf('Placeholder link') === -1 && $('#bundle').t
 ok(H.I18N.ko.bundleDesc.indexOf('$39') !== -1 && H.I18N.ko.bundleDesc.indexOf('$29') !== -1, 'KO bundle copy keeps $39 regular / $29 launch pricing');
 
 /* =========================================================
+   14b. Pack section link visibility (Muse 2026-12-16 10:44 QA)
+   The section title is the Gumroad link and the two purchase URLs
+   are printed as plain text, so a crawl that drops <a> elements still
+   extracts them. Language switching must not destroy the title link.
+   ========================================================= */
+const titleLink = $('#bundle-title a');
+ok(!!titleLink, 'bundle section title contains a link');
+eq(titleLink.getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link points to the live Gumroad product page');
+ok(titleLink.getAttribute('target') === '_blank', 'title link opens in a new tab');
+ok((titleLink.getAttribute('rel') || '').indexOf('noopener') !== -1, 'title link rel=noopener');
+eq(titleLink.getAttribute('data-i18n'), 'bundleTitle', 'title link carries the bundleTitle i18n key');
+ok($$('#bundle a a').length === 0 && $$('#bundle-title a a').length === 0, 'no nested anchors in the pack section');
+ok($('#bundle').querySelectorAll('a[href="https://odongho.gumroad.com/l/tax-set-aside-pack"]').length >= 2, 'Gumroad URL is reachable from both the title and the CTA');
+
+/* the URLs appear as plain text in the shipped HTML, not only in href */
+const bundleRaw = (html.match(/<section class="content-section" id="bundle"[\s\S]*?<\/section>/) || [''])[0];
+ok(bundleRaw.indexOf('>https://odongho.gumroad.com/l/tax-set-aside-pack · https://payhip.com/b/ycCfN<') !== -1, 'static HTML prints both purchase URLs as visible text');
+ok(bundleRaw.indexOf('<a class="btn primary" id="bundle-cta" href="https://odongho.gumroad.com/l/tax-set-aside-pack"') !== -1, 'primary CTA markup keeps its live Gumroad href');
+ok(bundleRaw.indexOf('<a class="small" id="bundle-cta-payhip" href="https://payhip.com/b/ycCfN"') !== -1, 'secondary CTA markup keeps its live Payhip href');
+ok($('.cta-urls') && $('.cta-urls').textContent.indexOf('https://odongho.gumroad.com/l/tax-set-aside-pack') !== -1 && $('.cta-urls').textContent.indexOf('https://payhip.com/b/ycCfN') !== -1, 'visible URL line carries both purchase URLs');
+ok($('#bundle-title').compareDocumentPosition($('.cta-urls')) & 4, 'visible URL line follows the pack title');
+ok($('.cta-urls').compareDocumentPosition($('#bundle-cta')) & 4, 'visible URL line sits above the purchase buttons in document order');
+
+/* title link survives a language switch */
+H.setLang('ko');
+eq($('#bundle-title a').getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link href survives the KO switch');
+eq($('#bundle-title a').textContent, H.I18N.ko.bundleTitle, 'KO switch retitles the link text');
+ok($('.cta-urls').textContent.indexOf('https://payhip.com/b/ycCfN') !== -1, 'visible URL line survives the KO switch');
+H.setLang('en');
+eq($('#bundle-title a').textContent, H.I18N.en.bundleTitle, 'EN switch restores the title link text');
+eq($('#bundle-title a').getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link href intact after returning to EN');
+
+/* the title link is tracked with its own location */
+umamiCalls.length = 0;
+click($('#bundle-title-link'));
+ok(umamiCalls.some(function (c) { return c[0] === 'bundle_cta_click' && c[1].location === 'title'; }), 'title link click tracked as location=title');
+
+/* =========================================================
    15. California FTB 540-ES 30% / 40% / 0% / 30% installment split
    ========================================================= */
 eq(JSON.stringify(H.DATA.installments.federal.pct), JSON.stringify([0.25, 0.25, 0.25, 0.25]), 'federal 1040-ES split is 25% × 4');
