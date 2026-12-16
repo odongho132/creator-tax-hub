@@ -94,7 +94,7 @@
           "name": "What is Form W-8BEN used for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits."
+            "text": "Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits other than the Child Tax Credit and Credit for Other Dependents."
           }
         },
         {
@@ -110,7 +110,7 @@
           "name": "Is this calculator tax advice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It does not cover tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions."
+            "text": "No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It can include optional W-2 wages, federal withholding and the 2026 Child Tax Credit / Credit for Other Dependents, but it does not cover other tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions."
           }
         },
         {
@@ -150,7 +150,7 @@
           "name": "How do a W-2 job, withholding and children change my 1099 set-aside?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional."
+            "text": "Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional."
           }
         }
       ]
@@ -365,7 +365,7 @@ footer p{margin:0 0 8px;max-width:90ch}
         <span class="ico" aria-hidden="true">⚠️</span>
         <div>
           <span data-i18n="disclaimerShort">Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.</span>
-          <small data-i18n="disclaimerDetail">It uses simplified assumptions and excludes credits, the QBI deduction, other income, treaty rates, and S-Corp optimization. Confirm before you file or pay.</small>
+          <small data-i18n="disclaimerDetail">It uses simplified assumptions. Optional W-2 wages, federal income tax already withheld and the 2026 Child Tax Credit / Credit for Other Dependents can be included; it still excludes other credits, the QBI deduction, other income, California withholding and California dependent exemption credits, treaty rates, and S-Corp optimization. Confirm before you file or pay.</small>
         </div>
       </div>
     </section>
@@ -467,9 +467,9 @@ footer p{margin:0 0 8px;max-width:90ch}
                   <p class="hint" data-i18n="w4Intro">A salary, tax already withheld, or children change the picture. Enter only what applies — leave it blank and the estimate is exactly the same as before.</p>
                   <div class="grid-2">
                     <div class="field">
-                      <label for="w2-wages" data-i18n="labelW2">W-2 annual wages (USD)</label>
+                      <label for="w2-wages" data-i18n="labelW2">W-2 wages (USD) — Box 3 Social Security wages, or annual salary if Box 3 is not available</label>
                       <input type="text" id="w2-wages" name="w2-wages" inputmode="decimal" placeholder="e.g. 60000" aria-describedby="w2-hint">
-                      <p class="hint" id="w2-hint" data-i18n="hintW2">W-2 box 1 wages from a salaried job. Added to your 1099 profit for income tax and California, and it uses up the $184,500 Social Security base first.</p>
+                      <p class="hint" id="w2-hint" data-i18n="hintW2">Box 3 is what the $184,500 Social Security base is measured on. If Box 3 is not available, use Box 1 or your annual salary — with pre-tax deductions like a 401(k) the two differ, and one figure here covers both income tax and the Social Security base.</p>
                     </div>
                     <div class="field">
                       <label for="fed-withheld" data-i18n="labelWithheld">Federal income tax already withheld (W-2 box 2)</label>
@@ -535,10 +535,10 @@ footer p{margin:0 0 8px;max-width:90ch}
         <div class="panel">
           <h3 data-i18n="exclTitle">Not included (confirm separately)</h3>
           <ul class="list-plain">
-            <li data-i18n="excl1">Tax credits (child, education, earned income, etc.), itemized deductions, and the QBI deduction (§199A).</li>
-            <li data-i18n="excl2">Other income or withholding: W-2 wages, investments, retirement distributions, prior-year safe harbor, or payments already made.</li>
+            <li data-i18n="excl1">Tax credits other than the Child Tax Credit and Credit for Other Dependents (education, earned income, child care, and others), itemized deductions, and the QBI deduction (§199A).</li>
+            <li data-i18n="excl2">Other income or withholding: investment and retirement income, prior-year safe harbor, estimated payments already made, and California income tax withheld on your W-2.</li>
             <li data-i18n="excl3">Treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections and salary optimization, and other states' brackets or local taxes.</li>
-            <li data-i18n="excl4">Additional Medicare Tax (0.9% over $200,000 single / $250,000 joint), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.</li>
+            <li data-i18n="excl4">Additional Medicare Tax (0.9% over $200,000 single or head of household, $125,000 married filing separately, $250,000 married filing jointly), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.</li>
             <li data-i18n="excl5">California LLC first-year exceptions, the $800 annual tax due in a different taxable year, or the LLC fee based on total California income rather than net profit alone.</li>
             <li data-i18n="excl6">This is a simplified educational estimator, not your tax return. Where it does not cover your situation, consult a qualified tax professional.</li>
           </ul>
@@ -558,7 +558,7 @@ footer p{margin:0 0 8px;max-width:90ch}
             <tr><td>IRS</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">Self-employment tax (Social Security and Medicare taxes)</a> <span data-i18n="srcSE">— 92.35% net earnings, 15.3% combined rate</span></td></tr>
             <tr><td>SSA</td><td><a href="https://www.ssa.gov/faqs/en/questions/KA-02387.html" target="_blank" rel="noopener">2026 maximum taxable earnings for Social Security: $184,500</a> <span data-i18n="srcSSA">— no maximum for Medicare</span></td></tr>
             <tr><td>SSA</td><td><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener">2026 COLA fact sheet — taxable maximum</a> <span data-i18n="srcSSACola">— W-2 wages and self-employment income share the one $184,500 base</span></td></tr>
-            <tr><td>IRS</td><td><a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents" target="_blank" rel="noopener">Child Tax Credit and Credit for Other Dependents</a> <span data-i18n="srcCTC">— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 / $400,000, up to $1,700 refundable</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents" target="_blank" rel="noopener">Child Tax Credit and Credit for Other Dependents</a> <span data-i18n="srcCTC">— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 (single, head of household, married filing separately) or $400,000 (married filing jointly), refundable part at most $1,700 per child and 15% of earned income over $2,500</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" target="_blank" rel="noopener">2026 Form 1040-ES — Estimated Tax for Individuals</a> <span data-i18n="srcES">— due dates, four equal 25% installments, and the January 15, 2027 payment rule</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener">Publication 505 (2026) — Tax Withholding and Estimated Tax</a> <span data-i18n="src505">— $1,000 rule and 90% / 100% / 110% safe harbor</span></td></tr>
             <tr><td>IRS</td><td><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener">About Form W-8BEN</a> · <a href="https://www.irs.gov/instructions/iw8ben" target="_blank" rel="noopener">Instructions for Form W-8BEN</a> <span data-i18n="srcW8">— who signs it, give it to the payer, not the IRS</span></td></tr>
@@ -578,14 +578,14 @@ footer p{margin:0 0 8px;max-width:90ch}
       <div id="faq-list">
 <details class="faq"><summary>How is self-employment tax calculated for 2026?</summary><p>Multiply your net self-employment profit by 92.35% to get net earnings. Apply 12.4% Social Security tax on net earnings up to the 2026 wage base of $184,500, plus 2.9% Medicare tax on all net earnings with no cap — 15.3% combined. If net earnings are under $400, Schedule SE is not required.</p></details>
 <details class="faq"><summary>When are the 2026 quarterly estimated tax payments due?</summary><p>For the 2026 tax year, federal Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027, in four equal 25% installments. California FTB 540-ES uses the same four dates but a different split: 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15 — no California payment is due September 15, and 70% is due by June 15. You can skip the January 15, 2027 federal payment if you file your 2026 return by February 1, 2027 and pay the balance due.</p></details>
-<details class="faq"><summary>What is Form W-8BEN used for?</summary><p>Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits.</p></details>
+<details class="faq"><summary>What is Form W-8BEN used for?</summary><p>Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits other than the Child Tax Credit and Credit for Other Dependents.</p></details>
 <details class="faq"><summary>How much is the California LLC annual tax?</summary><p>Every LLC doing business or organized in California pays an $800 annual tax, due April 15 for calendar-year LLCs (first year: the 15th day of the 4th month after registering with the Secretary of State). If total California income is $250,000 or more, an LLC fee also applies — $900 for $250,000–$499,999 — estimated and paid by the 15th day of the 6th month (June 15 for calendar-year LLCs).</p></details>
-<details class="faq"><summary>Is this calculator tax advice?</summary><p>No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It does not cover tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions.</p></details>
+<details class="faq"><summary>Is this calculator tax advice?</summary><p>No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It can include optional W-2 wages, federal withholding and the 2026 Child Tax Credit / Credit for Other Dependents, but it does not cover other tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions.</p></details>
 <details class="faq"><summary>Is my income information uploaded anywhere?</summary><p>No. Every calculation runs in your browser and nothing you type is uploaded or transmitted. Anonymous, cookieless page views and button clicks are counted with Umami — analytics events contain only your profile type and a coarse income band, never your income amount or any personal information.</p></details>
 <details class="faq"><summary>Why is my June California estimated tax payment bigger than the others?</summary><p>California does not split Form 540-ES into four equal payments. The FTB split is 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15, so 70% of your California estimate is due by June 15 and no California payment is due in September. Federal Form 1040-ES, by contrast, is four equal 25% installments on the same dates. If you save a flat 25% per quarter for California, June will be underpaid by 15 percentage points of the annual estimate. This estimator shows the federal and California quarters side by side when your state is California. Educational estimate only — not tax advice.</p></details>
 <details class="faq"><summary>Do I have to make estimated tax payments at all?</summary><p>Generally, if you expect to owe $1,000 or more in federal tax after withholding and credits, estimated payments are required to avoid an underpayment penalty. A common safe harbor is paying at least 90% of the current year&#39;s tax, or 100% of the prior year&#39;s tax (110% if your prior-year adjusted gross income was over $150,000, or $75,000 if married filing separately). California has its own threshold and rules on Form 540-ES. This estimator does not compute safe-harbor amounts, penalties, or interest — confirm with IRS Publication 505 and the FTB 540-ES instructions, or a qualified tax professional.</p></details>
 <details class="faq"><summary>What is the difference between Form W-9 and Form W-8BEN?</summary><p>Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.</p></details>
-<details class="faq"><summary>How do a W-2 job, withholding and children change my 1099 set-aside?</summary><p>Open “Optional: W-2 job, withholding &amp; dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.</p></details>
+<details class="faq"><summary>How do a W-2 job, withholding and children change my 1099 set-aside?</summary><p>Open “Optional: W-2 job, withholding &amp; dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.</p></details>
       </div>
     </section>
 
@@ -765,7 +765,7 @@ const I18N = {
     lede: 'A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.',
     metaLine: 'Last verified: 2026-12-16 (IRS Rev. Proc. 2025-32 · FTB Oct 2026 Indexing) · 2026 tax year · Runs only in your browser',
     disclaimerShort: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
-    disclaimerDetail: 'It uses simplified assumptions: only the Child Tax Credit and Credit for Other Dependents are estimated, and it excludes other credits, the QBI deduction, investment or retirement income, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
+    disclaimerDetail: 'It uses simplified assumptions. Optional W-2 wages, federal income tax already withheld and the 2026 Child Tax Credit / Credit for Other Dependents can be included; it still excludes other credits, the QBI deduction, other income, California withholding and California dependent exemption credits, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
     estimatorTitle: '2026 US Freelancer & Creator Tax/Compliance Estimator',
     step1Label: 'Profile',
     step2Label: 'Income',
@@ -802,8 +802,8 @@ const I18N = {
     llcStateLocked: 'California LLC profile uses California rates.',
     w4Summary: 'Optional: W-2 job, withholding & dependents (like Form W-4)',
     w4Intro: 'A salary, tax already withheld, or children change the picture. Enter only what applies — leave it blank and the estimate is exactly the same as before.',
-    labelW2: 'W-2 annual wages (USD)',
-    hintW2: 'W-2 box 1 wages from a salaried job. Added to your 1099 profit for income tax and California, and it uses up the $184,500 Social Security base first.',
+    labelW2: 'W-2 wages (USD) — Box 3 Social Security wages, or annual salary if Box 3 is not available',
+    hintW2: 'Box 3 is what the $184,500 Social Security base is measured on. If Box 3 is not available, use Box 1 or your annual salary — with pre-tax deductions like a 401(k) the two differ, and one figure here covers both income tax and the Social Security base.',
     labelWithheld: 'Federal income tax already withheld (W-2 box 2)',
     hintWithheld: 'Subtracted from the federal amount still due, so you only set aside the gap.',
     labelKids: 'Children under 17 (qualifying children)',
@@ -859,14 +859,17 @@ const I18N = {
     w4RowSSBase: 'Social Security wage base left after W-2 wages',
     w4RowChildCredit: 'Child Tax Credit ({n} × $2,200)',
     w4RowOtherCredit: 'Credit for Other Dependents ({n} × $500)',
-    w4RowPhaseout: 'Credit phase-out (income over {limit})',
+    w4RowPhaseout: 'Credit phase-out ({limit})',
+    w4LimitMfj: 'married filing jointly: over $400,000',
+    w4LimitNonJoint: 'single / head of household / married filing separately: over $200,000',
+    w4NotePhaseout: 'The phase-out starts above $200,000 of modified AGI for single, head of household and married filing separately, and above $400,000 for married filing jointly.',
     w4RowCreditApplied: 'Credits applied to federal income tax',
-    w4RowRefundable: 'Refundable part (not deducted, up to $1,700 per child)',
+    w4RowRefundable: 'Refundable part (not deducted — maximum $1,700 per child, limited to 15% of earned income over $2,500)',
     w4RowWithheld: 'Federal income tax already withheld (W-2 box 2)',
     w4RowFederalDue: 'Federal still due after credits and withholding',
     w4NoteSS: 'Your W-2 wages use the $184,500 Social Security wage base first, so only the remaining {left} can be taxed at 12.4% on your self-employment earnings.',
-    w4NoteRefund: 'The refundable Additional Child Tax Credit (up to $1,700 per child, 15% of earned income over $2,500) may come back to you at filing. It is shown for reference and not subtracted from this set-aside.',
-    w4NoteCA: 'California tax is figured on the combined income. California income tax withheld on your W-2 is not subtracted here — check your W-2.',
+    w4NoteRefund: 'The refundable Additional Child Tax Credit may come back to you at filing, but $1,700 per child is a ceiling: the actual amount is limited to 15% of earned income over $2,500. It is shown for reference and not subtracted from this set-aside.',
+    w4NoteCA: 'California tax is figured on the combined income. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied — check your W-2 and Form 540.',
     w4CardNote: 'Simplified estimate only. Confirm the credits on Schedule 8812 and your return.',
     llcTitle: 'California LLC $800 annual tax',
     llcRowTax: 'Annual LLC tax (FTB 3522)',
@@ -902,7 +905,7 @@ const I18N = {
     w8Why: 'What it does: establishes foreign status and beneficial ownership. Part II can claim an income-tax-treaty withholding rate only if you are a resident of a treaty country and eligible for that benefit.',
     w8Missing: 'If you do not provide it when requested, the payer may withhold at the statutory 30% rate.',
     w8Update: 'If a certification on the form becomes incorrect, submit a new form within 30 days; generally give a separate form to each withholding agent.',
-    w8Excluded: 'Not calculated here: tax-treaty rate calculations, U.S. nonresident (Form 1040-NR) tax, S-Corp optimization, and tax credits. See the IRS instructions and a qualified tax professional.',
+    w8Excluded: 'Not calculated here: tax-treaty rate calculations, U.S. nonresident (Form 1040-NR) tax, S-Corp optimization, and tax credits other than the Child Tax Credit and Credit for Other Dependents. See the IRS instructions and a qualified tax professional.',
     resultFooter: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed. Based on 2026 IRS and California FTB figures (verified 2026-12-16).',
     howTitle: 'What this estimator includes and excludes',
     howIntro: 'A transparent list of the assumptions behind every number. Tax year 2026 · last verified 2026-12-16.',
@@ -918,7 +921,7 @@ const I18N = {
     excl1: 'Tax credits other than the Child Tax Credit and Credit for Other Dependents (education, earned income, child care, and others), itemized deductions, and the QBI deduction (§199A).',
     excl2: 'Other income or withholding: investment and retirement income, prior-year safe harbor, estimated payments already made, and California income tax withheld on your W-2.',
     excl3: 'Treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections and salary optimization, and other states\' brackets or local taxes.',
-    excl4: 'Additional Medicare Tax (0.9% over $200,000 single / $250,000 joint), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.',
+    excl4: 'Additional Medicare Tax (0.9% over $200,000 single or head of household, $125,000 married filing separately, $250,000 married filing jointly), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.',
     excl5: 'California LLC first-year exceptions, the $800 annual tax due in a different taxable year, or the LLC fee based on total California income rather than net profit alone.',
     excl6: 'This is a simplified educational estimator, not your tax return. Where it does not cover your situation, consult a qualified tax professional.',
     sourcesTitle: 'Official sources (last verified 2026-12-16)',
@@ -926,7 +929,7 @@ const I18N = {
     srcSE: '— 92.35% net earnings, 15.3% combined rate',
     srcSSA: '— no maximum for Medicare',
     srcSSACola: '— W-2 wages and self-employment income share the one $184,500 base',
-    srcCTC: '— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 / $400,000, up to $1,700 refundable',
+    srcCTC: '— $2,200 per child under 17, $500 per other dependent, $50 per $1,000 phase-out over $200,000 (single, head of household, married filing separately) or $400,000 (married filing jointly), refundable part at most $1,700 per child and 15% of earned income over $2,500',
     srcES: '— due dates, four equal 25% installments, and the January 15, 2027 payment rule',
     src505: '— $1,000 rule and 90% / 100% / 110% safe harbor',
     srcW8: '— who signs it, give it to the payer, not the IRS',
@@ -944,11 +947,11 @@ const I18N = {
     faqQ2: 'When are the 2026 quarterly estimated tax payments due?',
     faqA2: 'For the 2026 tax year, federal Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027, in four equal 25% installments. California FTB 540-ES uses the same four dates but a different split: 30% by April 15, 40% by June 15, 0% by September 15, and 30% by January 15 — no California payment is due September 15, and 70% is due by June 15. You can skip the January 15, 2027 federal payment if you file your 2026 return by February 1, 2027 and pay the balance due.',
     faqQ3: 'What is Form W-8BEN used for?',
-    faqA3: 'Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits.',
+    faqA3: 'Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits other than the Child Tax Credit and Credit for Other Dependents.',
     faqQ4: 'How much is the California LLC annual tax?',
     faqA4: 'Every LLC doing business or organized in California pays an $800 annual tax, due April 15 for calendar-year LLCs (first year: the 15th day of the 4th month after registering with the Secretary of State). If total California income is $250,000 or more, an LLC fee also applies — $900 for $250,000–$499,999 — estimated and paid by the 15th day of the 6th month (June 15 for calendar-year LLCs).',
     faqQ5: 'Is this calculator tax advice?',
-    faqA5: 'No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It does not cover tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions.',
+    faqA5: 'No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It can include optional W-2 wages, federal withholding and the 2026 Child Tax Credit / Credit for Other Dependents, but it does not cover other tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions.',
     faqQ6: 'Is my income information uploaded anywhere?',
     faqA6: 'No. Every calculation runs in your browser and nothing you type is uploaded or transmitted. Anonymous, cookieless page views and button clicks are counted with Umami — analytics events contain only your profile type and a coarse income band, never your income amount or any personal information.',
     faqQ7: 'Why is my June California estimated tax payment bigger than the others?',
@@ -958,7 +961,7 @@ const I18N = {
     faqQ9: 'What is the difference between Form W-9 and Form W-8BEN?',
     faqA9: 'Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.',
     faqQ10: 'How do a W-2 job, withholding and children change my 1099 set-aside?',
-    faqA10: 'Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 ($400,000 married filing jointly). Only the non-refundable part is applied; the refundable Additional Child Tax Credit (up to $1,700 per child) is shown for reference and not deducted. California income tax withheld on your W-2 is not subtracted here. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.',
+    faqA10: 'Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.',
     bundleTitle: '2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO)',
     bundleDesc: 'The complete 2026 pack: an offline 1099 set-aside calculator, a W-9 / W-8BEN document checklist, a quarterly payment calendar (federal 25% × 4 vs California 30% / 40% / 0% / 30%), a Schedule C expense tracker, an invoice template, and a California pre-LLC checklist — English and Korean. $39 regular · $29 launch price.',
     bundleCta: 'Get the pack on Gumroad — $29 launch price',
@@ -988,7 +991,7 @@ const I18N = {
     lede: '2026년 미국 프리랜서, 캘리포니아 LLC 소유자, 국제 크리에이터를 위한 무료 브라우저 전용 추정기: 자영업세, 연방·캘리포니아 소득세, 1040-ES 분기 납부 기한 4회를 한 번에.',
     metaLine: '2026-12-16 최종 확인 (IRS Rev. Proc. 2025-32 · FTB 2026년 10월 인덱싱) · 2026 과세연도 · 브라우저에서만 실행',
     disclaimerShort: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
-    disclaimerDetail: '단순화된 가정을 사용하며, 자녀 세액공제와 기타 부양가족 세액공제만 추정하고 그 밖의 세액공제, QBI 공제, 투자·연금 소득, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
+    disclaimerDetail: '단순화된 가정을 사용합니다. 선택 입력으로 W-2 급여·이미 뗀 연방 소득세·2026년 자녀 세액공제/기타 부양가족 세액공제를 반영할 수 있고, 그 밖의 세액공제, QBI 공제, 다른 소득, 캘리포니아 원천징수·부양가족 면제 크레딧, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
     estimatorTitle: '2026 미국 프리랜서·크리에이터 세금/컴플라이언스 추정기',
     step1Label: '프로필',
     step2Label: '소득',
@@ -1025,8 +1028,8 @@ const I18N = {
     llcStateLocked: '캘리포니아 LLC 프로필은 캘리포니아 세율을 사용합니다.',
     w4Summary: '선택 입력: 본업(W-2) 급여·기납부 세액·부양가족 (W-4 스타일)',
     w4Intro: '월급(W-2), 이미 뗀 세금, 자녀가 있으면 계산이 달라집니다. 해당되는 것만 입력하세요. 비워 두면 기존 추정치와 똑같습니다.',
-    labelW2: 'W-2 연간 급여 (USD)',
-    hintW2: '직장에서 받은 W-2 box 1 급여입니다. 1099 이익과 합쳐 연방·캘리포니아 소득세를 계산하고, $184,500 사회보장 상한을 먼저 사용합니다.',
+    labelW2: 'W-2 급여 (USD) — Box 3 사회보장 임금 기준, Box 3가 없으면 연봉',
+    hintW2: '사회보장 상한 $184,500은 Box 3로 판정합니다. Box 3가 없으면 Box 1이나 연봉을 쓰세요. 401(k) 같은 세전 공제가 있으면 두 값이 달라지며, 여기서는 한 숫자를 소득세와 사회보장 상한에 함께 사용합니다.',
     labelWithheld: '이미 뗀 연방 소득세 (W-2 box 2)',
     hintWithheld: '연방 세금 잔액에서 빼므로 남은 차액만 적립하면 됩니다.',
     labelKids: '17세 미만 자녀 수 (적격 자녀)',
@@ -1082,14 +1085,17 @@ const I18N = {
     w4RowSSBase: 'W-2 급여 차감 후 남은 사회보장 상한',
     w4RowChildCredit: '자녀 세액공제 ({n}명 × $2,200)',
     w4RowOtherCredit: '기타 부양가족 세액공제 ({n}명 × $500)',
-    w4RowPhaseout: '세액공제 감액 (소득 {limit} 초과)',
+    w4RowPhaseout: '세액공제 감액 ({limit})',
+    w4LimitMfj: '부부 공동 신고: $400,000 초과',
+    w4LimitNonJoint: '싱글·세대주·부부 별도 신고: $200,000 초과',
+    w4NotePhaseout: '감액은 수정 조정총소득 $200,000(싱글·세대주·부부 별도 신고) 또는 $400,000(부부 공동 신고)을 넘으면 시작됩니다.',
     w4RowCreditApplied: '연방 소득세에 적용한 세액공제',
-    w4RowRefundable: '환급 가능 부분 (공제하지 않음, 자녀 1명당 최대 $1,700)',
+    w4RowRefundable: '환급 가능 부분 (공제하지 않음 — 자녀 1명당 최대 $1,700, 근로소득 $2,500 초과분의 15% 한도)',
     w4RowWithheld: '이미 뗀 연방 소득세 (W-2 box 2)',
     w4RowFederalDue: '세액공제·기납부 반영 후 남은 연방 세금',
     w4NoteSS: 'W-2 급여가 사회보장 상한 $184,500을 먼저 사용하므로, 자영업 소득에는 남은 {left}까지만 12.4%가 붙습니다.',
-    w4NoteRefund: '환급 가능한 추가 자녀 세액공제(자녀 1명당 최대 $1,700, 근로소득 $2,500 초과분의 15%)는 신고 시 돌려받을 수 있는 금액으로 참고용이며, 이번 적립액에서는 빼지 않았습니다.',
-    w4NoteCA: '캘리포니아 세금은 합산 소득으로 계산합니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았으니 W-2로 확인하세요.',
+    w4NoteRefund: '환급 가능한 추가 자녀 세액공제는 신고 시 돌려받을 수 있지만, 자녀 1명당 $1,700은 상한이며 실제 금액은 근로소득 $2,500 초과분의 15%로 제한됩니다. 참고용으로 보여 줄 뿐 이번 적립액에서는 빼지 않았습니다.',
+    w4NoteCA: '캘리포니아 세금은 합산 소득으로 계산합니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았고, 캘리포니아 부양가족 면제 크레딧도 적용하지 않았으니 W-2와 Form 540으로 확인하세요.',
     w4CardNote: '단순화한 추정치입니다. 실제 금액은 Schedule 8812와 Form 1040으로 확인하세요.',
     llcTitle: '캘리포니아 LLC 연 $800 세금',
     llcRowTax: '연간 LLC 세금 (FTB 3522)',
@@ -1125,7 +1131,7 @@ const I18N = {
     w8Why: '하는 일: 외국인 지위와 수익적 소유자임을 확인합니다. Part II는 조약국 거주자이고 해당 혜택 자격이 있을 때만 조세조약 원천징수 세율을 주장할 수 있습니다.',
     w8Missing: '요청받았을 때 제출하지 않으면 지급인이 법정 30% 세율로 원천징수할 수 있습니다.',
     w8Update: '서식의 확인 사항이 사실과 달라지면 30일 이내에 새 서식을 제출하세요. 일반적으로 원천징수의무자마다 별도로 제출합니다.',
-    w8Excluded: '여기서 계산하지 않음: 조세조약 세율 계산, 미국 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 세액공제. IRS 지침과 자격 있는 세무 전문가를 확인하세요.',
+    w8Excluded: '여기서 계산하지 않음: 조세조약 세율 계산, 미국 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 자녀 세액공제·기타 부양가족 세액공제를 뺀 나머지 세액공제. IRS 지침과 자격 있는 세무 전문가를 확인하세요.',
     resultFooter: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다. 2026 IRS·캘리포니아 FTB 공식 수치 기준(2026-12-16 확인).',
     howTitle: '이 계산기가 포함하는 것과 제외하는 것',
     howIntro: '모든 숫자 뒤의 가정을 투명하게 정리했습니다. 2026 과세연도 · 2026-12-16 최종 확인.',
@@ -1141,7 +1147,7 @@ const I18N = {
     excl1: '자녀 세액공제·기타 부양가족 세액공제를 뺀 나머지 세액공제(교육·근로장려금·보육 등), 항목별 공제, QBI 공제(§199A).',
     excl2: '다른 소득·원천징수: 투자·연금 소득, 전년도 안전항 기준, 이미 낸 추정세, W-2에서 뗀 캘리포니아 소득세.',
     excl3: '조약 원천징수 세율 계산, 비거주자(Form 1040-NR) 세금, S-Corp 선택·급여 최적화, 다른 주 세율 구간·지방세.',
-    excl4: '추가 메디케어세(싱글 $200,000/부부 $250,000 초과 0.9%), 순투자소득세, 캘리포니아 개인 예외 공제, $1M 초과 1% 정신건강서비스 부가세, 페널티·이자.',
+    excl4: '추가 메디케어세(싱글·세대주 $200,000, 부부 별도 $125,000, 부부 공동 $250,000 초과 0.9%), 순투자소득세, 캘리포니아 개인 예외 공제, $1M 초과 1% 정신건강서비스 부가세, 페널티·이자.',
     excl5: '캘리포니아 LLC 첫 해 예외, 다른 과세연도에 납부하는 $800, 순이익이 아닌 캘리포니아 총소득 기준 LLC 수수료.',
     excl6: '단순화된 교육용 추정치이며 세금 신고서가 아닙니다. 다루지 않는 상황은 자격 있는 세무 전문가와 상담하세요.',
     sourcesTitle: '공식 출처 (2026-12-16 최종 확인)',
@@ -1149,7 +1155,7 @@ const I18N = {
     srcSE: '— 순이익 92.35%, 합산 세율 15.3%',
     srcSSA: '— 메디케어에는 상한 없음',
     srcSSACola: '— W-2 급여와 자영업 소득이 하나의 $184,500 상한을 나눠 씀',
-    srcCTC: '— 17세 미만 1명당 $2,200, 기타 부양가족 1명당 $500, $200,000 / $400,000 초과 시 $1,000당 $50 감액, 환급 최대 $1,700',
+    srcCTC: '— 17세 미만 1명당 $2,200, 기타 부양가족 1명당 $500, $200,000(싱글·세대주·부부 별도)/$400,000(부부 공동) 초과 시 $1,000당 $50 감액, 환급 부분은 자녀 1명당 최대 $1,700이면서 근로소득 $2,500 초과분의 15%까지',
     srcES: '— 납부 기한, 25%씩 4회 균등 분할, 2027년 1월 15일 납부 규칙',
     src505: '— $1,000 기준, 90% / 100% / 110% 안전항',
     srcW8: '— 서명자, 지급인에게 제출(IRS 아님)',
@@ -1167,11 +1173,11 @@ const I18N = {
     faqQ2: '2026년 분기 추정세 납부 기한은 언제인가요?',
     faqA2: '2026 과세연도 연방 Form 1040-ES 납부 기한은 2026년 4월 15일, 2026년 6월 15일, 2026년 9월 15일, 2027년 1월 15일이며 25%씩 4회 균등입니다. 캘리포니아 FTB 540-ES는 같은 4개 기한을 쓰지만 분할이 다릅니다: 4월 15일 30%, 6월 15일 40%, 9월 15일 0%, 1월 15일 30% — 9월 15일에는 캘리포니아 납부액이 없고, 6월 15일까지 70%가 만기입니다. 2027년 2월 1일까지 2026년 연방 신고서를 제출하고 잔액을 납부하면 2027년 1월 15일 연방 납부는 건너뛸 수 있습니다.',
     faqQ3: 'Form W-8BEN은 언제 쓰나요?',
-    faqA3: 'Form W-8BEN은 미국 원천 소득의 수익적 소유자인 외국 개인이 원천징수의무자·지급인에게 제출하는 서식이며 IRS로 보내는 것이 아닙니다. 외국인 지위와 수익적 소유자임을 확인하고, 자격이 되면 Part II에서 조세조약 원천징수 세율을 주장할 수 있습니다. 이 계산기는 조약 세율, 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 세액공제를 계산하지 않습니다.',
+    faqA3: 'Form W-8BEN은 미국 원천 소득의 수익적 소유자인 외국 개인이 원천징수의무자·지급인에게 제출하는 서식이며 IRS로 보내는 것이 아닙니다. 외국인 지위와 수익적 소유자임을 확인하고, 자격이 되면 Part II에서 조세조약 원천징수 세율을 주장할 수 있습니다. 이 계산기는 조약 세율, 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 자녀 세액공제·기타 부양가족 세액공제를 뺀 나머지 세액공제를 계산하지 않습니다.',
     faqQ4: '캘리포니아 LLC 연간 세금은 얼마인가요?',
     faqA4: '캘리포니아에서 사업하거나 조직된 LLC는 매년 $800 연간 세금을 냅니다. 캘린더 연도 LLC는 4월 15일까지이며(첫 해에는 주무장관 등록 후 4개월째 15일)입니다. 캘리포니아 총소득이 $250,000 이상이면 LLC 수수료도 붙습니다 — $250,000~$499,999 구간 $900 — 6개월째 15일(캘린더 연도 기준 6월 15일)까지 예납합니다.',
     faqQ5: '이 계산기는 세무 조언인가요?',
-    faqA5: '아니요. 교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며 절세를 보장하지 않습니다. 세액공제, QBI 공제, 항목별 공제, 다른 소득, 전체 신고서를 다루지 않으므로 자격 있는 세무 전문가나 IRS·캘리포니아 FTB 공식 지침으로 확인하세요.',
+    faqA5: '아니요. 교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며 절세를 보장하지 않습니다. 선택 입력으로 W-2 급여·연방 원천징수·2026년 자녀 세액공제/기타 부양가족 세액공제는 반영할 수 있지만, 그 밖의 세액공제, QBI 공제, 항목별 공제, 다른 소득, 전체 신고서는 다루지 않으므로 자격 있는 세무 전문가나 IRS·캘리포니아 FTB 공식 지침으로 확인하세요.',
     faqQ6: '입력한 소득 정보가 어디로 업로드되나요?',
     faqA6: '아니요. 모든 계산은 브라우저 안에서 실행되고 입력한 내용은 업로드·전송되지 않습니다. 익명의 쿠키 없는 페이지 조회와 버튼 클릭만 Umami로 집계하며, 분석 이벤트에는 프로필 유형과 대략적인 소득 구간만 담기고 소득 금액이나 개인정보는 절대 포함되지 않습니다.',
     faqQ7: '캘리포니아 6월 추정세 납부액이 왜 다른 분기보다 큰가요?',
@@ -1181,7 +1187,7 @@ const I18N = {
     faqQ9: 'W-9과 W-8BEN은 무엇이 다른가요?',
     faqA9: 'W-9은 미국인(시민·거주 외국인)이 지급자에게 납세자 식별번호를 알려 주는 양식입니다. W-8BEN은 미국 원천소득의 수익적 소유자인 외국인 개인이 지급자·원천징수 의무자에게 외국인 지위를 증명하는 양식으로, IRS에 제출하는 것이 아닙니다. 어느 양식이 맞는지는 플랫폼 소재지가 아니라 본인의 세법상 거주 지위로 정해집니다. 이 추정기는 조약 원천징수율이나 비거주자(1040-NR) 세금을 계산하지 않습니다.',
     faqQ10: 'W-2 직장과 부양가족이 있으면 1099 적립액이 어떻게 달라지나요?',
-    faqA10: '소득 입력 단계의 “선택 입력: 본업(W-2) 급여·기납부 세액·부양가족”을 열어 입력하세요. W-2 급여는 1099 이익과 합쳐져 연방·캘리포니아 소득세 과세표준이 되고, 2026년 사회보장 상한 $184,500을 먼저 사용하므로 자영업 소득에는 남은 금액까지만 12.4%가 붙습니다(메디케어 2.9%는 상한 없음). 이미 뗀 연방 소득세(W-2 box 2)는 빼고 남은 차액만 적립하면 됩니다. 부양가족은 2026년 자녀 세액공제(17세 미만 1명당 $2,200)와 기타 부양가족 세액공제(1명당 $500)로 추정치를 낮추며, 두 공제 모두 수정 조정총소득이 $200,000(부부 공동 $400,000)을 넘으면 $1,000당 $50씩 줄어듭니다. 환급 불가 부분만 반영하고, 환급 가능한 추가 자녀 세액공제(자녀 1명당 최대 $1,700)는 참고용으로 보여 주되 빼지 않습니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았습니다. 이 항목을 비워 두면 입력 전과 같은 추정치가 나옵니다. 교육용 추정치이며 Schedule 8812와 자격 있는 세무 전문가로 확인하세요.',
+    faqA10: '소득 입력 단계의 “선택 입력: 본업(W-2) 급여·기납부 세액·부양가족”을 열어 입력하세요. W-2 급여는 1099 이익과 합쳐져 연방·캘리포니아 소득세 과세표준이 되고, 2026년 사회보장 상한 $184,500을 먼저 사용하므로 자영업 소득에는 남은 금액까지만 12.4%가 붙습니다(메디케어 2.9%는 상한 없음). 급여는 Box 3(사회보장 임금) 기준으로 넣는 것이 정확합니다. $184,500 상한은 Box 3로 판정하며, Box 3가 없으면 Box 1이나 연봉으로 대신할 수 있고, 401(k) 같은 세전 공제가 있으면 두 값이 달라져 추정치는 근사값이 됩니다. 이미 뗀 연방 소득세(W-2 box 2)는 빼고 남은 차액만 적립하면 됩니다. 부양가족은 2026년 자녀 세액공제(17세 미만 1명당 $2,200)와 기타 부양가족 세액공제(1명당 $500)로 추정치를 낮추며, 두 공제 모두 수정 조정총소득이 $200,000(싱글·세대주·부부 별도 신고 기준이며, 부부 공동 신고만 $400,000)을 넘으면 $1,000당 $50씩 줄어듭니다. 환급 불가 부분만 반영하고, 환급 가능한 추가 자녀 세액공제는 참고용으로 보여 주되 빼지 않습니다. 자녀 1명당 $1,700은 상한일 뿐이며 실제 환급액은 근로소득 $2,500 초과분의 15%로 제한되므로 상한이 곧 환급액은 아닙니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았고, 캘리포니아 부양가족 면제 크레딧도 적용하지 않았습니다. 이 항목을 비워 두면 입력 전과 같은 추정치가 나옵니다. 교육용 추정치이며 Schedule 8812와 자격 있는 세무 전문가로 확인하세요.',
     bundleTitle: '2026 프리랜서 세금 적립 팩 — 연방 + 캘리포니아 (영·한)',
     bundleDesc: '2026년 완성 세트: 오프라인 1099 적립 계산기, W-9 / W-8BEN 서류 체크리스트, 분기 납부 달력(연방 25% × 4 vs 캘리포니아 30% / 40% / 0% / 30%), Schedule C 경비 추적표, 인보이스 템플릿, 캘리포니아 LLC 설립 전 체크리스트 — 영어·한국어. 정가 $39 · 런칭가 $29.',
     bundleCta: 'Gumroad에서 받기 — 런칭가 $29',
@@ -1367,10 +1373,12 @@ function calcFederalIncome(netProfit, filingStatus, seRes, opts) {
 }
 
 /* Child Tax Credit ($2,200 per child under 17 for 2026) and Credit for Other
-   Dependents ($500 each), reduced by $50 for each $1,000 of MAGI over
-   $200,000 single / $400,000 MFJ. Only the non-refundable part is applied to
-   the federal income tax here; the refundable Additional Child Tax Credit is
-   estimated for information only. Simplified from Schedule 8812. */
+   Dependents ($500 each), reduced by $50 for each $1,000 of MAGI over $200,000
+   (single, head of household, married filing separately) or $400,000 MFJ. Only
+   the non-refundable part is applied to the federal income tax here; the
+   refundable Additional Child Tax Credit is estimated for information only and
+   is itself capped at 15% of earned income over $2,500. Simplified from
+   Schedule 8812. */
 function calcDependentCredits(opts) {
   const o = opts || {};
   const kids = clampCount(o.kidsUnder17);
@@ -1889,12 +1897,13 @@ function renderEstimate(r) {
     if (r.w2Wages > 0) html += resultRow(t('w4RowSSBase'), fmtUSD(se.ssBaseAvailable));
     if (cr.kids > 0) html += resultRow(t('w4RowChildCredit', { n: cr.kids }), fmtUSD(cr.childBase));
     if (cr.others > 0) html += resultRow(t('w4RowOtherCredit', { n: cr.others }), fmtUSD(cr.otherBase));
-    if (cr.phaseout > 0) html += resultRow(t('w4RowPhaseout', { limit: fmtUSD(cr.phaseoutThreshold) }), '-' + fmtUSD(cr.phaseout));
+    if (cr.phaseout > 0) html += resultRow(t('w4RowPhaseout', { limit: t(cr.phaseoutThreshold === DATA.ctc.phaseoutThreshold.mfj ? 'w4LimitMfj' : 'w4LimitNonJoint') }), '-' + fmtUSD(cr.phaseout));
     if (cr.gross > 0) html += resultRow(t('w4RowCreditApplied'), fmtUSD(cr.nonrefundableApplied));
     if (cr.refundableEstimate > 0) html += resultRow(t('w4RowRefundable'), fmtUSD(cr.refundableEstimate));
     if (r.fedWithheld > 0) html += resultRow(t('w4RowWithheld'), '-' + fmtUSD(r.fedWithheld));
     html += resultRow(t('w4RowFederalDue'), fmtUSD(r.federalRemaining), 'total');
     html += '</tbody></table>';
+    if (cr.gross > 0) html += '<p class="note" id="note-w4-phaseout">' + esc(t('w4NotePhaseout')) + '</p>';
     if (r.w2Wages > 0) html += '<p class="note" id="note-w4-ss">' + esc(t('w4NoteSS', { left: fmtUSD(se.ssBaseAvailable), total: fmtUSD(DATA.se.ssWageBase) })) + '</p>';
     if (cr.refundableEstimate > 0) html += '<p class="note" id="note-w4-refundable">' + esc(t('w4NoteRefund')) + '</p>';
     if (r.stateCode === 'ca') html += '<p class="note" id="note-w4-ca">' + esc(t('w4NoteCA')) + '</p>';

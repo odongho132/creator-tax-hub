@@ -25,6 +25,7 @@
  *  13. Privacy (no network calls), zero external dependencies, accessibility wiring
  *  14. CTA placeholder links
  *  15. California FTB 540-ES 30% / 40% / 0% / 30% installment split math and EN/KO rendering
+ *  16. W-2 / dependent copy alignment (credits scope, phase-out statuses, ACTC limit, Box 3)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1186,6 +1187,112 @@ ok(html.indexOf('id="w4-details"') !== -1, 'the collapsible optional block ships
 ok(html.indexOf('data-i18n="inc7"') !== -1, 'the assumptions list renders the new included item');
 ok(html.indexOf('Child Tax Credit and Credit for Other Dependents</a>') !== -1, 'the sources table links the IRS Child Tax Credit page');
 ok(html.indexOf('2026.2') !== -1, 'static HTML carries the new data version');
+
+/* =========================================================
+   15b. Muse QA 2026-12-16 09:14 — W-2 / dependent copy alignment
+   (1) no-credits claims replaced, (2) phase-out is not "single only",
+   (3) ACTC ceiling vs the 15% earned-income limit, (4) Box 3 basis and
+   the California dependent exemption credit note. Static HTML is checked
+   because crawlers read it before any script runs.
+   ========================================================= */
+function decodeEntities(s) {
+  return String(s)
+    .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+function staticText(attr) {
+  const re = new RegExp('data-i18n="' + attr + '"[^>]*>([\\s\\S]*?)<');
+  const m = html.match(re);
+  return m ? decodeEntities(m[1]) : null;
+}
+function staticFaqAnswer(questionStart) {
+  const re = new RegExp('<details class="faq"><summary>' + questionStart + '[\\s\\S]*?<p>([\\s\\S]*?)</p></details>');
+  const m = html.match(re);
+  return m ? decodeEntities(m[1]) : null;
+}
+
+/* (1) top notice and the Not included section no longer contradict the optional inputs */
+ok(!/excludes credits/.test(html), 'top notice no longer claims every credit is excluded (static)');
+ok(H.I18N.en.disclaimerDetail.indexOf('can be included') !== -1 && H.I18N.en.disclaimerDetail.indexOf('other credits') !== -1, 'EN top notice names what is included and what is not');
+ok(H.I18N.ko.disclaimerDetail.indexOf('반영할 수 있고') !== -1 && H.I18N.ko.disclaimerDetail.indexOf('부양가족 면제 크레딧') !== -1, 'KO top notice mirrors the EN scope');
+eq(staticText('disclaimerDetail'), H.I18N.en.disclaimerDetail, 'static top notice equals the EN dictionary (crawler parity)');
+ok(!/Tax credits \(child, education/.test(html), 'Not included no longer lists all tax credits as excluded (static)');
+eq(staticText('excl1'), H.I18N.en.excl1, 'static Not-included item 1 equals the EN dictionary');
+eq(staticText('excl2'), H.I18N.en.excl2, 'static Not-included item 2 equals the EN dictionary');
+eq(staticText('excl4'), H.I18N.en.excl4, 'static Not-included item 4 equals the EN dictionary');
+ok(H.I18N.en.excl2.indexOf('California income tax withheld') !== -1 && H.I18N.en.excl2.indexOf('W-2 wages') === -1, 'EN exclusions no longer claim W-2 wages are out of scope');
+ok(H.I18N.ko.excl2.indexOf('캘리포니아 소득세') !== -1, 'KO exclusions name the California withholding gap');
+ok(H.I18N.en.w8Excluded.indexOf('other than the Child Tax Credit') !== -1 && H.I18N.ko.w8Excluded.indexOf('나머지 세액공제') !== -1, 'W-8BEN scope note qualifies which credits are out');
+ok(H.I18N.en.faqA3.indexOf('other than the Child Tax Credit') !== -1 && H.I18N.ko.faqA3.indexOf('나머지 세액공제') !== -1, 'EN/KO W-8BEN FAQ qualifies the credit scope');
+ok(H.I18N.en.faqA5.indexOf('can include optional W-2 wages') !== -1 && H.I18N.ko.faqA5.indexOf('반영할 수 있지만') !== -1, 'EN/KO tax-advice FAQ states what the estimator can include');
+
+/* (2) the $200,000 phase-out threshold is not presented as single-only */
+for (const [lang, dict] of [['EN', H.I18N.en], ['KO', H.I18N.ko]]) {
+  ok(dict.faqA10.indexOf(lang === 'EN' ? 'married filing separately' : '부부 별도') !== -1, lang + ' FAQ10 states the threshold for every non-joint status');
+  ok(dict.faqA10.indexOf('$400,000') !== -1, lang + ' FAQ10 still states the joint threshold');
+}
+ok(H.I18N.en.faqA10.indexOf('above $200,000 ($400,000 married filing jointly)') === -1, 'EN FAQ10 drops the \'$200,000 single only\' pairing');
+ok(H.I18N.en.srcCTC.indexOf('married filing separately') !== -1 && H.I18N.ko.srcCTC.indexOf('부부 별도') !== -1, 'EN/KO source row names the non-joint statuses for the $200,000 threshold');
+eq(staticText('srcCTC'), H.I18N.en.srcCTC, 'static source row equals the EN dictionary');
+ok(H.I18N.en.w4LimitNonJoint.indexOf('married filing separately') !== -1 && H.I18N.en.w4LimitMfj.indexOf('$400,000') !== -1, 'EN card labels carry both thresholds');
+ok(H.I18N.ko.w4LimitNonJoint.indexOf('부부 별도') !== -1 && H.I18N.ko.w4LimitMfj.indexOf('$400,000') !== -1, 'KO card labels carry both thresholds');
+ok(H.I18N.en.w4NotePhaseout.indexOf('$200,000') !== -1 && H.I18N.en.w4NotePhaseout.indexOf('$400,000') !== -1, 'EN phase-out note states both thresholds');
+ok(H.DATA.ctc.phaseoutThreshold.single === 200000 && H.DATA.ctc.phaseoutThreshold.hoh === 200000 && H.DATA.ctc.phaseoutThreshold.mfj === 400000, 'phase-out data keeps 200k for single/HOH and 400k for MFJ');
+
+/* (3) ACTC $1,700 is a ceiling, limited to 15% of earned income over $2,500 */
+for (const [lang, dict] of [['EN', H.I18N.en], ['KO', H.I18N.ko]]) {
+  ok(dict.faqA10.indexOf('15%') !== -1 && dict.faqA10.indexOf('$2,500') !== -1, lang + ' FAQ10 pairs the $1,700 ceiling with the 15% / $2,500 limit');
+  ok(dict.srcCTC.indexOf('15%') !== -1 && dict.srcCTC.indexOf('$2,500') !== -1, lang + ' source row pairs the $1,700 ceiling with the 15% / $2,500 limit');
+  ok(dict.w4RowRefundable.indexOf('15%') !== -1 && dict.w4RowRefundable.indexOf('$2,500') !== -1, lang + ' result row shows the earned-income limit');
+  ok(dict.w4NoteRefund.indexOf('$2,500') !== -1 && dict.w4NoteRefund.indexOf('$1,700') !== -1, lang + ' refundable note explains the ceiling');
+}
+ok(H.I18N.en.w4RowRefundable.indexOf('$1,700') !== -1, 'EN result row keeps the $1,700 figure it qualifies');
+
+/* (4) W-2 input is described on the Box 3 basis */
+for (const [lang, dict] of [['EN', H.I18N.en], ['KO', H.I18N.ko]]) {
+  ok(dict.labelW2.indexOf('Box 3') !== -1, lang + ' W-2 label names Box 3');
+  ok(dict.hintW2.indexOf('Box 3') !== -1 && dict.hintW2.indexOf('$184,500') !== -1, lang + ' W-2 hint explains the Box 3 wage base');
+  ok(dict.faqA10.indexOf('Box 3') !== -1, lang + ' FAQ10 sends the reader to Box 3');
+}
+eq(staticText('labelW2'), H.I18N.en.labelW2, 'static W-2 label equals the EN dictionary');
+eq(staticText('hintW2'), H.I18N.en.hintW2, 'static W-2 hint equals the EN dictionary');
+ok(H.I18N.en.w4NoteCA.indexOf('dependent exemption credits') !== -1 && H.I18N.ko.w4NoteCA.indexOf('부양가족 면제 크레딧') !== -1, 'EN/KO California note adds the dependent exemption credit gap');
+
+/* FAQ copy parity with the crawler-visible static HTML */
+eq(staticFaqAnswer('How do a W-2 job, withholding and children change my 1099 set-aside\\?'), H.I18N.en.faqA10, 'static FAQ10 answer equals the EN dictionary');
+eq(staticFaqAnswer('Is this calculator tax advice\\?'), H.I18N.en.faqA5, 'static tax-advice FAQ answer equals the EN dictionary');
+eq(staticFaqAnswer('What is Form W-8BEN used for\\?'), H.I18N.en.faqA3, 'static W-8BEN FAQ answer equals the EN dictionary');
+
+/* the card itself shows the thresholds and the CA credit gap */
+click($('#btn-restart'));
+ensureStep1();
+click($('#btn-to-step2'));
+setRaw($('#income'), '320000');
+setRaw($('#w2-wages'), '40000');
+setRaw($('#kids-u17'), '2');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'high-income dependents still calculate');
+const phaseRes = H.calculate({ profile: 'resident_1099', income: 320000, filingStatus: 'single', state: 'ca', w2Wages: 40000, kidsUnder17: 2 });
+ok(phaseRes.credits.phaseout > 0, 'phase-out applies above $200,000');
+ok($('#card-w4').textContent.indexOf('married filing separately') !== -1, 'card phase-out row names every non-joint status');
+ok(!!$('#note-w4-phaseout') && $('#note-w4-phaseout').textContent.indexOf('$400,000') !== -1, 'card note states the $400,000 joint threshold');
+ok($('#note-w4-ca').textContent.indexOf('dependent exemption credits') !== -1, 'card California note states the dependent credit gap');
+H.setLang('ko');
+ok($('#note-w4-phaseout').textContent.indexOf('부부 별도') !== -1, 'KO phase-out note names every non-joint status');
+ok($('#note-w4-ca').textContent.indexOf('부양가족 면제 크레딧') !== -1, 'KO California note states the dependent credit gap');
+H.setLang('en');
+click($('#btn-edit'));
+setRaw($('#income'), '30000');
+setRaw($('#w2-wages'), '');
+setRaw($('#kids-u17'), '1');
+click($('#btn-calculate'));
+ok(visible('#step-3'), 'a refundable-credit case calculates');
+ok($('#card-w4').textContent.indexOf('15% of earned income over $2,500') !== -1, 'card refundable row states the 15% limit');
+click($('#btn-restart'));
+
+/* docs stay in step with the copy */
+ok(readme.indexOf('every filing status except') !== -1 || readme.indexOf('single, head of household and married filing separately') !== -1, 'README states the phase-out threshold for every non-joint status');
+ok(llmsTxt.indexOf('Box 3') !== -1 && llmsTxt.indexOf('15% of earned income over $2,500') !== -1, 'llms.txt carries the Box 3 basis and the ACTC limit');
 
 /* =========================================================
    Done
