@@ -26,7 +26,9 @@ Static, single-file, browser-only estimator for US freelancers, California LLC o
 4. **Prominent YMYL disclaimer** at the top, in the results, and in the footer.
 5. **Privacy**: every calculation runs in the browser. No input is uploaded or sent. Umami counts anonymous, cookieless page views and button clicks only.
 6. **SEO/AEO**: `WebApplication` + `FAQPage` JSON-LD (matching visible EN FAQ copy), `robots.txt` (allows AI crawlers + Bingbot), `sitemap.xml` (hreflang en/ko), `llms.txt`, OG/Twitter meta.
-7. **Bundle CTA placeholder** points to the store front (`https://odongho.gumroad.com/` and `https://payhip.com/odongho`) with `data-pending="true"` until the dedicated $29/$39 bundle product page is published.
+7. **Bundle CTA (live)**: the 2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO) is $39 regular / $29 launch price on Gumroad (`https://odongho.gumroad.com/l/tax-set-aside-pack`) and Payhip (`https://payhip.com/b/ycCfN`). The ZIP (13 files) contains the offline calculator, README PDF, W-9/W-8BEN checklist (EN/KO), quarterly payment calendar + 3 worked examples (EN/KO), Schedule C expense tracker XLSX, invoice template DOCX/PDF (EN/KO), and the California pre-LLC checklist (EN/KO). Build script: `bundle/build_bundle.py` (bundle artifacts stay local and are not published on GitHub Pages).
+8. **SEO/AEO**: `hreflang` alternates in head, statically pre-rendered EN FAQ inside `#faq-list` (9 items) while the KO toggle re-renders, `og:image` / `twitter:image` → `og.png` (1200×630), and a “Last verified: 2026-12-16 (IRS Rev. Proc. 2025-32 · FTB Oct 2026 Indexing)” meta line near the top.
+9. **California standard deduction basis note**: the estimator uses the FTB's announced 2026 indexed standard deduction ($5,900 single / $11,800 joint or HOH; FTB Tax News, October 2026 — 2026 Indexing) with the 2026 California Tax Rate Schedules. The currently posted 2026 Form 540-ES instructions worksheet still prints the 2025 amounts ($5,706 / $11,412) and the 2025 tax table while saying complete 2026 amounts will be posted in late December 2026; the basis note tells visitors to confirm against the final FTB 2026 forms.
 
 ## 2026 data and official sources
 
@@ -40,7 +42,7 @@ All figures live in the `DATA` object at the top of the script in `index.html`. 
 | Schedule SE threshold | Net earnings under $400 → not required | https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes |
 | Federal standard deduction | $16,100 single · $32,200 MFJ · $24,150 HOH | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf |
 | Federal brackets | 10–37%, thresholds in `DATA.federal.brackets` | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf |
-| California standard deduction | $5,900 single · $11,800 joint/HOH | https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html |
+| California standard deduction | $5,900 single · $11,800 joint/HOH (2026 indexing; the currently posted 2026 Form 540-ES worksheet still prints the 2025 $5,706 / $11,412 amounts — see the page's basis note) | https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html |
 | California brackets | 1–12.3%, thresholds in `DATA.california.brackets` | https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf |
 | California LLC annual tax | $800, due April 15 (calendar-year LLCs; first year: 15th day of the 4th month after SOS registration; FTB 3522) | https://www.ftb.ca.gov/forms/2026/2026-3522.pdf |
 | California LLC fee | $900 at $250,000–$499,999; $2,500 at $500,000–$999,999; $6,000 at $1M–$4,999,999; $11,790 at $5M+; estimated fee due 15th day of the 6th month (June 15) via FTB 3536 | https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html |

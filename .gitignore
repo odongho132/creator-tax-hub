@@ -1,0 +1,2 @@
+# Paid bundle artifacts stay local — never publish the paid ZIP on GitHub Pages
+bundle/

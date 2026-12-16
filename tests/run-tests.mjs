@@ -155,7 +155,7 @@ ok(inlineScript.indexOf("t('q' + (idx + 1) + 'Label')") !== -1, 'quarterly dynam
 });
 
 /* FAQ sync between JSON-LD and visible EN copy */
-['1', '2', '3', '4', '5', '6'].forEach(function (i) {
+['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (i) {
   ok(/faqQ/i.test('faqQ'), 'faq key check');
 });
 
@@ -642,10 +642,10 @@ if (ldGraph && ldGraph.WebApplication) {
 }
 if (ldGraph && ldGraph.FAQPage) {
   const faq = ldGraph.FAQPage;
-  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 6, 'FAQPage has 6 questions');
+  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 9, 'FAQPage has 9 questions');
   const qs = faq.mainEntity.map(function (q) { return q.name; });
   const as = faq.mainEntity.map(function (q) { return q.acceptedAnswer && q.acceptedAnswer.text; });
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 9; i++) {
     eq(qs[i - 1], H.I18N.en['faqQ' + i], 'JSON-LD FAQ Q' + i + ' matches visible EN question');
     eq(as[i - 1], H.I18N.en['faqA' + i], 'JSON-LD FAQ A' + i + ' matches visible EN answer');
     ok(typeof qs[i - 1] === 'string' && qs[i - 1].length > 5, 'FAQ Q' + i + ' non-empty');
@@ -655,7 +655,7 @@ if (ldGraph && ldGraph.FAQPage) {
   H.setLang('en');
   const summaries = $$('#faq-list summary').map(function (s) { return s.textContent; });
   const answers = $$('#faq-list p').map(function (p) { return p.textContent; });
-  eq(summaries.length, 6, 'visible FAQ renders 6 questions');
+  eq(summaries.length, 9, 'visible FAQ renders 9 questions');
   eq(JSON.stringify(summaries), JSON.stringify(qs), 'visible FAQ questions equal JSON-LD questions');
   eq(JSON.stringify(answers), JSON.stringify(as), 'visible FAQ answers equal JSON-LD answers');
 }
@@ -802,18 +802,22 @@ ok($$('select').length === 2, 'two select controls (filing status, state)');
 eq($('#income').getAttribute('inputmode'), 'decimal', 'income input uses numeric inputmode');
 
 /* =========================================================
-   14. CTA placeholder links
+   14. Bundle CTA links (live Gumroad + Payhip product pages)
    ========================================================= */
 const cta = $('#bundle-cta');
 ok(!!cta, 'bundle CTA exists');
-eq(cta.getAttribute('href'), 'https://odongho.gumroad.com/', 'bundle CTA points to Gumroad store');
-eq(cta.getAttribute('data-pending'), 'true', 'bundle CTA marked pending placeholder');
+eq(cta.getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'bundle CTA points to the live Gumroad product page');
+ok(!cta.hasAttribute('data-pending'), 'bundle CTA is not marked pending');
 ok(cta.getAttribute('rel').indexOf('noopener') !== -1, 'bundle CTA rel=noopener');
+ok(cta.getAttribute('target') === '_blank', 'bundle CTA opens in a new tab');
 const cta2 = $('#bundle-cta-payhip');
-eq(cta2.getAttribute('href'), 'https://payhip.com/odongho', 'secondary CTA points to Payhip store');
-eq(cta2.getAttribute('data-pending'), 'true', 'Payhip CTA marked pending placeholder');
-ok($('#bundle').textContent.indexOf('$29') !== -1 && $('#bundle').textContent.indexOf('$39') !== -1, 'bundle section shows planned $29/$39 pricing');
-ok($('#bundle').textContent.indexOf('Placeholder link') !== -1, 'bundle section labels the placeholder link');
+eq(cta2.getAttribute('href'), 'https://payhip.com/b/ycCfN', 'secondary CTA points to the live Payhip product page');
+ok(!cta2.hasAttribute('data-pending'), 'Payhip CTA is not marked pending');
+ok(cta2.getAttribute('rel').indexOf('noopener') !== -1, 'Payhip CTA rel=noopener');
+ok($('#bundle').textContent.indexOf('$29') !== -1 && $('#bundle').textContent.indexOf('$39') !== -1, 'bundle section shows $29 launch / $39 regular pricing');
+ok($('#bundle').textContent.indexOf('Freelancer Tax Set-Aside Pack') !== -1, 'bundle section names the live product');
+ok($('#bundle').textContent.indexOf('Placeholder link') === -1 && $('#bundle').textContent.indexOf('In preparation') === -1, 'bundle section no longer carries placeholder copy');
+ok(H.I18N.ko.bundleDesc.indexOf('$39') !== -1 && H.I18N.ko.bundleDesc.indexOf('$29') !== -1, 'KO bundle copy keeps $39 regular / $29 launch pricing');
 
 /* =========================================================
    15. California FTB 540-ES 30% / 40% / 0% / 30% installment split
@@ -954,6 +958,42 @@ ok(readme.indexOf('540-ES') !== -1 && readme.indexOf('30%') !== -1, 'README docu
 ok(llmsTxt.indexOf('540-ES') !== -1 && llmsTxt.indexOf('30% / 40% / 0% / 30%') !== -1, 'llms.txt documents the CA 540-ES split');
 ok(html.indexOf('2026-540-es-instructions.html') !== -1, 'page links the official FTB 540-ES instructions');
 ok(html.indexOf('30% / 40% / 0% / 30%') !== -1, 'page copy includes the 30 / 40 / 0 / 30 split text');
+
+/* =========================================================
+   16. Live SEO / AEO fixes: hreflang, static FAQ, og:image, last verified, basis note
+   ========================================================= */
+const hreflangs = {};
+$$('link[rel="alternate"][hreflang]').forEach(function (l) { hreflangs[l.getAttribute('hreflang')] = l.getAttribute('href'); });
+eq(hreflangs['en'], 'https://odongho132.github.io/creator-tax-hub/', 'head hreflang en matches sitemap');
+eq(hreflangs['ko'], 'https://odongho132.github.io/creator-tax-hub/?lang=ko', 'head hreflang ko matches sitemap');
+eq(hreflangs['x-default'], 'https://odongho132.github.io/creator-tax-hub/', 'head hreflang x-default matches sitemap');
+
+const rawFaq = (html.match(/<div id="faq-list">([\s\S]*?)<\/div>/) || ['', ''])[1];
+eq((rawFaq.match(/<details class="faq">/g) || []).length, 9, 'raw HTML pre-renders all 9 EN FAQ items for non-JS crawlers');
+ok(rawFaq.indexOf('How is self-employment tax calculated for 2026?') !== -1, 'static FAQ carries EN Q1');
+ok(rawFaq.indexOf('Why is my June California estimated tax payment bigger than the others?') !== -1, 'static FAQ carries new EN Q7');
+ok(rawFaq.indexOf('Do I have to make estimated tax payments at all?') !== -1, 'static FAQ carries new EN Q8');
+ok(rawFaq.indexOf('What is the difference between Form W-9 and Form W-8BEN?') !== -1, 'static FAQ carries new EN Q9');
+
+eq($('meta[property="og:image"]').getAttribute('content'), 'https://odongho132.github.io/creator-tax-hub/og.png', 'og:image points to repo social card');
+eq($('meta[name="twitter:image"]').getAttribute('content'), 'https://odongho132.github.io/creator-tax-hub/og.png', 'twitter:image points to repo social card');
+eq($('meta[name="twitter:card"]').getAttribute('content'), 'summary_large_image', 'twitter:card is summary_large_image');
+ok(fs.existsSync(path.join(ROOT, 'og.png')) && fs.statSync(path.join(ROOT, 'og.png')).size > 1000, 'og.png exists in the repo root');
+
+ok(H.I18N.en.metaLine.indexOf('Last verified: 2026-12-16') !== -1 && H.I18N.en.metaLine.indexOf('IRS Rev. Proc. 2025-32') !== -1 && H.I18N.en.metaLine.indexOf('FTB Oct 2026 Indexing') !== -1, 'EN meta line shows last verified date and both official sources');
+ok(H.I18N.ko.metaLine.indexOf('2026-12-16 최종 확인') !== -1 && H.I18N.ko.metaLine.indexOf('FTB 2026년 10월 인덱싱') !== -1, 'KO meta line shows last verified date and both official sources');
+
+ok(H.I18N.en.caStdNote.indexOf('2026 FTB Oct Indexing ($5,900/$11,800), not 2025 Form 540-ES worksheet ($5,706)') !== -1, 'EN CA standard deduction basis note states 2026 indexing vs 2025 worksheet');
+ok(H.I18N.ko.caStdNote.indexOf('2026 FTB 10월 인덱싱($5,900/$11,800), 2025 Form 540-ES 워크시트($5,706) 아님') !== -1, 'KO CA standard deduction basis note states 2026 indexing vs 2025 worksheet');
+ok(html.indexOf('5,706') !== -1 && html.indexOf('2026 FTB Oct Indexing') !== -1, 'basis note is part of static HTML');
+ok(H.I18N.ko.inc6.indexOf('4/15 30% · 6/15 40% · 9/15 납부 없음 · 1/15 30%') !== -1, 'KO inc6 carries the 30 / 40 / 0 / 30 ratio line with dates');
+
+ok(H.I18N.en.faqQ7.indexOf('June California estimated tax payment') !== -1 && H.I18N.en.faqA7.indexOf('70%') !== -1 && H.I18N.en.faqA7.indexOf('15 percentage points') !== -1, 'EN FAQ7 explains the June California 40% payment');
+ok(H.I18N.en.faqQ8.indexOf('estimated tax payments at all') !== -1 && H.I18N.en.faqA8.indexOf('$1,000') !== -1 && H.I18N.en.faqA8.indexOf('90%') !== -1 && H.I18N.en.faqA8.indexOf('110%') !== -1, 'EN FAQ8 covers the $1,000 rule and 90 / 100 / 110 safe harbor');
+ok(H.I18N.en.faqQ9.indexOf('W-9') !== -1 && H.I18N.en.faqQ9.indexOf('W-8BEN') !== -1 && H.I18N.en.faqA9.indexOf('not filed with the IRS') !== -1, 'EN FAQ9 covers the W-9 vs W-8BEN boundary');
+ok(H.I18N.ko.faqQ7.indexOf('6월') !== -1 && H.I18N.ko.faqA7.indexOf('70%') !== -1, 'KO FAQ7 explains the June California payment');
+ok(H.I18N.ko.faqQ8.indexOf('추정세') !== -1 && H.I18N.ko.faqA8.indexOf('$1,000') !== -1 && H.I18N.ko.faqA8.indexOf('110%') !== -1, 'KO FAQ8 covers the $1,000 rule and safe harbor');
+ok(H.I18N.ko.faqQ9.indexOf('W-9') !== -1 && H.I18N.ko.faqQ9.indexOf('W-8BEN') !== -1, 'KO FAQ9 covers W-9 vs W-8BEN');
 
 /* =========================================================
    Done
