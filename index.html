@@ -1387,6 +1387,7 @@ function resultRow(label, value, cls) {
 function renderEstimate(r) {
   const deadlines = getDeadlineStates(new Date());
   const next = deadlines.filter(function (d) { return d.status === 'next'; })[0] || null;
+  const nextIdx = next ? deadlines.indexOf(next) : -1;
   const se = r.se, fed = r.federal, st = r.state;
   let html = '';
   html += '<h2>' + esc(t('resultTitle')) + '</h2>';
@@ -1397,7 +1398,7 @@ function renderEstimate(r) {
   html += '</div>';
   html += '<div class="stat"><div class="k">' + esc(t('perQuarterLabel')) + '</div><div class="v" id="res-per-quarter">' + esc(fmtUSD(r.perQuarter)) + '</div></div>';
   html += '<div class="stat"><div class="k">' + esc(t('effectiveLabel')) + '</div><div class="v" id="res-effective">' + esc(fmtPct(r.effectiveRate)) + '</div></div>';
-  html += '<div class="stat"><div class="k">' + esc(t('nextDueLabel')) + '</div><div class="v" id="res-next-due">' + esc(next ? fmtDate(next.due) : t('noUpcoming')) + '</div>' + (next ? '<div class="s">' + esc(next.id + ' · ' + next.period) + '</div>' : '') + '</div>';
+  html += '<div class="stat"><div class="k">' + esc(t('nextDueLabel')) + '</div><div class="v" id="res-next-due">' + esc(next ? fmtDate(next.due) : t('noUpcoming')) + '</div>' + (next ? '<div class="s">' + esc(t('q' + (nextIdx + 1) + 'Label')) + '</div>' : '') + '</div>';
   html += '</div>';
 
   html += '<div class="cards">';
