@@ -1183,6 +1183,8 @@ ok(H.I18N.en.excl1.indexOf('other than the Child Tax Credit') !== -1, 'exclusion
 ok(H.I18N.ko.excl2.indexOf('W-2') !== -1, 'KO exclusions name the W-2 California withholding gap');
 ok(html.indexOf('w2-wages') !== -1 && html.indexOf('kids-u17') !== -1 && html.indexOf('other-deps') !== -1, 'the four optional inputs exist in the shipped HTML');
 ok(html.indexOf('id="w4-details"') !== -1, 'the collapsible optional block ships in the static HTML');
+ok(html.indexOf('data-i18n="inc7"') !== -1, 'the assumptions list renders the new included item');
+ok(html.indexOf('Child Tax Credit and Credit for Other Dependents</a>') !== -1, 'the sources table links the IRS Child Tax Credit page');
 ok(html.indexOf('2026.2') !== -1, 'static HTML carries the new data version');
 
 /* =========================================================

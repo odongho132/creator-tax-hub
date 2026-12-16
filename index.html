@@ -308,7 +308,8 @@ details.opt-box > summary{cursor:pointer;font-weight:700;padding:12px 0;font-siz
 details.opt-box > summary:hover{color:var(--brand)}
 details.opt-box .opt-body{padding:4px 0 6px}
 details.opt-box .opt-body .field{margin-bottom:14px}
-details.opt-box .opt-body .grid-2{gap:14px}
+details.opt-box .opt-body .grid-2{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){details.opt-box .opt-body .grid-2{grid-template-columns:1fr}}
 .cta-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .cta-card .cta-copy{max-width:62ch}
 .cta-card .cta-btns{display:flex;flex-direction:column;gap:8px;min-width:220px}
@@ -528,6 +529,7 @@ footer p{margin:0 0 8px;max-width:90ch}
             <li data-i18n="inc4">California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.</li>
             <li data-i18n="inc5">California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.</li>
             <li data-i18n="inc6">Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4) in four equal 25% installments. California FTB 540-ES uses the same dates but a 30% / 40% / 0% / 30% split (June 40%, September 0%).</li>
+            <li data-i18n="inc7">Optional W-4-style inputs: W-2 wages, the federal income tax already withheld, and dependents. W-2 wages share the $184,500 Social Security wage base with your 1099 earnings, add to federal and California taxable income, and reduce the federal amount still due together with withholding and the 2026 Child Tax Credit ($2,200 per child under 17) and Credit for Other Dependents ($500 each).</li>
           </ul>
         </div>
         <div class="panel">
