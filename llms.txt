@@ -1,0 +1,31 @@
+# Creator Tax Hub — 1099 Tax Set-Aside Calculator 2026 (EN/KO)
+
+> Free, browser-only educational estimator for the 2026 tax year: self-employment tax (92.35% of net profit × 15.3%; Social Security portion 12.4% capped at $184,500 of net earnings, Medicare 2.9% with no cap), federal income tax, California income tax, the California LLC $800 annual tax reminder, the W-8BEN boundary for international creators, and Form 1040-ES quarterly due dates including 2026 Q4 on January 15, 2027. Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.
+
+All calculations run in the visitor's browser. No account, no upload, no backend. Anonymous, cookieless page views and button clicks are counted with Umami; analytics events contain only a profile type and a coarse income band — never the income amount or any personal information.
+
+## Key pages
+
+- [1099 Tax Set-Aside Calculator 2026](https://odongho132.github.io/creator-tax-hub/): Multi-step estimator with three profiles — US Resident 1099 / Sole proprietor, California LLC (single-member, disregarded), and Non-US / International creator (W-8BEN boundary).
+- [한국어 버전 (Korean)](https://odongho132.github.io/creator-tax-hub/?lang=ko): 1099 세금 적립 계산기 2026 — 분기 추정세·자영업세·캘리포니아 LLC 비용.
+- [Assumptions and official sources](https://odongho132.github.io/creator-tax-hub/#how-it-works): What is included and excluded, with official IRS and California FTB links (last verified 2026-12-16).
+- [FAQ](https://odongho132.github.io/creator-tax-hub/#faq): Self-employment tax, 1040-ES due dates, Form W-8BEN, California LLC $800 tax, whether this is tax advice, and privacy.
+- [Checklist bundle](https://odongho132.github.io/creator-tax-hub/#bundle): 1099 / W-9 / W-8BEN checklists, quarterly calendar, Schedule C expense tracker and invoice template (EN/KO) — in preparation; store link is a placeholder.
+
+## 2026 figures used (official sources)
+
+- Self-employment tax: 92.35% of net profit is net earnings; 15.3% combined (12.4% Social Security + 2.9% Medicare). Social Security wage base for 2026: $184,500; Medicare has no cap. Under $400 of net earnings, Schedule SE is not required. Source: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes and https://www.ssa.gov/faqs/en/questions/KA-02387.html
+- Federal 2026 standard deduction: $16,100 single / $32,200 married filing jointly / $24,150 head of household; 2026 brackets 10%, 12%, 22%, 24%, 32%, 35%, 37%. Source: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+- California 2026 standard deduction: $5,900 single / $11,800 joint or head of household; 2026 FTB tax rate schedules 1%–12.3%. California does not allow the federal deduction for half of self-employment tax. Sources: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf and https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html
+- California LLC: $800 annual tax, due April 15 for calendar-year LLCs (FTB 3522); LLC fee tiers begin at $250,000 of total California income ($900 for $250,000–$499,999), estimated by the 15th day of the 6th month (June 15). Source: https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html
+- Form 1040-ES 2026 due dates: April 15, 2026; June 15, 2026; September 15, 2026; January 15, 2027. Sources: https://www.irs.gov/pub/irs-pdf/f1040es.pdf and https://www.irs.gov/publications/p505
+- Form W-8BEN: given by a foreign individual (beneficial owner) to the withholding agent or payer — not to the IRS; U.S. persons use Form W-9, entities use Form W-8BEN-E; missing form may lead to 30% withholding; Part II treaty claims are optional and not evaluated by this tool. Sources: https://www.irs.gov/forms-pubs/about-form-w-8-ben and https://www.irs.gov/instructions/iw8ben
+
+## Not covered
+
+Tax credits, the QBI deduction (§199A), itemized deductions, other income or withholding, prior-year safe harbor, Additional Medicare Tax, Net Investment Income Tax, treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections or optimization, other states' brackets or local taxes, penalties, and interest.
+
+## Optional
+
+- [robots.txt](https://odongho132.github.io/creator-tax-hub/robots.txt): allows AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, Yeti, kakaotalk-scrap, Daumoa).
+- [sitemap.xml](https://odongho132.github.io/creator-tax-hub/sitemap.xml)

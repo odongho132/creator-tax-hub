@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" id="metaDesc" content="Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice. EN/KO guidance for W-8BEN and California LLC costs.">
+<meta name="theme-color" content="#0f6b5c">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Creator Tax Hub">
+<link rel="canonical" href="https://odongho132.github.io/creator-tax-hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creator Tax Hub">
+<meta property="og:title" content="1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; California LLC Cost">
+<meta property="og:description" content="Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice.">
+<meta property="og:url" content="https://odongho132.github.io/creator-tax-hub/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1099 Tax Set-Aside Calculator 2026 (EN/KO)">
+<meta name="twitter:description" content="2026 self-employment tax, federal &amp; California income tax, 1040-ES dates, California LLC $800 reminder, W-8BEN boundary. Browser-only. Not tax advice.">
+<title id="pageTitle">1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; California LLC Cost</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://odongho132.github.io/creator-tax-hub/#app",
+      "name": "Creator Tax Hub — 1099 Tax Set-Aside Calculator 2026",
+      "alternateName": "1099 세금 적립 계산기 2026",
+      "url": "https://odongho132.github.io/creator-tax-hub/",
+      "description": "Free browser-only 2026 estimator for US freelancers, California LLC owners and international creators: self-employment tax (92.35% × 15.3%, Social Security wage base $184,500), federal income tax, California income tax, the California LLC $800 annual tax, W-8BEN boundary notes, and 1040-ES quarterly due dates including 2026 Q4 on January 15, 2027. Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Tax calculator",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "ko"],
+      "featureList": [
+        "2026 self-employment tax breakdown: 92.35% of net profit × 15.3%, Social Security capped at $184,500 of net earnings, 2.9% Medicare with no cap",
+        "2026 federal income tax estimate with IRS brackets and standard deduction",
+        "California income tax estimate with FTB 2026 rate schedules and standard deduction",
+        "California LLC $800 annual tax reminder and $250,000+ LLC fee tiers",
+        "1040-ES quarterly due dates including 2026 Q4 due January 15, 2027",
+        "W-8BEN boundary guidance for international creators (treaty rates not calculated)",
+        "Runs entirely in the browser; no upload, no account"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Creator Tax Hub",
+        "url": "https://odongho132.github.io/creator-tax-hub/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://odongho132.github.io/creator-tax-hub/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is self-employment tax calculated for 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply your net self-employment profit by 92.35% to get net earnings. Apply 12.4% Social Security tax on net earnings up to the 2026 wage base of $184,500, plus 2.9% Medicare tax on all net earnings with no cap — 15.3% combined. If net earnings are under $400, Schedule SE is not required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When are the 2026 quarterly estimated tax payments due?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the 2026 tax year, Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. You can skip the January 15, 2027 payment if you file your 2026 return by February 1, 2027 and pay the balance due."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Form W-8BEN used for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much is the California LLC annual tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every LLC doing business or organized in California pays an $800 annual tax, due April 15 for calendar-year LLCs (first year: the 15th day of the 4th month after registering with the Secretary of State). If total California income is $250,000 or more, an LLC fee also applies — $900 for $250,000–$499,999 — estimated and paid by the 15th day of the 6th month (June 15 for calendar-year LLCs)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this calculator tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It does not cover tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my income information uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every calculation runs in your browser and nothing you type is uploaded or transmitted. Anonymous, cookieless page views and button clicks are counted with Umami — analytics events contain only your profile type and a coarse income band, never your income amount or any personal information."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f8fb; --surface:#ffffff; --surface-2:#f0f5f9; --text:#11212d; --muted:#51677a; --line:#d7e2ec;
+  --brand:#0f6b5c; --brand-ink:#ffffff; --brand-2:#0b5a87; --accent:#b45309;
+  --warn-bg:#fff7e6; --warn-line:#e0a83a; --warn-text:#6b4700;
+  --ok-bg:#e8f7ee; --ok-text:#14532d; --err-bg:#fdecec; --err-text:#8b1e1e;
+  --chip:#e7f1f8; --chip-text:#0b4a6f;
+  --shadow:0 8px 28px rgba(15,40,60,.08); --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0b141b; --surface:#12212c; --surface-2:#0f1b24; --text:#e7eff5; --muted:#a3b6c6; --line:#243a4d;
+  --brand:#43d9b9; --brand-ink:#06231d; --brand-2:#7cc4ff; --accent:#ffb472;
+  --warn-bg:#33280f; --warn-line:#9c7d2f; --warn-text:#ffe4ad;
+  --ok-bg:#0f2a1c; --ok-text:#a9e9c2; --err-bg:#341616; --err-text:#ffc4c4;
+  --chip:#16344a; --chip-text:#c4e6ff;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--brand-2)}
+.container{width:min(1040px,100% - 32px);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:var(--brand-ink);padding:8px 12px;border-radius:0 0 8px 0;z-index:50}
+.skip-link:focus{left:0}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:0}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--brand)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:10px;font-weight:650;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.25}
+.btn:hover{border-color:var(--brand)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:9px}
+.hero{padding:40px 0 18px}
+.hero h1{font-size:clamp(1.85rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+.hero .lede{font-size:1.08rem;color:var(--muted);max-width:70ch;margin:0 0 16px}
+.meta-line{font-size:.85rem;color:var(--muted);margin:0 0 18px}
+.disclaimer{border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:12px 16px;font-size:.92rem;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.disclaimer .ico{flex:none;font-size:1.1rem;line-height:1.3}
+.disclaimer small{display:block;font-weight:400;margin-top:4px;opacity:.92}
+section{scroll-margin-top:76px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.estimator{margin-top:10px}
+.stepper{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 16px;flex-wrap:wrap}
+.stepper li{flex:1 1 140px;display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+.stepper li .num{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--text);font-size:.78rem;font-weight:800;flex:none}
+.stepper li[aria-current="step"]{border-color:var(--brand);color:var(--text);background:var(--surface)}
+.stepper li[aria-current="step"] .num{background:var(--brand);color:var(--brand-ink)}
+.stepper li.done .num{background:var(--brand-2);color:#fff}
+h2{font-size:1.45rem;letter-spacing:-.01em;line-height:1.25;margin:0 0 6px}
+h3{font-size:1.05rem;margin:0 0 10px;letter-spacing:-.005em}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.step{display:block}
+.step[hidden]{display:none}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 20px}
+.profile-card{position:relative;display:block;cursor:pointer}
+.profile-card input{position:absolute;opacity:0;width:1px;height:1px}
+.profile-body{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);height:100%;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.profile-card input:checked + .profile-body{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.profile-card input:focus-visible + .profile-body{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.profile-body strong{font-size:1.02rem}
+.profile-body span{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;align-self:flex-start;font-size:.72rem;font-weight:700;background:var(--chip);color:var(--chip-text);padding:3px 8px;border-radius:999px;letter-spacing:.01em}
+.field{margin:0 0 18px}
+.field label{display:block;font-weight:650;margin-bottom:5px;font-size:.95rem}
+.field .hint{font-size:.82rem;color:var(--muted);margin:5px 0 0}
+input[type="text"],input[type="number"],select{width:100%;max-width:460px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;font-family:inherit}
+input[type="text"]:focus,input[type="number"]:focus,select:focus{border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.error{color:var(--err-text);background:var(--err-bg);border-radius:9px;padding:8px 12px;font-size:.88rem;margin:0 0 12px;font-weight:600}
+.error:empty{display:none}
+.notice{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.92rem;margin:0 0 16px}
+.notice strong{display:block;margin-bottom:4px}
+.result-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.stat .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.stat .v{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-top:2px;line-height:1.2}
+.stat .s{font-size:.8rem;color:var(--muted);margin-top:2px}
+.stat.hero-stat{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:var(--brand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.card.wide{grid-column:1/-1}
+.rows{width:100%;border-collapse:collapse;font-size:.92rem}
+.rows th,.rows td{padding:7px 0;text-align:left;vertical-align:top;border-bottom:1px dashed var(--line)}
+.rows th{font-weight:500;color:var(--muted);padding-right:12px}
+.rows td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rows tr.total th,.rows tr.total td{border-bottom:0;border-top:2px solid var(--line);padding-top:10px;font-weight:800;color:var(--text);font-size:1rem}
+.rows tr:last-child th,.rows tr:last-child td{border-bottom:0}
+.note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--chip-text);vertical-align:middle;margin-left:6px}
+.badge.ok{background:var(--ok-bg);color:var(--ok-text)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-text)}
+.due-list{list-style:none;margin:0;padding:0}
+.due-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.due-item:last-child{border-bottom:0}
+.due-item .q{font-weight:700}
+.due-item .d{color:var(--muted);font-size:.83rem}
+.due-item .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-item.past{opacity:.62}
+.due-item.next{background:color-mix(in srgb,var(--brand) 10%,transparent);border-radius:10px;padding:10px 12px;margin:0 -6px;border-bottom:0;box-shadow:inset 0 0 0 1px var(--brand)}
+.status{font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.status.past{background:var(--surface-2);color:var(--muted)}
+.status.next{background:var(--brand);color:var(--brand-ink)}
+.status.upcoming{background:var(--chip);color:var(--chip-text)}
+.checklist{margin:0;padding:0;list-style:none;font-size:.9rem}
+.checklist li{position:relative;padding:0 0 10px 22px}
+.checklist li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.checklist li:last-child{padding-bottom:0}
+.w8-list li::before{background:var(--accent)}
+.result-disclaimer{margin-top:16px;font-size:.85rem;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.result-disclaimer strong{color:var(--warn-text)}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.content-section{padding:34px 0 0}
+.content-section h2{font-size:1.5rem}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.list-plain{margin:0;padding-left:18px;font-size:.91rem}
+.list-plain li{margin-bottom:7px}
+table.sources{width:100%;border-collapse:collapse;font-size:.86rem}
+table.sources td{padding:8px 8px 8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.sources td:first-child{white-space:nowrap;font-weight:700;color:var(--muted);width:1%}
+table.sources a{word-break:break-word}
+details.faq{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style-position:outside;margin-left:14px}
+details.faq p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.cta-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta-card .cta-copy{max-width:62ch}
+.cta-card .cta-btns{display:flex;flex-direction:column;gap:8px;min-width:220px}
+.pending{font-size:.76rem;color:var(--muted)}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--surface);padding:24px 0 34px;font-size:.84rem;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:90ch}
+.footer-inner{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.small{font-size:.8rem;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+@media print{
+  .site-header,.stepper,.result-actions,.cta-card,.btn{display:none !important}
+  body{background:#fff;color:#000}
+  .panel,.card,.stat{box-shadow:none;border-color:#999}
+}
+@media (max-width:640px){
+  .panel{padding:18px 14px}
+  .hero{padding:26px 0 12px}
+  .nav{display:none}
+  .due-item{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#estimator">Skip to the calculator</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Creator Tax Hub home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="4" width="26" height="24" rx="5" fill="var(--brand)"/><rect x="8" y="9" width="16" height="6" rx="1.5" fill="var(--brand-ink)" opacity=".92"/><circle cx="10.5" cy="20" r="1.7" fill="var(--brand-ink)"/><circle cx="16" cy="20" r="1.7" fill="var(--brand-ink)"/><circle cx="21.5" cy="20" r="1.7" fill="var(--brand-ink)"/></svg>
+      <span><span data-i18n="brand">Creator Tax Hub</span><small data-i18n="brandSub">2026 · 1099 · California · International</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#estimator" data-i18n="navCalc">Calculator</a>
+      <a href="#how-it-works" data-i18n="navHow">Assumptions</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#bundle" data-i18n="navBundle">Checklist bundle</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn small" id="lang-toggle" aria-label="Switch language">한국어</button>
+      <button type="button" class="btn small" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="container">
+    <section class="hero" aria-labelledby="hero-h1">
+      <h1 id="hero-h1" data-i18n="h1">How much should you set aside from 1099 income?</h1>
+      <p class="lede" data-i18n="lede">A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.</p>
+      <p class="meta-line" data-i18n="metaLine">2026 tax year · Official IRS and California FTB figures · Runs only in your browser</p>
+      <div class="disclaimer" role="note" aria-label="Disclaimer">
+        <span class="ico" aria-hidden="true">⚠️</span>
+        <div>
+          <span data-i18n="disclaimerShort">Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.</span>
+          <small data-i18n="disclaimerDetail">It uses simplified assumptions and excludes credits, the QBI deduction, other income, treaty rates, and S-Corp optimization. Confirm before you file or pay.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="estimator" id="estimator" aria-labelledby="estimator-title">
+      <h2 id="estimator-title" class="sr-only" data-i18n="estimatorTitle">2026 US Freelancer &amp; Creator Tax/Compliance Estimator</h2>
+      <ol class="stepper" id="stepper">
+        <li data-step="1" aria-current="step"><span class="num">1</span><span data-i18n="step1Label">Profile</span></li>
+        <li data-step="2"><span class="num">2</span><span data-i18n="step2Label">Income</span></li>
+        <li data-step="3"><span class="num">3</span><span data-i18n="step3Label">Results</span></li>
+      </ol>
+
+      <div class="panel">
+        <form id="tax-form" novalidate autocomplete="off">
+          <!-- STEP 1 -->
+          <div class="step" id="step-1" data-step-panel="1">
+            <h2 id="step1Title" data-i18n="step1Title">Choose your profile</h2>
+            <p class="sub" data-i18n="step1Note">Estimates use 2026 tax-year figures from IRS and California FTB publications. Pick the one that describes you.</p>
+            <div class="profile-grid" role="radiogroup" aria-labelledby="step1Title">
+              <label class="profile-card">
+                <input type="radio" name="profile" value="resident_1099" checked>
+                <span class="profile-body">
+                  <span class="tag" data-i18n="profileResTag">Schedule C · Schedule SE · 1040-ES</span>
+                  <strong data-i18n="profileResTitle">US Resident — 1099 / Sole proprietor</strong>
+                  <span data-i18n="profileResDesc">Schedule C business income, self-employment tax and Form 1040-ES quarterly estimates. Federal + state.</span>
+                </span>
+              </label>
+              <label class="profile-card">
+                <input type="radio" name="profile" value="ca_llc">
+                <span class="profile-body">
+                  <span class="tag" data-i18n="profileLlcTag">+ $800 CA annual tax</span>
+                  <strong data-i18n="profileLlcTitle">California LLC (single-member, disregarded)</strong>
+                  <span data-i18n="profileLlcDesc">Same federal estimate as a sole proprietor, plus the California LLC $800 annual tax reminder and LLC fee thresholds.</span>
+                </span>
+              </label>
+              <label class="profile-card">
+                <input type="radio" name="profile" value="international">
+                <span class="profile-body">
+                  <span class="tag" data-i18n="profileIntlTag">W-8BEN boundary</span>
+                  <strong data-i18n="profileIntlTitle">Non-US / International creator</strong>
+                  <span data-i18n="profileIntlDesc">Who gives Form W-8BEN to whom and when. Treaty withholding rates are not calculated here.</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="err-profile" role="alert"></p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="btn-to-step2" data-i18n="btnContinue">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step" id="step-2" data-step-panel="2" hidden>
+            <h2 data-i18n="step2Title">Your 2026 estimate</h2>
+            <p class="sub" data-i18n="step2Note">Enter estimates only. Nothing you type leaves your browser.</p>
+
+            <div class="notice" id="intl-step-notice" hidden>
+              <strong data-i18n="intlStepTitle">International creator path</strong>
+              <span data-i18n="intlStepBody">This estimator does not calculate U.S. nonresident (Form 1040-NR) tax or tax-treaty withholding rates. Next you will see the W-8BEN boundary: who gives the form, to whom, and when — plus what this tool does not cover.</span>
+            </div>
+
+            <div id="resident-fields">
+              <div class="field">
+                <label for="income" data-i18n="labelIncome">Estimated annual net self-employment income (USD)</label>
+                <input type="text" id="income" name="income" inputmode="decimal" placeholder="e.g. 75000" aria-describedby="income-hint err-income">
+                <p class="hint" id="income-hint" data-i18n="hintIncome">Net profit after business expenses (what goes on Schedule C). Do not enter gross revenue.</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="filing" data-i18n="labelFiling">Filing status</label>
+                  <select id="filing" name="filing">
+                    <option value="single" data-i18n="optSingle">Single</option>
+                    <option value="mfj" data-i18n="optMfj">Married filing jointly</option>
+                    <option value="hoh" data-i18n="optHoh">Head of household</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="state" data-i18n="labelState">State income tax</label>
+                  <select id="state" name="state">
+                    <option value="ca" data-i18n="optCA">California (FTB 2026 rates)</option>
+                    <option value="none" data-i18n="optNone">No state income tax (e.g. TX, FL, NV, WA*)</option>
+                    <option value="other" data-i18n="optOther">Other state — rough rate</option>
+                  </select>
+                  <p class="hint" id="state-none-hint" data-i18n="hintStateNone">*No broad individual income tax. Local or special taxes are not included.</p>
+                </div>
+              </div>
+
+              <div class="field" id="other-rate-field" hidden>
+                <label for="other-rate" data-i18n="labelOtherRate">State income tax rate (%)</label>
+                <input type="text" id="other-rate" name="other-rate" inputmode="decimal" value="5" aria-describedby="other-rate-hint">
+                <p class="hint" id="other-rate-hint" data-i18n="hintOtherRate">Rough flat estimate only — ignores state brackets and deductions.</p>
+              </div>
+
+              <p class="hint" id="llc-locked-hint" hidden data-i18n="llcStateLocked">California LLC profile uses California rates.</p>
+            </div>
+
+            <p class="error" id="err-income" role="alert"></p>
+            <p class="error" id="err-rate" role="alert"></p>
+
+            <div class="actions">
+              <button type="button" class="btn ghost" id="btn-back-to-step1" data-i18n="btnBack">← Back</button>
+              <button type="button" class="btn primary" id="btn-calculate" data-i18n="btnCalculate">See my estimate</button>
+              <button type="button" class="btn primary" id="btn-intl-w8" data-i18n="btnSeeW8" hidden>See the W-8BEN boundary →</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step-3" data-step-panel="3" hidden>
+          <div id="results-body" aria-live="polite"></div>
+          <div class="result-disclaimer" id="result-disclaimer"></div>
+          <div class="result-actions">
+            <button type="button" class="btn" id="btn-edit" data-i18n="btnEdit">← Edit inputs</button>
+            <button type="button" class="btn ghost" id="btn-restart" data-i18n="btnRestart">Start over</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="how-it-works" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="howTitle">What this estimator includes and excludes</h2>
+      <p class="sub" data-i18n="howIntro">A transparent list of the assumptions behind every number. Tax year 2026 · last verified 2026-12-16.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3 data-i18n="incTitle">Included in the estimate</h3>
+          <ul class="list-plain">
+            <li data-i18n="inc1">Self-employment tax: net earnings = 92.35% of net profit; 12.4% Social Security on net earnings up to the 2026 wage base of $184,500; 2.9% Medicare on all net earnings with no cap.</li>
+            <li data-i18n="inc2">If net earnings from self-employment are under $400, Schedule SE is not required and this estimator shows $0 self-employment tax.</li>
+            <li data-i18n="inc3">Federal income tax: 2026 brackets and standard deduction (Single $16,100; Married filing jointly $32,200; Head of household $24,150) from IRS Rev. Proc. 2025-32, after the deductible half of self-employment tax.</li>
+            <li data-i18n="inc4">California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.</li>
+            <li data-i18n="inc5">California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.</li>
+            <li data-i18n="inc6">Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="exclTitle">Not included (confirm separately)</h3>
+          <ul class="list-plain">
+            <li data-i18n="excl1">Tax credits (child, education, earned income, etc.), itemized deductions, and the QBI deduction (§199A).</li>
+            <li data-i18n="excl2">Other income or withholding: W-2 wages, investments, retirement distributions, prior-year safe harbor, or payments already made.</li>
+            <li data-i18n="excl3">Treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections and salary optimization, and other states' brackets or local taxes.</li>
+            <li data-i18n="excl4">Additional Medicare Tax (0.9% over $200,000 single / $250,000 joint), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.</li>
+            <li data-i18n="excl5">California LLC first-year exceptions, the $800 annual tax due in a different taxable year, or the LLC fee based on total California income rather than net profit alone.</li>
+            <li data-i18n="excl6">This is a simplified educational estimator, not your tax return. Where it does not cover your situation, consult a qualified tax professional.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 data-i18n="sourcesTitle">Official sources (last verified 2026-12-16)</h3>
+        <table class="sources">
+          <tbody>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32 — 2026 tax rate tables and standard deduction</a> <span data-i18n="srcRP">— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">Self-employment tax (Social Security and Medicare taxes)</a> <span data-i18n="srcSE">— 92.35% net earnings, 15.3% combined rate</span></td></tr>
+            <tr><td>SSA</td><td><a href="https://www.ssa.gov/faqs/en/questions/KA-02387.html" target="_blank" rel="noopener">2026 maximum taxable earnings for Social Security: $184,500</a> <span data-i18n="srcSSA">— no maximum for Medicare</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" target="_blank" rel="noopener">2026 Form 1040-ES — Estimated Tax for Individuals</a> <span data-i18n="srcES">— due dates and the January 15, 2027 payment rule</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener">Publication 505 (2026) — Tax Withholding and Estimated Tax</a> <span data-i18n="src505">— $1,000 rule and 90% / 100% / 110% safe harbor</span></td></tr>
+            <tr><td>IRS</td><td><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener">About Form W-8BEN</a> · <a href="https://www.irs.gov/instructions/iw8ben" target="_blank" rel="noopener">Instructions for Form W-8BEN</a> <span data-i18n="srcW8">— who signs it, give it to the payer, not the IRS</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html" target="_blank" rel="noopener">Limited liability company — $800 annual tax and LLC fee</a> <span data-i18n="srcLLC">— $800 annual tax, $250,000+ fee tiers</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" target="_blank" rel="noopener">2026 California Tax Rate Schedules</a> <span data-i18n="srcCARates">— 2026 California brackets</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" target="_blank" rel="noopener">Tax News, October 2026 — 2026 indexing</a> <span data-i18n="srcCAIndex">— standard deduction $5,900 / $11,800</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/forms/2026/2026-3522.pdf" target="_blank" rel="noopener">2026 Instructions for Form FTB 3522 — LLC Tax Voucher</a> <span data-i18n="src3522">— April 15, 2026 due date for calendar-year LLCs</span></td></tr>
+            <tr><td>CA FTB</td><td><a href="https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html" target="_blank" rel="noopener">Employee or independent contractor — Schedule CA adjustments</a> <span data-i18n="srcCASchedCA">— California does not allow the self-employment tax deduction</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="content-section" id="bundle" aria-labelledby="bundle-title">
+      <div class="panel cta-card">
+        <div class="cta-copy">
+          <h2 id="bundle-title" data-i18n="bundleTitle">1099 &amp; International Creator Tax Checklist Bundle (EN/KO)</h2>
+          <p class="sub" data-i18n="bundleDesc">In preparation: 1099 / W-9 / W-8BEN document checklists, a quarterly payment calendar, a Schedule C expense tracker, an invoice template, and a pre-LLC checklist — English and Korean. Planned price: $39 with a $29 launch price.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn primary" id="bundle-cta" href="https://odongho.gumroad.com/" target="_blank" rel="noopener" data-pending="true" data-i18n="bundleCta">Check the store (product page coming soon)</a>
+          <a class="small" id="bundle-cta-payhip" href="https://payhip.com/odongho" target="_blank" rel="noopener" data-pending="true" data-i18n="bundleSecondary">Also on Payhip</a>
+          <span class="pending" data-i18n="bundlePending">Placeholder link until the bundle product page is published.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <p data-i18n="footerPrivacy">Your inputs stay in your browser — nothing is uploaded or sent. Anonymous, cookieless page views and button clicks are counted with Umami; income amounts are never included in analytics events.</p>
+      <p><strong data-i18n="footerDisclaimer">Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.</strong></p>
+      <p data-i18n="footerData">Tax year 2026 · last verified 2026-12-16 · data version 2026.1</p>
+      <p data-i18n="footerAffiliation">Not affiliated with the IRS or the California Franchise Tax Board.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#estimator" data-i18n="navCalc">Calculator</a>
+      <a href="#how-it-works" data-i18n="navHow">Assumptions</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="https://odongho132.github.io/creator-tax-hub/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   DATA — Tax year 2026. Every figure has an official source.
+   Maintenance rule: when a figure changes, bump DATA.version and
+   DATA.lastVerified, update the source table in README.md and the
+   page's Sources section, and re-run tests/run-tests.mjs.
+   ========================================================= */
+const DATA = Object.freeze({
+  version: '2026.1',
+  taxYear: 2026,
+  lastVerified: '2026-12-16',
+  se: Object.freeze({
+    netEarningsFactor: 0.9235,
+    socialSecurityRate: 0.124,
+    medicareRate: 0.029,
+    combinedRate: 0.153,
+    ssWageBase: 184500,
+    minNetEarnings: 400,
+    source: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes'
+  }),
+  federal: Object.freeze({
+    standardDeduction: Object.freeze({ single: 16100, mfj: 32200, hoh: 24150 }),
+    brackets: Object.freeze({
+      single: Object.freeze({
+        thresholds: Object.freeze([0, 12400, 50400, 105700, 201775, 256225, 640600]),
+        rates: Object.freeze([0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37])
+      }),
+      mfj: Object.freeze({
+        thresholds: Object.freeze([0, 24800, 100800, 211400, 403550, 512450, 768700]),
+        rates: Object.freeze([0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37])
+      }),
+      hoh: Object.freeze({
+        thresholds: Object.freeze([0, 17700, 67450, 105700, 201750, 256200, 640600]),
+        rates: Object.freeze([0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37])
+      })
+    }),
+    source: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf'
+  }),
+  california: Object.freeze({
+    standardDeduction: Object.freeze({ single: 5900, mfj: 11800, hoh: 11800 }),
+    brackets: Object.freeze({
+      single: Object.freeze({
+        thresholds: Object.freeze([0, 11456, 27157, 42861, 59498, 75197, 384109, 460927, 768213]),
+        rates: Object.freeze([0.01, 0.02, 0.04, 0.06, 0.08, 0.093, 0.103, 0.113, 0.123])
+      }),
+      mfj: Object.freeze({
+        thresholds: Object.freeze([0, 22912, 54314, 85722, 118996, 150394, 768218, 921854, 1536426]),
+        rates: Object.freeze([0.01, 0.02, 0.04, 0.06, 0.08, 0.093, 0.103, 0.113, 0.123])
+      }),
+      hoh: Object.freeze({
+        thresholds: Object.freeze([0, 22927, 54316, 70018, 86654, 102356, 522385, 626864, 1044771]),
+        rates: Object.freeze([0.01, 0.02, 0.04, 0.06, 0.08, 0.093, 0.103, 0.113, 0.123])
+      })
+    }),
+    sourceRates: 'https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf',
+    sourceIndexing: 'https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html'
+  }),
+  llc: Object.freeze({
+    annualTax: 800,
+    annualDue: '2026-04-15',
+    annualDueText: 'April 15',
+    feeThreshold: 250000,
+    feeTiers: Object.freeze([
+      Object.freeze({ min: 250000, fee: 900, label: '$250,000–$499,999' }),
+      Object.freeze({ min: 500000, fee: 2500, label: '$500,000–$999,999' }),
+      Object.freeze({ min: 1000000, fee: 6000, label: '$1,000,000–$4,999,999' }),
+      Object.freeze({ min: 5000000, fee: 11790, label: '$5,000,000 or more' })
+    ]),
+    source: 'https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html'
+  }),
+  quarterly: Object.freeze([
+    Object.freeze({ id: 'Q1', period: 'Jan 1 – Mar 31', due: '2026-04-15' }),
+    Object.freeze({ id: 'Q2', period: 'Apr 1 – May 31', due: '2026-06-15' }),
+    Object.freeze({ id: 'Q3', period: 'Jun 1 – Aug 31', due: '2026-09-15' }),
+    Object.freeze({ id: 'Q4', period: 'Sep 1 – Dec 31', due: '2027-01-15' })
+  ]),
+  estimatedTaxThreshold: 1000,
+  safeHarbor: Object.freeze({ currentYearPct: 0.90, priorYearPct: 1.00, highIncomePriorYearPct: 1.10, highIncomeAGI: 150000 }),
+  sources: Object.freeze({
+    estimatedTax: 'https://www.taxpayeradvocate.irs.gov/news/tax-tips/estimated-payments/2026/01/',
+    form1040es: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf',
+    publication505: 'https://www.irs.gov/publications/p505',
+    w8ben: 'https://www.irs.gov/forms-pubs/about-form-w-8-ben',
+    w8benInstructions: 'https://www.irs.gov/instructions/iw8ben',
+    ssaWageBase: 'https://www.ssa.gov/faqs/en/questions/KA-02387.html',
+    ftbLLC: 'https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html',
+    ftb3522: 'https://www.ftb.ca.gov/forms/2026/2026-3522.pdf',
+    ftbScheduleCA: 'https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html'
+  })
+});
+
+/* =========================================================
+   I18N — English / Korean (identical key sets)
+   ========================================================= */
+const I18N = {
+  en: {
+    metaTitle: '1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax & California LLC Cost',
+    metaDesc: 'Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice. EN/KO guidance for W-8BEN and California LLC costs.',
+    brand: 'Creator Tax Hub',
+    brandSub: '2026 · 1099 · California · International',
+    navCalc: 'Calculator',
+    navHow: 'Assumptions',
+    navFaq: 'FAQ',
+    navBundle: 'Checklist bundle',
+    langToggleAria: 'Switch language',
+    themeToggleAria: 'Toggle dark mode',
+    h1: 'How much should you set aside from 1099 income?',
+    lede: 'A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.',
+    metaLine: '2026 tax year · Official IRS and California FTB figures · Runs only in your browser',
+    disclaimerShort: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
+    disclaimerDetail: 'It uses simplified assumptions and excludes credits, the QBI deduction, other income, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
+    estimatorTitle: '2026 US Freelancer & Creator Tax/Compliance Estimator',
+    step1Label: 'Profile',
+    step2Label: 'Income',
+    step3Label: 'Results',
+    step1Title: 'Choose your profile',
+    step1Note: 'Estimates use 2026 tax-year figures from IRS and California FTB publications. Pick the one that describes you.',
+    profileResTag: 'Schedule C · Schedule SE · 1040-ES',
+    profileResTitle: 'US Resident — 1099 / Sole proprietor',
+    profileResDesc: 'Schedule C business income, self-employment tax and Form 1040-ES quarterly estimates. Federal + state.',
+    profileLlcTag: '+ $800 CA annual tax',
+    profileLlcTitle: 'California LLC (single-member, disregarded)',
+    profileLlcDesc: 'Same federal estimate as a sole proprietor, plus the California LLC $800 annual tax reminder and LLC fee thresholds.',
+    profileIntlTag: 'W-8BEN boundary',
+    profileIntlTitle: 'Non-US / International creator',
+    profileIntlDesc: 'Who gives Form W-8BEN to whom and when. Treaty withholding rates are not calculated here.',
+    btnContinue: 'Continue →',
+    step2Title: 'Your 2026 estimate',
+    step2Note: 'Enter estimates only. Nothing you type leaves your browser.',
+    intlStepTitle: 'International creator path',
+    intlStepBody: 'This estimator does not calculate U.S. nonresident (Form 1040-NR) tax or tax-treaty withholding rates. Next you will see the W-8BEN boundary: who gives the form, to whom, and when — plus what this tool does not cover.',
+    labelIncome: 'Estimated annual net self-employment income (USD)',
+    hintIncome: 'Net profit after business expenses (what goes on Schedule C). Do not enter gross revenue.',
+    labelFiling: 'Filing status',
+    optSingle: 'Single',
+    optMfj: 'Married filing jointly',
+    optHoh: 'Head of household',
+    labelState: 'State income tax',
+    optCA: 'California (FTB 2026 rates)',
+    optNone: 'No state income tax (e.g. TX, FL, NV, WA*)',
+    optOther: 'Other state — rough rate',
+    hintStateNone: '*No broad individual income tax. Local or special taxes are not included.',
+    labelOtherRate: 'State income tax rate (%)',
+    hintOtherRate: 'Rough flat estimate only — ignores state brackets and deductions.',
+    llcStateLocked: 'California LLC profile uses California rates.',
+    btnBack: '← Back',
+    btnCalculate: 'See my estimate',
+    btnSeeW8: 'See the W-8BEN boundary →',
+    btnEdit: '← Edit inputs',
+    btnRestart: 'Start over',
+    errProfile: 'Choose a profile to continue.',
+    errIncome: 'Enter an estimated annual net income of $0 or more (up to $100,000,000).',
+    errRate: 'Enter a state rate between 0 and 20.',
+    resultTitle: 'Your 2026 set-aside estimate',
+    resultSub: 'Simplified estimate for the 2026 tax year. Figures are rounded.',
+    bigLabel: 'Estimated annual set-aside',
+    perQuarterLabel: 'Quarterly set-aside (4 equal payments)',
+    effectiveLabel: 'Effective rate on net income',
+    nextDueLabel: 'Next due date',
+    noUpcoming: 'No 2026 payments remaining',
+    llcIncludedNote: 'Includes the $800 California LLC annual tax, which is paid separately by April 15.',
+    seTitle: 'Self-employment tax (Schedule SE)',
+    rowNetIncome: 'Net self-employment income',
+    rowNetEarnings: 'Net earnings (92.35% of net profit)',
+    rowSS: 'Social Security portion (12.4% up to $184,500)',
+    rowMedicare: 'Medicare portion (2.9%, no cap)',
+    rowSETotal: 'Total self-employment tax',
+    rowSEDeduct: 'Deductible half of SE tax (federal)',
+    noteSECap: 'Cap reached: Social Security tax applies only to the first $184,500 of net earnings; Medicare has no cap.',
+    noteSEThreshold: 'Net earnings are under $400, so Schedule SE is not required and self-employment tax is $0.',
+    fedTitle: 'Federal income tax estimate',
+    rowAGI: 'Adjusted gross income (net income − half of SE tax)',
+    rowStdDed: 'Standard deduction (2026)',
+    rowTaxable: 'Taxable income',
+    rowFedTax: 'Estimated federal income tax',
+    rowMarginal: 'Marginal bracket',
+    noteFed: 'Excludes tax credits, the QBI deduction (§199A), itemized deductions, and other income or withholding.',
+    stateTitle: 'State income tax estimate',
+    rowCAStd: 'California standard deduction (2026)',
+    rowCATaxable: 'California taxable income (simplified)',
+    rowCATax: 'Estimated California income tax',
+    stateNoneText: 'No broad state individual income tax is included — $0 estimated here. Local or special taxes are not included.',
+    stateOtherText: 'Rough flat-rate estimate at {rate}%: {amount}. Ignores state brackets and deductions.',
+    noteCA: 'California does not allow the federal deduction for half of self-employment tax. This estimate excludes California exemption credits, the 1% Mental Health Services surcharge over $1M, and other Schedule CA adjustments.',
+    llcTitle: 'California LLC $800 annual tax',
+    llcRowTax: 'Annual LLC tax (FTB 3522)',
+    llcDue: 'Due April 15 each year for calendar-year LLCs. First year: the 15th day of the 4th month after registering with the California Secretary of State. Use Form FTB 3522.',
+    llcFeeLow: 'If total California income reaches $250,000, an LLC fee also applies — $900 for $250,000–$499,999 — estimated and paid by the 15th day of the 6th month (June 15 for calendar-year LLCs) using FTB 3536.',
+    llcFeeHit: 'At this income level an estimated LLC fee of {fee} may apply ({range}) — due the 15th day of the 6th month (June 15 for calendar-year LLCs) using FTB 3536.',
+    llcNotIncluded: 'The $800 is included in the annual set-aside total but not in the four quarterly 1040-ES installments.',
+    qTitle: '2026 quarterly due dates (Form 1040-ES)',
+    qSafeHarbor: 'Estimated tax is generally required if you expect to owe $1,000 or more for 2026. To avoid the underpayment penalty, pay at least 90% of your 2026 tax or 100% of your 2025 tax (110% if your 2025 AGI was over $150,000).',
+    q4Note: 'The January 15, 2027 payment is not required if you file your 2026 return by February 1, 2027 and pay the balance due. If a due date falls on a weekend or holiday, use the next business day.',
+    qCAHint: 'California estimated tax (FTB 540-ES) uses the same four dates for most calendar-year filers.',
+    statusPast: 'Past due',
+    statusNext: 'Next due',
+    statusUpcoming: 'Scheduled',
+    q1Label: 'Q1 · Jan 1 – Mar 31',
+    q2Label: 'Q2 · Apr 1 – May 31',
+    q3Label: 'Q3 · Jun 1 – Aug 31',
+    q4Label: 'Q4 · Sep 1 – Dec 31',
+    intlResultTitle: 'W-8BEN boundary — what this form does and does not settle',
+    intlResultSub: 'General IRS guidance only. This tool does not determine your treaty eligibility, withholding rate, or U.S. tax.',
+    w8Who: 'Who uses it: a foreign individual (nonresident alien) who is the beneficial owner of U.S.-source income subject to withholding.',
+    w8Not: 'Not for: U.S. citizens or resident aliens (use Form W-9), entities (Form W-8BEN-E), income effectively connected with a U.S. trade or business (Form W-8ECI), or personal services performed in the U.S. (Form 8233 or W-4).',
+    w8Give: 'Give it to: the withholding agent or payer who requests it, before payment is made. Do not send Form W-8BEN to the IRS.',
+    w8Why: 'What it does: establishes foreign status and beneficial ownership. Part II can claim an income-tax-treaty withholding rate only if you are a resident of a treaty country and eligible for that benefit.',
+    w8Missing: 'If you do not provide it when requested, the payer may withhold at the statutory 30% rate.',
+    w8Update: 'If a certification on the form becomes incorrect, submit a new form within 30 days; generally give a separate form to each withholding agent.',
+    w8Excluded: 'Not calculated here: tax-treaty rate calculations, U.S. nonresident (Form 1040-NR) tax, S-Corp optimization, and tax credits. See the IRS instructions and a qualified tax professional.',
+    resultFooter: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed. Based on 2026 IRS and California FTB figures (verified 2026-12-16).',
+    howTitle: 'What this estimator includes and excludes',
+    howIntro: 'A transparent list of the assumptions behind every number. Tax year 2026 · last verified 2026-12-16.',
+    incTitle: 'Included in the estimate',
+    inc1: 'Self-employment tax: net earnings = 92.35% of net profit; 12.4% Social Security on net earnings up to the 2026 wage base of $184,500; 2.9% Medicare on all net earnings with no cap.',
+    inc2: 'If net earnings from self-employment are under $400, Schedule SE is not required and this estimator shows $0 self-employment tax.',
+    inc3: 'Federal income tax: 2026 brackets and standard deduction (Single $16,100; Married filing jointly $32,200; Head of household $24,150) from IRS Rev. Proc. 2025-32, after the deductible half of self-employment tax.',
+    inc4: 'California income tax: 2026 FTB rate schedules and standard deduction ($5,900 single; $11,800 joint or head of household), simplified. California does not allow the federal deduction for half of self-employment tax.',
+    inc5: 'California LLC: $800 annual tax reminder, and the LLC fee tiers when total California income is $250,000 or more.',
+    inc6: 'Quarterly due dates: 2026 Form 1040-ES deadlines April 15, June 15, September 15, 2026 and January 15, 2027 (2026 Q4).',
+    exclTitle: 'Not included (confirm separately)',
+    excl1: 'Tax credits (child, education, earned income, etc.), itemized deductions, and the QBI deduction (§199A).',
+    excl2: 'Other income or withholding: W-2 wages, investments, retirement distributions, prior-year safe harbor, or payments already made.',
+    excl3: 'Treaty withholding-rate calculations, nonresident (Form 1040-NR) tax, S-Corp elections and salary optimization, and other states\' brackets or local taxes.',
+    excl4: 'Additional Medicare Tax (0.9% over $200,000 single / $250,000 joint), Net Investment Income Tax, California exemption credits, the 1% Mental Health Services surcharge over $1M, penalties, and interest.',
+    excl5: 'California LLC first-year exceptions, the $800 annual tax due in a different taxable year, or the LLC fee based on total California income rather than net profit alone.',
+    excl6: 'This is a simplified educational estimator, not your tax return. Where it does not cover your situation, consult a qualified tax professional.',
+    sourcesTitle: 'Official sources (last verified 2026-12-16)',
+    srcRP: '— 2026 brackets, $16,100 / $32,200 / $24,150 standard deduction',
+    srcSE: '— 92.35% net earnings, 15.3% combined rate',
+    srcSSA: '— no maximum for Medicare',
+    srcES: '— due dates and the January 15, 2027 payment rule',
+    src505: '— $1,000 rule and 90% / 100% / 110% safe harbor',
+    srcW8: '— who signs it, give it to the payer, not the IRS',
+    srcLLC: '— $800 annual tax, $250,000+ fee tiers',
+    srcCARates: '— 2026 California brackets',
+    srcCAIndex: '— standard deduction $5,900 / $11,800',
+    src3522: '— April 15, 2026 due date for calendar-year LLCs',
+    srcCASchedCA: '— California does not allow the self-employment tax deduction',
+    faqTitle: 'Frequently asked questions',
+    faqQ1: 'How is self-employment tax calculated for 2026?',
+    faqA1: 'Multiply your net self-employment profit by 92.35% to get net earnings. Apply 12.4% Social Security tax on net earnings up to the 2026 wage base of $184,500, plus 2.9% Medicare tax on all net earnings with no cap — 15.3% combined. If net earnings are under $400, Schedule SE is not required.',
+    faqQ2: 'When are the 2026 quarterly estimated tax payments due?',
+    faqA2: 'For the 2026 tax year, Form 1040-ES payments are due April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. You can skip the January 15, 2027 payment if you file your 2026 return by February 1, 2027 and pay the balance due.',
+    faqQ3: 'What is Form W-8BEN used for?',
+    faqA3: 'Form W-8BEN is given by a foreign individual who is the beneficial owner of U.S.-source income to the withholding agent or payer — not to the IRS. It establishes foreign status and beneficial ownership, and Part II can claim an income-tax-treaty withholding rate if you are eligible. This calculator does not compute treaty rates, nonresident (Form 1040-NR) tax, S-Corp optimization, or tax credits.',
+    faqQ4: 'How much is the California LLC annual tax?',
+    faqA4: 'Every LLC doing business or organized in California pays an $800 annual tax, due April 15 for calendar-year LLCs (first year: the 15th day of the 4th month after registering with the Secretary of State). If total California income is $250,000 or more, an LLC fee also applies — $900 for $250,000–$499,999 — estimated and paid by the 15th day of the 6th month (June 15 for calendar-year LLCs).',
+    faqQ5: 'Is this calculator tax advice?',
+    faqA5: 'No. It is an educational estimator only — not tax, legal, or CPA advice, and no tax savings are guaranteed. It does not cover tax credits, the QBI deduction, itemized deductions, other income, or your full tax return; confirm your numbers with a qualified tax professional or the official IRS and California FTB instructions.',
+    faqQ6: 'Is my income information uploaded anywhere?',
+    faqA6: 'No. Every calculation runs in your browser and nothing you type is uploaded or transmitted. Anonymous, cookieless page views and button clicks are counted with Umami — analytics events contain only your profile type and a coarse income band, never your income amount or any personal information.',
+    bundleTitle: '1099 & International Creator Tax Checklist Bundle (EN/KO)',
+    bundleDesc: 'In preparation: 1099 / W-9 / W-8BEN document checklists, a quarterly payment calendar, a Schedule C expense tracker, an invoice template, and a pre-LLC checklist — English and Korean. Planned price: $39 with a $29 launch price.',
+    bundleCta: 'Check the store (product page coming soon)',
+    bundleSecondary: 'Also on Payhip',
+    bundlePending: 'Placeholder link until the bundle product page is published.',
+    footerPrivacy: 'Your inputs stay in your browser — nothing is uploaded or sent. Anonymous, cookieless page views and button clicks are counted with Umami; income amounts are never included in analytics events.',
+    footerDisclaimer: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
+    footerData: 'Tax year 2026 · last verified 2026-12-16 · data version 2026.1',
+    footerAffiliation: 'Not affiliated with the IRS or the California Franchise Tax Board.',
+    monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  },
+  ko: {
+    metaTitle: '1099 세금 적립 계산기 2026 — 분기 추정세·자영업세·캘리포니아 LLC 비용',
+    metaDesc: '2026년 자영업세, 연방·캘리포니아 소득세, 1040-ES 분기 적립액을 브라우저에서 추정합니다. 업로드 없음. 교육용 추정치이며 세무·법률 조언이 아닙니다. W-8BEN·캘리포니아 LLC 안내.',
+    brand: 'Creator Tax Hub',
+    brandSub: '2026 · 1099 · 캘리포니아 · 국제',
+    navCalc: '계산기',
+    navHow: '계산 가정',
+    navFaq: '자주 묻는 질문',
+    navBundle: '체크리스트 번들',
+    langToggleAria: '언어 전환',
+    themeToggleAria: '다크 모드 전환',
+    h1: '1099 소득에서 세금으로 얼마를 적립해야 할까요?',
+    lede: '2026년 미국 프리랜서, 캘리포니아 LLC 소유자, 국제 크리에이터를 위한 무료 브라우저 전용 추정기: 자영업세, 연방·캘리포니아 소득세, 1040-ES 분기 납부 기한 4회를 한 번에.',
+    metaLine: '2026 과세연도 · IRS·캘리포니아 FTB 공식 수치 · 브라우저에서만 실행',
+    disclaimerShort: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
+    disclaimerDetail: '단순화된 가정을 사용하며 세액공제, QBI 공제, 다른 소득, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
+    estimatorTitle: '2026 미국 프리랜서·크리에이터 세금/컴플라이언스 추정기',
+    step1Label: '프로필',
+    step2Label: '소득',
+    step3Label: '결과',
+    step1Title: '프로필을 선택하세요',
+    step1Note: '2026 과세연도 IRS·캘리포니아 FTB 공식 수치를 사용합니다. 나에게 맞는 항목을 고르세요.',
+    profileResTag: 'Schedule C · Schedule SE · 1040-ES',
+    profileResTitle: '미국 거주자 — 1099 / 개인사업자',
+    profileResDesc: 'Schedule C 사업소득, 자영업세, Form 1040-ES 분기 추정세. 연방 + 주 세금.',
+    profileLlcTag: '+ $800 캘리포니아 연간세',
+    profileLlcTitle: '캘리포니아 LLC (단독 멤버, 무시되는 법인)',
+    profileLlcDesc: '개인사업자와 같은 연방 추정치에 캘리포니아 LLC 연 $800 세금 알림과 LLC 수수료 구간을 더합니다.',
+    profileIntlTag: 'W-8BEN 경계',
+    profileIntlTitle: '비미국 거주 / 국제 크리에이터',
+    profileIntlDesc: 'Form W-8BEN을 누가 누구에게 언제 주는지 안내합니다. 조약 원천징수 세율은 계산하지 않습니다.',
+    btnContinue: '계속 →',
+    step2Title: '2026년 추정치 입력',
+    step2Note: '추정치만 입력하세요. 입력한 내용은 브라우저 밖으로 나가지 않습니다.',
+    intlStepTitle: '국제 크리에이터 경로',
+    intlStepBody: '이 계산기는 미국 비거주자(Form 1040-NR) 세금이나 조세조약 원천징수 세율을 계산하지 않습니다. 다음 화면에서 W-8BEN 경계 — 누가 누구에게 언제 제출하는지, 이 도구가 다루지 않는 범위 — 를 보여 드립니다.',
+    labelIncome: '연간 자영업 순소득 추정액 (USD)',
+    hintIncome: '사업 경비를 뺀 순이익(Schedule C 기준). 총매출이 아닙니다.',
+    labelFiling: '신고 지위',
+    optSingle: '미혼(싱글)',
+    optMfj: '부부 공동신고',
+    optHoh: '세대주',
+    labelState: '주 소득세',
+    optCA: '캘리포니아 (FTB 2026 세율)',
+    optNone: '주 소득세 없음 (예: TX, FL, NV, WA*)',
+    optOther: '다른 주 — 대략 세율',
+    hintStateNone: '*일반 개인 소득세가 없는 주. 지방세·특별세는 포함되지 않습니다.',
+    labelOtherRate: '주 소득세율 (%)',
+    hintOtherRate: '단순 정률 추정치 — 주별 구간·공제는 반영하지 않습니다.',
+    llcStateLocked: '캘리포니아 LLC 프로필은 캘리포니아 세율을 사용합니다.',
+    btnBack: '← 이전',
+    btnCalculate: '추정치 보기',
+    btnSeeW8: 'W-8BEN 경계 보기 →',
+    btnEdit: '← 입력 수정',
+    btnRestart: '처음부터',
+    errProfile: '계속하려면 프로필을 선택하세요.',
+    errIncome: '$0 이상 $100,000,000 이하의 연간 순소득 추정액을 입력하세요.',
+    errRate: '0~20 사이의 주 세율을 입력하세요.',
+    resultTitle: '2026년 적립 추정치',
+    resultSub: '2026 과세연도 단순화 추정치입니다. 금액은 반올림했습니다.',
+    bigLabel: '연간 적립 추정액',
+    perQuarterLabel: '분기 적립액 (4회 균등)',
+    effectiveLabel: '순소득 대비 실효세율',
+    nextDueLabel: '다음 납부 기한',
+    noUpcoming: '남은 2026년 납부 일정 없음',
+    llcIncludedNote: '4월 15일에 별도로 내는 캘리포니아 LLC 연 $800 세금이 포함된 금액입니다.',
+    seTitle: '자영업세 (Schedule SE)',
+    rowNetIncome: '자영업 순소득',
+    rowNetEarnings: '자영업 순이익 (순소득의 92.35%)',
+    rowSS: '사회보장세 (12.4%, 순이익 $184,500까지)',
+    rowMedicare: '메디케어세 (2.9%, 상한 없음)',
+    rowSETotal: '자영업세 합계',
+    rowSEDeduct: '자영업세 공제액 (연방, 1/2)',
+    noteSECap: '상한 도달: 사회보장세는 순이익 첫 $184,500에만 붙고, 메디케어세는 상한이 없습니다.',
+    noteSEThreshold: '순이익이 $400 미만이라 Schedule SE 제출 의무가 없고 자영업세는 $0입니다.',
+    fedTitle: '연방 소득세 추정',
+    rowAGI: '조정총소득 (순소득 − 자영업세 1/2)',
+    rowStdDed: '표준공제 (2026)',
+    rowTaxable: '과세소득',
+    rowFedTax: '연방 소득세 추정액',
+    rowMarginal: '한계세율 구간',
+    noteFed: '세액공제, QBI 공제(§199A), 항목별 공제, 다른 소득·원천징수는 제외합니다.',
+    stateTitle: '주 소득세 추정',
+    rowCAStd: '캘리포니아 표준공제 (2026)',
+    rowCATaxable: '캘리포니아 과세소득 (단순화)',
+    rowCATax: '캘리포니아 소득세 추정액',
+    stateNoneText: '일반 주 개인 소득세가 없는 주로 — 여기서는 $0으로 추정합니다. 지방세·특별세는 제외합니다.',
+    stateOtherText: '{rate}% 정률 단순 추정: {amount}. 주별 구간·공제는 반영하지 않습니다.',
+    noteCA: '캘리포니아는 자영업세 1/2 연방 공제를 허용하지 않습니다. 이 추정치는 캘리포니아 면세점(개인 예외) 공제, $1M 초과 1% 정신건강서비스 부가세, 기타 Schedule CA 조정을 제외합니다.',
+    llcTitle: '캘리포니아 LLC 연 $800 세금',
+    llcRowTax: '연간 LLC 세금 (FTB 3522)',
+    llcDue: '캘린더 연도 LLC는 매년 4월 15일까지입니다. 첫 해: 캘리포니아 주무장관(Secretary of State) 등록 후 4개월째 15일. Form FTB 3522로 납부합니다.',
+    llcFeeLow: '캘리포니아 총소득이 $250,000 이상이면 LLC 수수료도 붙습니다 — $250,000~$499,999 구간 $900 — 6개월째 15일(캘린더 연도 기준 6월 15일)까지 FTB 3536으로 예납합니다.',
+    llcFeeHit: '이 소득 수준은 LLC 수수료 {fee}({range}) 대상일 수 있습니다 — 6개월째 15일(캘린더 연도 기준 6월 15일)까지 FTB 3536으로 예납합니다.',
+    llcNotIncluded: '$800은 연간 적립 총액에는 포함되지만 분기 1040-ES 4회 납부액에는 포함되지 않습니다.',
+    qTitle: '2026년 분기 납부 기한 (Form 1040-ES)',
+    qSafeHarbor: '2026년에 $1,000 이상 낼 것으로 예상되면 일반적으로 추정세 납부가 필요합니다. 과소납부 페널티를 피하려면 2026년 세금의 90% 이상 또는 2025년 세금의 100%(2025년 AGI $150,000 초과 시 110%) 이상을 내세요.',
+    q4Note: '2027년 1월 15일 납부는 2027년 2월 1일까지 2026년 신고서를 제출하고 잔액을 함께 납부하면 필요하지 않습니다. 기한이 주말·공휴일이면 다음 영업일이 기한입니다.',
+    qCAHint: '캘리포니아 추정세(FTB 540-ES)도 대부분의 캘린더 연도 신고자에게 같은 4개 기한을 씁니다.',
+    statusPast: '지난 기한',
+    statusNext: '다음 기한',
+    statusUpcoming: '예정',
+    q1Label: 'Q1 · 1월 1일 – 3월 31일',
+    q2Label: 'Q2 · 4월 1일 – 5월 31일',
+    q3Label: 'Q3 · 6월 1일 – 8월 31일',
+    q4Label: 'Q4 · 9월 1일 – 12월 31일',
+    intlResultTitle: 'W-8BEN 경계 — 이 서식이 정하는 것과 정하지 않는 것',
+    intlResultSub: 'IRS 일반 안내일 뿐입니다. 조약 적용 자격, 원천징수 세율, 미국 세금을 판정하지 않습니다.',
+    w8Who: '누가 쓰나요: 미국 원천 소득의 수익적 소유자인 외국 개인(비거주자)입니다.',
+    w8Not: '쓰면 안 되는 경우: 미국 시민·거주자(Form W-9), 법인(Form W-8BEN-E), 미국 내 사업과 실질적으로 관련된 소득(Form W-8ECI), 미국 내에서 수행한 개인 용역(Form 8233 또는 W-4).',
+    w8Give: '제출처: 요청하는 원천징수의무자 또는 지급인에게 지급 전에 제출합니다. Form W-8BEN을 IRS로 보내지 마세요.',
+    w8Why: '하는 일: 외국인 지위와 수익적 소유자임을 확인합니다. Part II는 조약국 거주자이고 해당 혜택 자격이 있을 때만 조세조약 원천징수 세율을 주장할 수 있습니다.',
+    w8Missing: '요청받았을 때 제출하지 않으면 지급인이 법정 30% 세율로 원천징수할 수 있습니다.',
+    w8Update: '서식의 확인 사항이 사실과 달라지면 30일 이내에 새 서식을 제출하세요. 일반적으로 원천징수의무자마다 별도로 제출합니다.',
+    w8Excluded: '여기서 계산하지 않음: 조세조약 세율 계산, 미국 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 세액공제. IRS 지침과 자격 있는 세무 전문가를 확인하세요.',
+    resultFooter: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다. 2026 IRS·캘리포니아 FTB 공식 수치 기준(2026-12-16 확인).',
+    howTitle: '이 계산기가 포함하는 것과 제외하는 것',
+    howIntro: '모든 숫자 뒤의 가정을 투명하게 정리했습니다. 2026 과세연도 · 2026-12-16 최종 확인.',
+    incTitle: '포함되는 항목',
+    inc1: '자영업세: 순이익의 92.35%가 자영업 순이익; 사회보장세 12.4%는 2026년 상한 $184,500까지, 메디케어세 2.9%는 상한 없이 모든 순이익에 적용.',
+    inc2: '자영업 순이익이 $400 미만이면 Schedule SE 제출 의무가 없어 이 계산기는 자영업세를 $0으로 표시합니다.',
+    inc3: '연방 소득세: IRS Rev. Proc. 2025-32의 2026년 세율 구간과 표준공제(싱글 $16,100, 부부 공동 $32,200, 세대주 $24,150)를 자영업세 1/2 공제 후 적용.',
+    inc4: '캘리포니아 소득세: 2026 FTB 세율표와 표준공제(싱글 $5,900, 공동·세대주 $11,800)를 단순화해 적용. 캘리포니아는 자영업세 1/2 연방 공제를 허용하지 않습니다.',
+    inc5: '캘리포니아 LLC: 연 $800 세금 알림, 캘리포니아 총소득 $250,000 이상 시 LLC 수수료 구간.',
+    inc6: '분기 기한: 2026년 Form 1040-ES 마감일 2026년 4월 15일, 6월 15일, 9월 15일, 2027년 1월 15일(2026 Q4).',
+    exclTitle: '제외되는 항목 (별도 확인)',
+    excl1: '세액공제(자녀·교육·근로장려금 등), 항목별 공제, QBI 공제(§199A).',
+    excl2: '다른 소득·원천징수: W-2 급여, 투자, 연금 분배, 전년도 안전항 기준, 이미 낸 추정세.',
+    excl3: '조약 원천징수 세율 계산, 비거주자(Form 1040-NR) 세금, S-Corp 선택·급여 최적화, 다른 주 세율 구간·지방세.',
+    excl4: '추가 메디케어세(싱글 $200,000/부부 $250,000 초과 0.9%), 순투자소득세, 캘리포니아 개인 예외 공제, $1M 초과 1% 정신건강서비스 부가세, 페널티·이자.',
+    excl5: '캘리포니아 LLC 첫 해 예외, 다른 과세연도에 납부하는 $800, 순이익이 아닌 캘리포니아 총소득 기준 LLC 수수료.',
+    excl6: '단순화된 교육용 추정치이며 세금 신고서가 아닙니다. 다루지 않는 상황은 자격 있는 세무 전문가와 상담하세요.',
+    sourcesTitle: '공식 출처 (2026-12-16 최종 확인)',
+    srcRP: '— 2026 세율 구간, 표준공제 $16,100 / $32,200 / $24,150',
+    srcSE: '— 순이익 92.35%, 합산 세율 15.3%',
+    srcSSA: '— 메디케어에는 상한 없음',
+    srcES: '— 납부 기한과 2027년 1월 15일 납부 규칙',
+    src505: '— $1,000 기준, 90% / 100% / 110% 안전항',
+    srcW8: '— 서명자, 지급인에게 제출(IRS 아님)',
+    srcLLC: '— 연 $800 세금, $250,000 이상 수수료 구간',
+    srcCARates: '— 2026 캘리포니아 세율 구간',
+    srcCAIndex: '— 표준공제 $5,900 / $11,800',
+    src3522: '— 캘린더 연도 LLC 2026년 4월 15일 기한',
+    srcCASchedCA: '— 캘리포니아는 자영업세 공제를 허용하지 않음',
+    faqTitle: '자주 묻는 질문',
+    faqQ1: '2026년 자영업세는 어떻게 계산하나요?',
+    faqA1: '자영업 순이익에 92.35%를 곱해 자영업 순이익을 구합니다. 2026년 사회보장 상한 $184,500까지는 12.4%, 모든 순이익에는 상한 없이 2.9% 메디케어세를 적용합니다 — 합계 15.3%. 순이익이 $400 미만이면 Schedule SE 제출 의무가 없습니다.',
+    faqQ2: '2026년 분기 추정세 납부 기한은 언제인가요?',
+    faqA2: '2026 과세연도 Form 1040-ES 납부 기한은 2026년 4월 15일, 2026년 6월 15일, 2026년 9월 15일, 2027년 1월 15일입니다. 2027년 2월 1일까지 2026년 신고서를 제출하고 잔액을 납부하면 2027년 1월 15일 납부는 건너뛸 수 있습니다.',
+    faqQ3: 'Form W-8BEN은 언제 쓰나요?',
+    faqA3: 'Form W-8BEN은 미국 원천 소득의 수익적 소유자인 외국 개인이 원천징수의무자·지급인에게 제출하는 서식이며 IRS로 보내는 것이 아닙니다. 외국인 지위와 수익적 소유자임을 확인하고, 자격이 되면 Part II에서 조세조약 원천징수 세율을 주장할 수 있습니다. 이 계산기는 조약 세율, 비거주자(Form 1040-NR) 세금, S-Corp 최적화, 세액공제를 계산하지 않습니다.',
+    faqQ4: '캘리포니아 LLC 연간 세금은 얼마인가요?',
+    faqA4: '캘리포니아에서 사업하거나 조직된 LLC는 매년 $800 연간 세금을 냅니다. 캘린더 연도 LLC는 4월 15일까지이며(첫 해에는 주무장관 등록 후 4개월째 15일)입니다. 캘리포니아 총소득이 $250,000 이상이면 LLC 수수료도 붙습니다 — $250,000~$499,999 구간 $900 — 6개월째 15일(캘린더 연도 기준 6월 15일)까지 예납합니다.',
+    faqQ5: '이 계산기는 세무 조언인가요?',
+    faqA5: '아니요. 교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며 절세를 보장하지 않습니다. 세액공제, QBI 공제, 항목별 공제, 다른 소득, 전체 신고서를 다루지 않으므로 자격 있는 세무 전문가나 IRS·캘리포니아 FTB 공식 지침으로 확인하세요.',
+    faqQ6: '입력한 소득 정보가 어디로 업로드되나요?',
+    faqA6: '아니요. 모든 계산은 브라우저 안에서 실행되고 입력한 내용은 업로드·전송되지 않습니다. 익명의 쿠키 없는 페이지 조회와 버튼 클릭만 Umami로 집계하며, 분석 이벤트에는 프로필 유형과 대략적인 소득 구간만 담기고 소득 금액이나 개인정보는 절대 포함되지 않습니다.',
+    bundleTitle: '1099·국제 크리에이터 세금 체크리스트 번들 (영·한)',
+    bundleDesc: '준비 중: 1099 / W-9 / W-8BEN 서류 체크리스트, 분기 납부 캘린더, Schedule C 경비 추적 시트, 인보이스 템플릿, LLC 설립 전 체크리스트 — 영어·한국어. 예정 가격 $39, 런칭가 $29.',
+    bundleCta: '스토어 확인 (상품 페이지 준비 중)',
+    bundleSecondary: 'Payhip에서도 보기',
+    bundlePending: '번들 상품 페이지가 공개되기 전까지의 임시 링크입니다.',
+    footerPrivacy: '입력값은 브라우저 안에만 머물며 업로드·전송되지 않습니다. 쿠키 없는 익명 페이지 조회와 버튼 클릭만 Umami로 집계하고, 소득 금액은 분석 이벤트에 포함되지 않습니다.',
+    footerDisclaimer: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
+    footerData: '2026 과세연도 · 2026-12-16 최종 확인 · 데이터 버전 2026.1',
+    footerAffiliation: 'IRS 또는 캘리포니아 프랜차이즈 세무위원회(FTB)와 제휴하지 않았습니다.',
+    monthNames: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월']
+  }
+};
+
+const PROFILE_IDS = ['resident_1099', 'ca_llc', 'international'];
+const FILING_IDS = ['single', 'mfj', 'hoh'];
+const STATE_IDS = ['ca', 'none', 'other'];
+const FAQ_KEYS = [1, 2, 3, 4, 5, 6];
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+function round2(n) {
+  return Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function safeStorageGet(key) {
+  try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+}
+function safeStorageSet(key, value) {
+  try { if (window.localStorage) window.localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+}
+
+let lang = 'en';
+function t(key, params) {
+  const dict = I18N[lang] || I18N.en;
+  let s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : key);
+  if (params) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return params[k] != null ? String(params[k]) : m; });
+  }
+  return s;
+}
+function getLang() { return lang; }
+function detectLang() {
+  try {
+    const q = new URLSearchParams(window.location.search || '');
+    const ql = (q.get('lang') || '').toLowerCase();
+    if (ql === 'ko' || ql === 'en') return ql;
+  } catch (e) { /* ignore */ }
+  const stored = safeStorageGet('cth-lang');
+  if (stored === 'ko' || stored === 'en') return stored;
+  const nav = (typeof navigator !== 'undefined' && navigator.language) ? String(navigator.language).toLowerCase() : 'en';
+  return nav.indexOf('ko') === 0 ? 'ko' : 'en';
+}
+
+const usdFmt0 = (typeof Intl !== 'undefined' && Intl.NumberFormat)
+  ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0, minimumFractionDigits: 0 })
+  : null;
+function fmtUSD(n) {
+  const v = Math.round(Number(n) || 0);
+  if (usdFmt0) return usdFmt0.format(v);
+  return '$' + v.toLocaleString('en-US');
+}
+function fmtPct(n, digits) {
+  const d = (digits == null) ? 1 : digits;
+  return ((Number(n) || 0) * 100).toFixed(d) + '%';
+}
+function fmtDate(iso) {
+  const parts = String(iso).split('-').map(Number);
+  const y = parts[0], m = parts[1], d = parts[2];
+  if (lang === 'ko') return y + '년 ' + m + '월 ' + d + '일';
+  const months = I18N.en.monthNames;
+  return months[m - 1] + ' ' + d + ', ' + y;
+}
+function todayISO(now) {
+  const d = now || new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+/* =========================================================
+   Tax engine — pure functions
+   ========================================================= */
+function validFiling(status) { return FILING_IDS.indexOf(status) !== -1 ? status : 'single'; }
+
+function calcSE(netProfit) {
+  const profit = Math.max(0, Number(netProfit) || 0);
+  const netEarningsRaw = profit * DATA.se.netEarningsFactor;
+  if (!(netEarningsRaw >= DATA.se.minNetEarnings)) {
+    return {
+      netProfit: round2(profit), netEarnings: round2(netEarningsRaw), ssBase: 0,
+      ssTax: 0, medicareTax: 0, total: 0, deductibleHalf: 0, capped: false, belowThreshold: true
+    };
+  }
+  const ssBase = Math.min(netEarningsRaw, DATA.se.ssWageBase);
+  const ssTax = ssBase * DATA.se.socialSecurityRate;
+  const medicareTax = netEarningsRaw * DATA.se.medicareRate;
+  const total = ssTax + medicareTax;
+  return {
+    netProfit: round2(profit),
+    netEarnings: round2(netEarningsRaw),
+    ssBase: round2(ssBase),
+    ssTax: round2(ssTax),
+    medicareTax: round2(medicareTax),
+    total: round2(total),
+    deductibleHalf: round2(total / 2),
+    capped: netEarningsRaw > DATA.se.ssWageBase,
+    belowThreshold: false
+  };
+}
+
+function bracketTax(taxableIncome, table) {
+  const t0 = Math.max(0, Number(taxableIncome) || 0);
+  let tax = 0;
+  const th = table.thresholds, rates = table.rates;
+  for (let i = 0; i < th.length; i++) {
+    const lower = th[i];
+    if (t0 <= lower) break;
+    const upper = (i + 1 < th.length) ? th[i + 1] : Infinity;
+    const slice = Math.min(t0, upper) - lower;
+    if (slice > 0) tax += slice * rates[i];
+  }
+  return round2(tax);
+}
+function marginalRate(taxableIncome, table) {
+  const t0 = Math.max(0, Number(taxableIncome) || 0);
+  if (t0 <= 0) return 0;
+  let rate = table.rates[0];
+  for (let i = 0; i < table.thresholds.length; i++) {
+    if (t0 > table.thresholds[i]) rate = table.rates[i]; else break;
+  }
+  return rate;
+}
+
+function calcFederalIncome(netProfit, filingStatus, seRes) {
+  const status = validFiling(filingStatus);
+  const profit = Math.max(0, Number(netProfit) || 0);
+  const se = seRes || calcSE(profit);
+  const agi = Math.max(0, profit - se.deductibleHalf);
+  const std = DATA.federal.standardDeduction[status];
+  const taxable = Math.max(0, agi - std);
+  const table = DATA.federal.brackets[status];
+  const tax = bracketTax(taxable, table);
+  return {
+    filingStatus: status,
+    agi: round2(agi),
+    standardDeduction: std,
+    taxableIncome: round2(taxable),
+    tax: tax,
+    marginalRate: marginalRate(taxable, table)
+  };
+}
+
+function calcStateTax(netProfit, filingStatus, stateCode, otherRate) {
+  const status = validFiling(filingStatus);
+  const profit = Math.max(0, Number(netProfit) || 0);
+  const code = STATE_IDS.indexOf(stateCode) !== -1 ? stateCode : 'ca';
+  if (code === 'none') {
+    return { code: 'none', standardDeduction: 0, taxableIncome: 0, tax: 0, marginalRate: 0 };
+  }
+  if (code === 'other') {
+    const rate = Math.min(20, Math.max(0, Number(otherRate) || 0));
+    return {
+      code: 'other', rate: rate, standardDeduction: 0,
+      taxableIncome: round2(profit), tax: round2(profit * rate / 100), marginalRate: rate / 100
+    };
+  }
+  const std = DATA.california.standardDeduction[status];
+  const taxable = Math.max(0, profit - std);
+  const table = DATA.california.brackets[status];
+  return {
+    code: 'ca', standardDeduction: std, taxableIncome: round2(taxable),
+    tax: bracketTax(taxable, table), marginalRate: marginalRate(taxable, table)
+  };
+}
+
+function calcLlcFee(totalCAIncome) {
+  const income = Math.max(0, Number(totalCAIncome) || 0);
+  let fee = 0;
+  for (let i = 0; i < DATA.llc.feeTiers.length; i++) {
+    const tier = DATA.llc.feeTiers[i];
+    if (income >= tier.min) fee = tier.fee;
+  }
+  return fee;
+}
+function llcFeeTier(totalCAIncome) {
+  const income = Math.max(0, Number(totalCAIncome) || 0);
+  let hit = null;
+  for (let i = 0; i < DATA.llc.feeTiers.length; i++) {
+    if (income >= DATA.llc.feeTiers[i].min) hit = DATA.llc.feeTiers[i];
+  }
+  return hit;
+}
+
+function tierForIncome(income) {
+  const v = Number(income) || 0;
+  if (v <= 0) return '0';
+  if (v < 25000) return 'under-25k';
+  if (v < 50000) return '25k-50k';
+  if (v < 100000) return '50k-100k';
+  if (v < 200000) return '100k-200k';
+  return '200k-plus';
+}
+
+function getDeadlineStates(now) {
+  const today = todayISO(now || new Date());
+  let nextAssigned = false;
+  return DATA.quarterly.map(function (q) {
+    let status;
+    if (q.due < today) status = 'past';
+    else if (!nextAssigned) { status = 'next'; nextAssigned = true; }
+    else status = 'upcoming';
+    return { id: q.id, period: q.period, due: q.due, status: status };
+  });
+}
+
+function calculate(input) {
+  const src = input || {};
+  const profile = PROFILE_IDS.indexOf(src.profile) !== -1 ? src.profile : 'resident_1099';
+  const income = Math.max(0, Number(src.income) || 0);
+  const filingStatus = validFiling(src.filingStatus);
+  if (profile === 'international') {
+    return {
+      profile: 'international', income: 0, filingStatus: filingStatus, stateCode: 'na',
+      se: null, federal: null, state: null, llc: null,
+      quarterlyBase: 0, totalAnnual: 0, perQuarter: 0, effectiveRate: 0, excluded: true
+    };
+  }
+  const stateCode = profile === 'ca_llc' ? 'ca' : (STATE_IDS.indexOf(src.state) !== -1 ? src.state : 'ca');
+  const otherRate = Math.min(20, Math.max(0, Number(src.otherRate) || 0));
+  const se = calcSE(income);
+  const federal = calcFederalIncome(income, filingStatus, se);
+  const state = calcStateTax(income, filingStatus, stateCode, otherRate);
+  const llc = profile === 'ca_llc'
+    ? { annualTax: DATA.llc.annualTax, fee: calcLlcFee(income), tier: llcFeeTier(income) }
+    : null;
+  const quarterlyBase = round2(se.total + federal.tax + state.tax);
+  const totalAnnual = round2(quarterlyBase + (llc ? llc.annualTax : 0));
+  const perQuarter = round2(quarterlyBase / 4);
+  return {
+    profile: profile, income: income, filingStatus: filingStatus, stateCode: stateCode,
+    otherRate: otherRate, se: se, federal: federal, state: state, llc: llc,
+    quarterlyBase: quarterlyBase, totalAnnual: totalAnnual, perQuarter: perQuarter,
+    effectiveRate: income > 0 ? totalAnnual / income : 0, excluded: false
+  };
+}
+
+/* =========================================================
+   Analytics — Umami, anonymous, never sends income or PII
+   ========================================================= */
+function track(name, data) {
+  try {
+    const payload = {};
+    if (data) Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+    if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(name, payload);
+    }
+  } catch (e) { /* analytics must never break the calculator */ }
+}
+function analyticsPayloadFor(result) {
+  if (!result) return { profile: 'unknown', tier: 'na' };
+  return {
+    profile: result.profile === 'ca_llc' ? 'ca_llc' : (result.profile === 'international' ? 'international' : 'resident_1099'),
+    tier: result.profile === 'international' ? 'na' : tierForIncome(result.income)
+  };
+}
+
+/* =========================================================
+   DOM
+   ========================================================= */
+function $(sel) { return document.querySelector(sel); }
+function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+const state = {
+  step: 1,
+  profile: 'resident_1099',
+  income: '',
+  filingStatus: 'single',
+  stateCode: 'ca',
+  otherRate: 5,
+  result: null
+};
+
+function renderFaq() {
+  const box = $('#faq-list');
+  if (!box) return;
+  let html = '';
+  FAQ_KEYS.forEach(function (i) {
+    const q = t('faqQ' + i), a = t('faqA' + i);
+    html += '<details class="faq"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>';
+  });
+  box.innerHTML = html;
+}
+
+function applyLang(next) {
+  lang = (next === 'ko') ? 'ko' : 'en';
+  document.documentElement.lang = lang;
+  document.title = t('metaTitle');
+  const md = $('#metaDesc');
+  if (md) md.setAttribute('content', t('metaDesc'));
+  $all('[data-i18n]').forEach(function (el) {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  $all('[data-i18n-aria]').forEach(function (el) {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  const langBtn = $('#lang-toggle');
+  if (langBtn) {
+    langBtn.textContent = lang === 'en' ? '한국어' : 'English';
+    langBtn.setAttribute('aria-label', t('langToggleAria'));
+  }
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.setAttribute('aria-label', t('themeToggleAria'));
+  renderFaq();
+  if (state.step === 3 && state.result) renderResults();
+}
+function setLang(next) {
+  const l = (next === 'ko') ? 'ko' : 'en';
+  safeStorageSet('cth-lang', l);
+  applyLang(l);
+}
+
+function applyTheme(theme) {
+  const th = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', th);
+  const btn = $('#theme-toggle');
+  if (btn) btn.textContent = th === 'light' ? '☾' : '☀';
+}
+
+function setStep(step) {
+  state.step = step;
+  for (let i = 1; i <= 3; i++) {
+    const panel = document.querySelector('[data-step-panel="' + i + '"]');
+    if (panel) panel.hidden = (i !== step);
+  }
+  $all('#stepper li').forEach(function (li) {
+    const n = Number(li.getAttribute('data-step'));
+    if (n === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    if (n < step) li.classList.add('done'); else li.classList.remove('done');
+  });
+  try { if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { /* jsdom */ }
+}
+
+function readProfile() {
+  const checked = document.querySelector('input[name="profile"]:checked');
+  return checked && PROFILE_IDS.indexOf(checked.value) !== -1 ? checked.value : null;
+}
+
+function syncStep2ForProfile() {
+  const isIntl = state.profile === 'international';
+  const isLlc = state.profile === 'ca_llc';
+  const intlNotice = $('#intl-step-notice');
+  const residentFields = $('#resident-fields');
+  const calcBtn = $('#btn-calculate');
+  const intlBtn = $('#btn-intl-w8');
+  if (intlNotice) intlNotice.hidden = !isIntl;
+  if (residentFields) residentFields.hidden = isIntl;
+  if (calcBtn) calcBtn.hidden = isIntl;
+  if (intlBtn) intlBtn.hidden = !isIntl;
+  const stateSel = $('#state');
+  const lockedHint = $('#llc-locked-hint');
+  if (stateSel) {
+    if (isLlc) { stateSel.value = 'ca'; stateSel.disabled = true; } else { stateSel.disabled = false; }
+    syncOtherRateVisibility();
+  }
+  if (lockedHint) lockedHint.hidden = !isLlc;
+}
+function syncOtherRateVisibility() {
+  const stateSel = $('#state');
+  const field = $('#other-rate-field');
+  const noneHint = $('#state-none-hint');
+  const code = stateSel ? stateSel.value : 'ca';
+  if (field) field.hidden = (code !== 'other') || stateSel.disabled;
+  if (noneHint) noneHint.hidden = (code !== 'none') || stateSel.disabled;
+}
+
+function parseMoney(raw) {
+  const s = String(raw == null ? '' : raw).trim().replace(/[$,\s]/g, '');
+  if (s === '' || !/^\d+(\.\d+)?$/.test(s)) return NaN;
+  return Number(s);
+}
+
+function clearErrors() {
+  ['#err-profile', '#err-income', '#err-rate'].forEach(function (sel) {
+    const el = $(sel);
+    if (el) el.textContent = '';
+  });
+}
+
+function goStep2() {
+  clearErrors();
+  const p = readProfile();
+  if (!p) {
+    const e = $('#err-profile'); if (e) e.textContent = t('errProfile');
+    return;
+  }
+  state.profile = p;
+  syncStep2ForProfile();
+  setStep(2);
+  track('tax_calc_started', { profile: state.profile });
+}
+
+function computeFromInputs() {
+  clearErrors();
+  if (state.profile === 'international') {
+    state.result = calculate({ profile: 'international' });
+    renderResults();
+    setStep(3);
+    track('tax_calc_completed', { profile: 'international', tier: 'na' });
+    return;
+  }
+  const incomeRaw = $('#income') ? $('#income').value : '';
+  const income = parseMoney(incomeRaw);
+  if (!isFinite(income) || isNaN(income) || income < 0 || income > 100000000) {
+    const e = $('#err-income'); if (e) e.textContent = t('errIncome');
+    if ($('#income')) $('#income').focus();
+    return;
+  }
+  const filing = $('#filing') ? $('#filing').value : 'single';
+  const stateCode = state.profile === 'ca_llc' ? 'ca' : ($('#state') ? $('#state').value : 'ca');
+  let otherRate = 5;
+  if (stateCode === 'other') {
+    const rr = parseMoney($('#other-rate') ? $('#other-rate').value : '');
+    if (!isFinite(rr) || isNaN(rr) || rr < 0 || rr > 20) {
+      const e = $('#err-rate'); if (e) e.textContent = t('errRate');
+      if ($('#other-rate')) $('#other-rate').focus();
+      return;
+    }
+    otherRate = rr;
+  }
+  state.income = income;
+  state.filingStatus = FILING_IDS.indexOf(filing) !== -1 ? filing : 'single';
+  state.stateCode = stateCode;
+  state.otherRate = otherRate;
+  state.result = calculate({
+    profile: state.profile, income: income, filingStatus: state.filingStatus,
+    state: stateCode, otherRate: otherRate
+  });
+  renderResults();
+  setStep(3);
+  track('tax_calc_completed', analyticsPayloadFor(state.result));
+}
+
+function resultRow(label, value, cls) {
+  return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(label) + '</th><td>' + esc(value) + '</td></tr>';
+}
+
+function renderEstimate(r) {
+  const deadlines = getDeadlineStates(new Date());
+  const next = deadlines.filter(function (d) { return d.status === 'next'; })[0] || null;
+  const se = r.se, fed = r.federal, st = r.state;
+  let html = '';
+  html += '<h2>' + esc(t('resultTitle')) + '</h2>';
+  html += '<p class="sub">' + esc(t('resultSub')) + '</p>';
+  html += '<div class="result-head">';
+  html += '<div class="stat hero-stat"><div class="k">' + esc(t('bigLabel')) + '</div><div class="v" id="res-total">' + esc(fmtUSD(r.totalAnnual)) + '</div>';
+  if (r.llc) html += '<div class="s">' + esc(t('llcIncludedNote')) + '</div>';
+  html += '</div>';
+  html += '<div class="stat"><div class="k">' + esc(t('perQuarterLabel')) + '</div><div class="v" id="res-per-quarter">' + esc(fmtUSD(r.perQuarter)) + '</div></div>';
+  html += '<div class="stat"><div class="k">' + esc(t('effectiveLabel')) + '</div><div class="v" id="res-effective">' + esc(fmtPct(r.effectiveRate)) + '</div></div>';
+  html += '<div class="stat"><div class="k">' + esc(t('nextDueLabel')) + '</div><div class="v" id="res-next-due">' + esc(next ? fmtDate(next.due) : t('noUpcoming')) + '</div>' + (next ? '<div class="s">' + esc(next.id + ' · ' + next.period) + '</div>' : '') + '</div>';
+  html += '</div>';
+
+  html += '<div class="cards">';
+
+  /* SE tax */
+  html += '<div class="card" id="card-se"><h3>' + esc(t('seTitle')) + '</h3><table class="rows"><tbody>';
+  html += resultRow(t('rowNetIncome'), fmtUSD(se.netProfit));
+  html += resultRow(t('rowNetEarnings'), fmtUSD(se.netEarnings));
+  html += resultRow(t('rowSS'), fmtUSD(se.ssTax));
+  html += resultRow(t('rowMedicare'), fmtUSD(se.medicareTax));
+  html += resultRow(t('rowSETotal'), fmtUSD(se.total), 'total');
+  html += resultRow(t('rowSEDeduct'), fmtUSD(se.deductibleHalf));
+  html += '</tbody></table>';
+  if (se.capped) html += '<p class="note" id="note-se-cap">' + esc(t('noteSECap')) + '</p>';
+  if (se.belowThreshold) html += '<p class="note" id="note-se-threshold">' + esc(t('noteSEThreshold')) + '</p>';
+  html += '</div>';
+
+  /* Federal */
+  html += '<div class="card" id="card-federal"><h3>' + esc(t('fedTitle')) + '</h3><table class="rows"><tbody>';
+  html += resultRow(t('rowAGI'), fmtUSD(fed.agi));
+  html += resultRow(t('rowStdDed'), fmtUSD(fed.standardDeduction));
+  html += resultRow(t('rowTaxable'), fmtUSD(fed.taxableIncome));
+  html += resultRow(t('rowFedTax'), fmtUSD(fed.tax), 'total');
+  html += resultRow(t('rowMarginal'), fed.marginalRate > 0 ? fmtPct(fed.marginalRate, 0) : '0%');
+  html += '</tbody></table><p class="note">' + esc(t('noteFed')) + '</p></div>';
+
+  /* State */
+  html += '<div class="card" id="card-state"><h3>' + esc(t('stateTitle')) + '</h3>';
+  if (st.code === 'ca') {
+    html += '<table class="rows"><tbody>';
+    html += resultRow(t('rowCAStd'), fmtUSD(st.standardDeduction));
+    html += resultRow(t('rowCATaxable'), fmtUSD(st.taxableIncome));
+    html += resultRow(t('rowCATax'), fmtUSD(st.tax), 'total');
+    html += '</tbody></table><p class="note">' + esc(t('noteCA')) + '</p>';
+  } else if (st.code === 'none') {
+    html += '<p>' + esc(t('stateNoneText')) + '</p>';
+  } else {
+    html += '<p>' + esc(t('stateOtherText', { rate: String(st.rate), amount: fmtUSD(st.tax) })) + '</p>';
+  }
+  html += '</div>';
+
+  /* CA LLC */
+  if (r.llc) {
+    html += '<div class="card wide" id="card-llc"><h3>' + esc(t('llcTitle')) + ' <span class="badge warn">$800</span></h3>';
+    html += '<table class="rows"><tbody>';
+    html += resultRow(t('llcRowTax'), fmtUSD(r.llc.annualTax), 'total');
+    html += '</tbody></table>';
+    html += '<p class="note">' + esc(t('llcDue')) + '</p>';
+    if (r.llc.fee > 0) {
+      html += '<p class="note" id="note-llc-fee">' + esc(t('llcFeeHit', { fee: fmtUSD(r.llc.fee), range: r.llc.tier ? r.llc.tier.label : '' })) + '</p>';
+    } else {
+      html += '<p class="note" id="note-llc-fee-threshold">' + esc(t('llcFeeLow')) + '</p>';
+    }
+    html += '<p class="note">' + esc(t('llcNotIncluded')) + '</p></div>';
+  }
+
+  /* Quarterly */
+  html += '<div class="card wide" id="card-quarterly"><h3>' + esc(t('qTitle')) + '</h3><ul class="due-list">';
+  deadlines.forEach(function (d, idx) {
+    const qLabel = t('q' + (idx + 1) + 'Label');
+    const statusLabel = d.status === 'past' ? t('statusPast') : (d.status === 'next' ? t('statusNext') : t('statusUpcoming'));
+    html += '<li class="due-item ' + d.status + '" data-due="' + d.id + '">';
+    html += '<div><div class="q">' + esc(qLabel) + '<span class="status ' + d.status + '">' + esc(statusLabel) + '</span></div>';
+    html += '<div class="d">' + esc(fmtDate(d.due)) + '</div></div>';
+    html += '<div class="amt">' + esc(fmtUSD(r.perQuarter)) + '</div></li>';
+  });
+  html += '</ul>';
+  html += '<p class="note">' + esc(t('qSafeHarbor')) + '</p>';
+  html += '<p class="note">' + esc(t('q4Note')) + '</p>';
+  if (st.code === 'ca') html += '<p class="note">' + esc(t('qCAHint')) + '</p>';
+  html += '</div>';
+
+  html += '</div>'; /* cards */
+  return html;
+}
+
+function renderInternational() {
+  let html = '';
+  html += '<h2>' + esc(t('resultTitle')) + '</h2>';
+  html += '<p class="sub">' + esc(t('intlResultSub')) + '</p>';
+  html += '<div class="card wide" id="card-w8ben"><h3>' + esc(t('intlResultTitle')) + '</h3><ul class="checklist w8-list">';
+  ['w8Who', 'w8Not', 'w8Give', 'w8Why', 'w8Missing', 'w8Update', 'w8Excluded'].forEach(function (k) {
+    html += '<li>' + esc(t(k)) + '</li>';
+  });
+  html += '</ul></div>';
+  return html;
+}
+
+function renderResults() {
+  const body = $('#results-body');
+  const disc = $('#result-disclaimer');
+  if (!body || !state.result) return;
+  if (state.result.profile === 'international') body.innerHTML = renderInternational();
+  else body.innerHTML = renderEstimate(state.result);
+  if (disc) disc.innerHTML = '<strong>' + esc(t('resultFooter')) + '</strong>';
+}
+
+/* =========================================================
+   Init & events
+   ========================================================= */
+function init() {
+  lang = detectLang();
+  applyLang(lang);
+  applyTheme(safeStorageGet('cth-theme') || 'light');
+
+  const profileRadios = $all('input[name="profile"]');
+  profileRadios.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (radio.checked) state.profile = radio.value;
+    });
+  });
+
+  const nextBtn = $('#btn-to-step2');
+  if (nextBtn) nextBtn.addEventListener('click', goStep2);
+
+  const back1 = $('#btn-back-to-step1');
+  if (back1) back1.addEventListener('click', function () { clearErrors(); setStep(1); });
+
+  const calcBtn = $('#btn-calculate');
+  if (calcBtn) calcBtn.addEventListener('click', computeFromInputs);
+
+  const intlBtn = $('#btn-intl-w8');
+  if (intlBtn) intlBtn.addEventListener('click', function () {
+    state.profile = 'international';
+    computeFromInputs();
+  });
+
+  const stateSel = $('#state');
+  if (stateSel) stateSel.addEventListener('change', syncOtherRateVisibility);
+
+  const form = $('#tax-form');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.step === 1) goStep2(); else if (state.step === 2) computeFromInputs();
+  });
+
+  const editBtn = $('#btn-edit');
+  if (editBtn) editBtn.addEventListener('click', function () {
+    syncStep2ForProfile();
+    setStep(2);
+  });
+  const restartBtn = $('#btn-restart');
+  if (restartBtn) restartBtn.addEventListener('click', function () {
+    state.result = null; state.income = ''; state.step = 1;
+    const inc = $('#income'); if (inc) inc.value = '';
+    const first = document.querySelector('input[name="profile"][value="resident_1099"]');
+    if (first) first.checked = true;
+    state.profile = 'resident_1099';
+    const st = $('#state'); if (st) { st.disabled = false; st.value = 'ca'; }
+    clearErrors();
+    setStep(1);
+  });
+
+  const langBtn = $('#lang-toggle');
+  if (langBtn) langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'ko' : 'en'); });
+
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    safeStorageSet('cth-theme', next);
+  });
+
+  ['#bundle-cta', '#bundle-cta-payhip'].forEach(function (sel) {
+    const el = $(sel);
+    if (el) el.addEventListener('click', function () { track('bundle_cta_click', { location: sel === '#bundle-cta' ? 'primary' : 'payhip' }); });
+  });
+
+  setStep(1);
+}
+
+/* Expose for tests and debugging */
+window.CreatorTaxHub = {
+  version: DATA.version,
+  DATA: DATA,
+  I18N: I18N,
+  calculate: calculate,
+  calcSE: calcSE,
+  calcFederalIncome: calcFederalIncome,
+  calcStateTax: calcStateTax,
+  calcLlcFee: calcLlcFee,
+  llcFeeTier: llcFeeTier,
+  bracketTax: bracketTax,
+  marginalRate: marginalRate,
+  tierForIncome: tierForIncome,
+  getDeadlineStates: getDeadlineStates,
+  analyticsPayloadFor: analyticsPayloadFor,
+  track: track,
+  fmtUSD: fmtUSD,
+  fmtDate: fmtDate,
+  getLang: getLang,
+  setLang: setLang,
+  getState: function () { return state; },
+  renderResults: renderResults
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>

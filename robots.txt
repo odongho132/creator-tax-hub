@@ -1,0 +1,34 @@
+# Creator Tax Hub — 2026 1099 Tax Set-Aside Calculator
+# https://odongho132.github.io/creator-tax-hub/
+User-agent: *
+Allow: /
+
+# AI crawlers and answer engines — explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://odongho132.github.io/creator-tax-hub/sitemap.xml

@@ -1,0 +1,77 @@
+# 🧮 Creator Tax Hub — 1099 Tax Set-Aside Calculator 2026 (EN/KO)
+
+Static, single-file, browser-only estimator for US freelancers, California LLC owners, and international creators. No build step, no external dependencies except the Umami analytics script.
+
+- **Live**: https://odongho132.github.io/creator-tax-hub/
+- **Source**: this folder (`index.html` contains HTML + CSS + JS + EN/KO dictionary)
+- **Repo**: `odongho132/creator-tax-hub` (GitHub Pages, `main` / root)
+- **Tax year**: 2026 · **Last verified**: 2026-12-16 · **Data version**: 2026.1
+
+> **Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.**
+> Not affiliated with the IRS or the California Franchise Tax Board.
+
+## What it does
+
+1. **Three profiles**
+   - **US Resident — 1099 / Sole proprietor**: Schedule C / Schedule SE / Form 1040-ES estimate, federal + state.
+   - **California LLC (single-member, disregarded)**: same federal estimate, plus the $800 California LLC annual tax reminder and the $250,000+ LLC fee tiers.
+   - **Non-US / International creator**: Form W-8BEN boundary (who signs, give it to the payer — not the IRS, 30% withholding risk if missing) and an explicit list of what is **not** calculated (treaty rates, 1040-NR, S-Corp optimization, credits).
+2. **2026 estimator inputs**: annual net self-employment income, filing status (Single / Married filing jointly / Head of household), state (California / No state tax / Other rough rate).
+3. **Outputs**
+   - Self-employment tax breakdown: net earnings = 92.35% of net profit; Social Security 12.4% up to $184,500 of net earnings; Medicare 2.9% uncapped; deductible half.
+   - Federal income tax: 2026 brackets + standard deduction after the deductible half of SE tax.
+   - California income tax: 2026 FTB brackets + standard deduction (simplified; CA disallows the half-SE-tax deduction).
+   - California LLC $800 annual tax (due April 15) and LLC fee tier.
+   - Quarterly set-aside: equal installments with the 2026 Form 1040-ES dates — **Apr 15, Jun 15, Sep 15, 2026 and Jan 15, 2027 (2026 Q4)** — with next/past status.
+4. **Prominent YMYL disclaimer** at the top, in the results, and in the footer.
+5. **Privacy**: every calculation runs in the browser. No input is uploaded or sent. Umami counts anonymous, cookieless page views and button clicks only.
+6. **SEO/AEO**: `WebApplication` + `FAQPage` JSON-LD (matching visible EN FAQ copy), `robots.txt` (allows AI crawlers + Bingbot), `sitemap.xml` (hreflang en/ko), `llms.txt`, OG/Twitter meta.
+7. **Bundle CTA placeholder** points to the store front (`https://odongho.gumroad.com/` and `https://payhip.com/odongho`) with `data-pending="true"` until the dedicated $29/$39 bundle product page is published.
+
+## 2026 data and official sources
+
+All figures live in the `DATA` object at the top of the script in `index.html`. Each block carries its official source URL; the page's **Assumptions** section lists them.
+
+| Item | 2026 value | Source |
+| --- | --- | --- |
+| SE net earnings factor | 92.35% of net profit | https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes |
+| SE tax rate | 15.3% = 12.4% Social Security + 2.9% Medicare | same as above |
+| Social Security wage base | $184,500 (Medicare uncapped) | https://www.ssa.gov/faqs/en/questions/KA-02387.html |
+| Schedule SE threshold | Net earnings under $400 → not required | https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes |
+| Federal standard deduction | $16,100 single · $32,200 MFJ · $24,150 HOH | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf |
+| Federal brackets | 10–37%, thresholds in `DATA.federal.brackets` | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf |
+| California standard deduction | $5,900 single · $11,800 joint/HOH | https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html |
+| California brackets | 1–12.3%, thresholds in `DATA.california.brackets` | https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf |
+| California LLC annual tax | $800, due April 15 (calendar-year LLCs; first year: 15th day of the 4th month after SOS registration; FTB 3522) | https://www.ftb.ca.gov/forms/2026/2026-3522.pdf |
+| California LLC fee | $900 at $250,000–$499,999; $2,500 at $500,000–$999,999; $6,000 at $1M–$4,999,999; $11,790 at $5M+; estimated fee due 15th day of the 6th month (June 15) via FTB 3536 | https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html |
+| Form 1040-ES due dates | Apr 15, Jun 15, Sep 15, 2026; Jan 15, 2027 | https://www.irs.gov/pub/irs-pdf/f1040es.pdf |
+| Estimated tax safe harbor | Owe ≥ $1,000 → generally required; 90% of current year or 100% of prior year (110% if prior AGI > $150,000) | https://www.irs.gov/publications/p505 |
+| Form W-8BEN boundary | Foreign individual → withholding agent/payer, before payment; not sent to IRS; U.S. persons use W-9; entities W-8BEN-E; missing form → possible 30% withholding | https://www.irs.gov/forms-pubs/about-form-w-8-ben · https://www.irs.gov/instructions/iw8ben |
+| CA half-SE-tax deduction | Not allowed in California | https://www.ftb.ca.gov/file/personal/filing-situations/employee-or-independent-contractor.html |
+
+### Maintenance rule (tax-law changes)
+
+When any rate, cap, threshold, due date, or form rule changes:
+
+1. Update the matching value in `DATA` inside `index.html` and bump `DATA.version` and `DATA.lastVerified`.
+2. Update the **Assumptions**, **Sources** table, `llms.txt`, and this README with the new official source URL and verification date.
+3. Update the visible FAQ copy **and** the FAQPage JSON-LD in `index.html` together (they must match).
+4. Re-run `node tests/run-tests.mjs` until 100% pass, then push to `main` and check the live page.
+
+## Analytics (Umami)
+
+- Script: `https://cloud.umami.is/script.js`, `data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"` (existing Umami Cloud Hobby site).
+- Custom events:
+  - `tax_calc_started { profile }` — profile is `resident_1099` | `ca_llc` | `international`.
+  - `tax_calc_completed { profile, tier }` — `tier` is a coarse income band: `0`, `under-25k`, `25k-50k`, `50k-100k`, `100k-200k`, `200k-plus`, or `na` (international).
+  - `bundle_cta_click { location }` — `primary` | `payhip`.
+- **Never sent**: income amount, filing status, state, or any personal information. The payload is constructed from the allow-listed fields above only.
+
+## Tests
+
+```bash
+# from this folder
+/workspace/.tools/node/bin/node tests/run-tests.mjs
+```
+
+The suite loads the shipped `index.html` in jsdom and verifies: the tax engine math and edge cases (SS cap $184,500, $400 SE threshold, 2026 brackets, CA brackets, CA $800 LLC, LLC fee tiers, $250,000 boundary), quarterly dates including 2026 Q4 Jan 15, 2027, W-8BEN boundary and excluded-scope copy, disclaimers, JSON-LD validity (`WebApplication` + `FAQPage` and FAQ parity with visible copy), `robots.txt`/`sitemap.xml`/`llms.txt`, Umami script and no-PII event payloads, EN/KO dictionary parity and language switching, theme toggle, multi-step UI flow, input validation, privacy (no network calls), and CTA placeholder links.
