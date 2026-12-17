@@ -1345,6 +1345,24 @@ for (const line of ICON_LINKS) {
 }
 ok(html.indexOf('data:image/svg+xml,%3Csvg') === -1, 'head uses the shared absolute favicon links, not an inline data-URI icon');
 
+/* GitHub Pages serves the user site's 404.html only from the root repo; a project repo needs its own
+   copy for /creator-tax-hub/<missing> to show the custom page (measured 2026-12-17). */
+const p404Path = path.join(ROOT, '404.html');
+const p404 = fs.existsSync(p404Path) ? fs.readFileSync(p404Path, 'utf8') : '';
+ok(p404.length > 0, '404.html ships in this repo so missing sub-paths get the custom page');
+ok(p404.indexOf('<title>Page not found — Dongho Digital</title>') !== -1, '404 title matches the shared manuscript');
+ok(p404.indexOf('name="robots" content="noindex"') !== -1, '404 is noindex');
+ok(p404.indexOf('rel="canonical"') === -1, '404 has no canonical');
+for (const href of [
+  'https://odongho132.github.io/',
+  'https://odongho132.github.io/aeo-checker/',
+  'https://odongho132.github.io/creator-tax-hub/',
+  'https://odongho132.github.io/rental-true-cost/',
+  'https://payhip.com/odongho',
+]) {
+  ok(p404.indexOf('href="' + href + '"') !== -1, '404 links to ' + href);
+}
+
 /* =========================================================
    Done
    ========================================================= */
