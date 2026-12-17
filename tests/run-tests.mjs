@@ -1333,6 +1333,18 @@ click($('#btn-restart'));
 ok(readme.indexOf('every filing status except') !== -1 || readme.indexOf('single, head of household and married filing separately') !== -1, 'README states the phase-out threshold for every non-joint status');
 ok(llmsTxt.indexOf('Box 3') !== -1 && llmsTxt.indexOf('15% of earned income over $2,500') !== -1, 'llms.txt carries the Box 3 basis and the ACTC limit');
 
+/* Favicon pack links (2026-12-17, Muse 404/favicon pack) */
+const ICON_LINKS = [
+  '<link rel="icon" href="https://odongho132.github.io/favicon.ico" sizes="any" />',
+  '<link rel="icon" href="https://odongho132.github.io/logo.svg" type="image/svg+xml" />',
+  '<link rel="apple-touch-icon" href="https://odongho132.github.io/apple-touch-icon.png" />',
+  '<link rel="manifest" href="https://odongho132.github.io/site.webmanifest" />',
+];
+for (const line of ICON_LINKS) {
+  ok(html.indexOf(line) !== -1, 'head carries ' + line.replace(/^.*href="([^"]+)".*$/, '$1'));
+}
+ok(html.indexOf('data:image/svg+xml,%3Csvg') === -1, 'head uses the shared absolute favicon links, not an inline data-URI icon');
+
 /* =========================================================
    Done
    ========================================================= */
