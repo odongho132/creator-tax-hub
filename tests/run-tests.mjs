@@ -1027,7 +1027,7 @@ ok(H.I18N.ko.caStdNote.indexOf('2026 FTB 10월 인덱싱($5,900/$11,800), 2025 F
 ok(html.indexOf('5,706') !== -1 && html.indexOf('2026 FTB Oct Indexing') !== -1, 'basis note is part of static HTML');
 ok(H.I18N.ko.inc6.indexOf('4/15 30% · 6/15 40% · 9/15 납부 없음 · 1/15 30%') !== -1, 'KO inc6 carries the 30 / 40 / 0 / 30 ratio line with dates');
 
-ok(H.I18N.en.faqQ7.indexOf('June California estimated tax payment') !== -1 && H.I18N.en.faqA7.indexOf('70%') !== -1 && H.I18N.en.faqA7.indexOf('15 percentage points') !== -1, 'EN FAQ7 explains the June California 40% payment');
+ok(H.I18N.en.faqQ7.indexOf('June California estimated tax payment') !== -1 && H.I18N.en.faqA7.indexOf('70%') !== -1 && H.I18N.en.faqA7.indexOf('20 percentage points') !== -1 && H.I18N.en.faqA7.indexOf('50% saved against 70% due') !== -1, 'EN FAQ7 explains the June California 40% payment');
 ok(H.I18N.en.faqQ8.indexOf('estimated tax payments at all') !== -1 && H.I18N.en.faqA8.indexOf('$1,000') !== -1 && H.I18N.en.faqA8.indexOf('90%') !== -1 && H.I18N.en.faqA8.indexOf('110%') !== -1, 'EN FAQ8 covers the $1,000 rule and 90 / 100 / 110 safe harbor');
 ok(H.I18N.en.faqQ9.indexOf('W-9') !== -1 && H.I18N.en.faqQ9.indexOf('W-8BEN') !== -1 && H.I18N.en.faqA9.indexOf('not filed with the IRS') !== -1, 'EN FAQ9 covers the W-9 vs W-8BEN boundary');
 ok(H.I18N.ko.faqQ7.indexOf('6월') !== -1 && H.I18N.ko.faqA7.indexOf('70%') !== -1, 'KO FAQ7 explains the June California payment');
