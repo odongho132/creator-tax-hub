@@ -672,7 +672,7 @@ ok(/User-agent: \*/i.test(robotsTxt) && /Allow: \//i.test(robotsTxt), 'robots.tx
 ok(robotsTxt.indexOf('Sitemap: https://odongho132.github.io/creator-tax-hub/sitemap.xml') !== -1, 'robots.txt references sitemap');
 
 ok(sitemapXml.indexOf('<urlset') !== -1 && sitemapXml.indexOf('https://odongho132.github.io/creator-tax-hub/') !== -1, 'sitemap.xml has live URL');
-ok(sitemapXml.indexOf('<lastmod>2026-12-16</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-16');
+ok(sitemapXml.indexOf('<lastmod>2026-12-17</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-17');
 ['hreflang="en"', 'hreflang="ko"', 'hreflang="x-default"'].forEach(function (h) {
   ok(sitemapXml.indexOf(h) !== -1, 'sitemap.xml has ' + h);
 });
@@ -688,6 +688,7 @@ ok(llmsTxt.indexOf('January 15, 2027') !== -1, 'llms.txt includes the 2026 Q4 da
 ok(llmsTxt.indexOf('not tax, legal, or CPA advice') !== -1, 'llms.txt carries the disclaimer');
 ok(llmsTxt.indexOf('W-8BEN') !== -1 && llmsTxt.indexOf('Do not send') === -1 || llmsTxt.indexOf('not to the IRS') !== -1, 'llms.txt covers W-8BEN boundary');
 ok(llmsTxt.indexOf('irs.gov') !== -1 && llmsTxt.indexOf('ftb.ca.gov') !== -1, 'llms.txt cites IRS and CA FTB sources');
+ok(llmsTxt.indexOf('invoice template DOCX + PDF (EN/KO, 4 files)') !== -1, 'llms.txt names the invoice template\'s 4 files so the 14-file count adds up');
 
 /* README maintenance rule */
 ok(readme.indexOf('Maintenance rule') !== -1, 'README documents the maintenance rule');
