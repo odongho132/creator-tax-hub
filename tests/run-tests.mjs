@@ -768,7 +768,13 @@ eq($$('input[type="email"], input[type="tel"], input[type="password"]').length, 
 eq($$('input, select, textarea').filter(function (el) { return /ssn|social|email|phone|fullname|address/i.test((el.name || '') + ' ' + (el.id || '')); }).length, 0, 'no PII-named form fields');
 ok(inlineScript.indexOf('localStorage') !== -1 && inlineScript.indexOf('fetch(') === -1 && inlineScript.indexOf('XMLHttpRequest') === -1, 'logic performs no network calls (no fetch/XHR)');
 ok(inlineScript.indexOf('sendBeacon') === -1 && inlineScript.indexOf('WebSocket') === -1, 'no sendBeacon or WebSocket used');
-eq(d.querySelectorAll('iframe, form[action], img[src]').length, 0, 'no iframes, external form actions, or images');
+eq(d.querySelectorAll('iframe, form[action]').length, 0, 'no iframes or external form actions');
+const packImgs = Array.prototype.slice.call(d.querySelectorAll('img[src]'));
+eq(packImgs.length, 2, 'only the two local workbook preview images are embedded');
+ok(packImgs.every(function (i) { return /^preview\/creator-tax-os-2026-(tabs|example)\.png$/.test(i.getAttribute('src')); }), 'preview images use local preview/ paths, no external image hosts');
+ok(packImgs.every(function (i) { return (i.getAttribute('alt') || '').length > 30; }), 'preview images carry descriptive alt text');
+ok(packImgs.every(function (i) { return i.getAttribute('loading') === 'lazy'; }), 'preview images lazy-load');
+ok(!!d.querySelector('#bundle .pack-preview figcaption'), 'preview figure has a caption in the bundle section');
 
 /* =========================================================
    13. SEO / meta / zero external dependencies / accessibility wiring
@@ -858,6 +864,29 @@ eq($('#bundle-title a').getAttribute('href'), 'https://odongho.gumroad.com/l/tax
 umamiCalls.length = 0;
 click($('#bundle-title-link'));
 ok(umamiCalls.some(function (c) { return c[0] === 'bundle_cta_click' && c[1].location === 'title'; }), 'title link click tracked as location=title');
+
+/* 2026-12-20 workbook preview images (13 tabs + example estimate) */
+[['preview/creator-tax-os-2026-tabs.png', 1200, 900], ['preview/creator-tax-os-2026-example.png', 1200, 800]].forEach(function (spec) {
+  const p = require('node:path').join(__dirname, '..', spec[0]);
+  const exists = fs.existsSync(p);
+  ok(exists, 'preview image exists: ' + spec[0]);
+  if (exists) {
+    const buf = fs.readFileSync(p);
+    ok(buf.length > 40000 && buf.length < 400000, 'preview image is a reasonable size: ' + spec[0] + ' (' + buf.length + 'B)');
+    ok(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47, 'preview image is a PNG: ' + spec[0]);
+    eq(buf.readUInt32BE(16), spec[1], 'preview image width ' + spec[1] + ': ' + spec[0]);
+    eq(buf.readUInt32BE(20), spec[2], 'preview image height ' + spec[2] + ': ' + spec[0]);
+  }
+});
+ok(!!$('#bundle .pack-preview'), 'bundle section renders the workbook preview figure');
+eq($('#bundle .pack-preview img').getAttribute('data-i18n-alt'), 'bundlePreviewAlt1', 'tabs preview carries its i18n alt key');
+ok(H.I18N.ko.bundlePreviewTitle.indexOf('미리보기') !== -1 && H.I18N.en.bundlePreviewTitle.indexOf('13-tab') !== -1, 'preview caption is translated in both languages');
+ok(H.I18N.ko.bundlePreviewAlt1.indexOf('TAX ENGINE') !== -1 && H.I18N.en.bundlePreviewAlt1.indexOf('TAX ENGINE') !== -1, 'preview alt text names the tabs in both languages');
+H.setLang('ko');
+ok(/미리보기/.test($('#bundle .pack-preview figcaption').textContent), 'KO bundle figure caption switches to Korean');
+ok($('#bundle .pack-preview img').getAttribute('alt').indexOf('13개 탭') !== -1, 'KO switch localizes the preview alt text');
+H.setLang('en');
+ok($('#bundle .pack-preview figcaption').textContent.indexOf('13-tab') !== -1, 'EN switch restores the preview caption');
 
 /* =========================================================
    15. California FTB 540-ES 30% / 40% / 0% / 30% installment split

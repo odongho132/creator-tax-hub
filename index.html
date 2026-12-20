@@ -321,6 +321,10 @@ details.opt-box .opt-body .grid-2{gap:14px;grid-template-columns:repeat(2,minmax
 .cta-card h2 a:hover,.cta-card h2 a:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .cta-urls{font-size:.78rem;color:var(--muted);margin:0;overflow-wrap:anywhere}
 .pending{font-size:.76rem;color:var(--muted)}
+.pack-preview{margin:0 0 18px}
+.pack-preview figcaption{font-size:.88rem;font-weight:700;margin:0 0 10px}
+.pack-preview-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pack-preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 footer{margin-top:44px;border-top:1px solid var(--line);background:var(--surface);padding:24px 0 34px;font-size:.84rem;color:var(--muted)}
 footer p{margin:0 0 8px;max-width:90ch}
 .footer-inner{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start}
@@ -597,6 +601,13 @@ footer p{margin:0 0 8px;max-width:90ch}
     </section>
 
     <section class="content-section" id="bundle" aria-labelledby="bundle-title">
+      <figure class="pack-preview" aria-labelledby="pack-preview-title">
+        <figcaption id="pack-preview-title" data-i18n="bundlePreviewTitle">Inside Creator Tax OS 2026 — the 13-tab workbook and an example estimate</figcaption>
+        <div class="pack-preview-grid">
+          <img src="preview/creator-tax-os-2026-tabs.png" width="1200" height="900" loading="lazy" alt="Creator Tax OS 2026 — the 13 tabs: SETUP, INCOME, EXPENSES, MILEAGE, HOME OFFICE, EQUIPMENT, CONTRACTORS &amp; W-9, TAX ENGINE, QUARTERLY, PAYMENTS &amp; NOTICES, CPA HANDOFF, RULES 2026 and README &amp; UPDATES" data-i18n-alt="bundlePreviewAlt1" />
+          <img src="preview/creator-tax-os-2026-example.png" width="1200" height="800" loading="lazy" alt="Creator Tax OS 2026 example estimate — TAX ENGINE and QUARTERLY tabs with example numbers, labelled estimate only, not tax advice" data-i18n-alt="bundlePreviewAlt2" />
+        </div>
+      </figure>
       <div class="panel cta-card">
         <div class="cta-copy">
           <h2 id="bundle-title"><a id="bundle-title-link" href="https://odongho.gumroad.com/l/tax-set-aside-pack" target="_blank" rel="noopener noreferrer" data-i18n="bundleTitle">2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO)</a></h2>
@@ -975,6 +986,9 @@ const I18N = {
     bundleCta: 'Get the pack on Gumroad — $29 launch price',
     bundleSecondary: 'Also on Payhip',
     bundlePending: 'One-time purchase · instant download · $39 regular · $29 launch price',
+    bundlePreviewTitle: 'Inside Creator Tax OS 2026 — the 13-tab workbook and an example estimate',
+    bundlePreviewAlt1: 'Creator Tax OS 2026 — the 13 tabs: SETUP, INCOME, EXPENSES, MILEAGE, HOME OFFICE, EQUIPMENT, CONTRACTORS & W-9, TAX ENGINE, QUARTERLY, PAYMENTS & NOTICES, CPA HANDOFF, RULES 2026 and README & UPDATES',
+    bundlePreviewAlt2: 'Creator Tax OS 2026 example estimate — TAX ENGINE and QUARTERLY tabs with example numbers, labelled estimate only, not tax advice',
     footerPrivacy: 'Your inputs stay in your browser — nothing is uploaded or sent. Anonymous, cookieless page views and button clicks are counted with Umami; income amounts are never included in analytics events.',
     footerDisclaimer: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
     footerData: 'Tax year 2026 · last verified 2026-12-16 · data version 2026.2',
@@ -1201,6 +1215,9 @@ const I18N = {
     bundleCta: 'Gumroad에서 받기 — 런칭가 $29',
     bundleSecondary: 'Payhip에서도 보기',
     bundlePending: '1회 구매 · 즉시 다운로드 · 정가 $39, 런칭가 $29',
+    bundlePreviewTitle: 'Creator Tax OS 2026 미리보기 — 13탭 워크북과 예시 추정치',
+    bundlePreviewAlt1: 'Creator Tax OS 2026의 13개 탭: SETUP, INCOME, EXPENSES, MILEAGE, HOME OFFICE, EQUIPMENT, CONTRACTORS & W-9, TAX ENGINE, QUARTERLY, PAYMENTS & NOTICES, CPA HANDOFF, RULES 2026, README & UPDATES',
+    bundlePreviewAlt2: 'Creator Tax OS 2026 예시 추정치 — TAX ENGINE과 QUARTERLY 탭에 예시 숫자를 채운 미리보기(교육용 추정치, 세무 조언 아님)',
     footerPrivacy: '입력값은 브라우저 안에만 머물며 업로드·전송되지 않습니다. 쿠키 없는 익명 페이지 조회와 버튼 클릭만 Umami로 집계하고, 소득 금액은 분석 이벤트에 포함되지 않습니다.',
     footerDisclaimer: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
     footerData: '2026 과세연도 · 2026-12-16 최종 확인 · 데이터 버전 2026.2',
@@ -1652,6 +1669,9 @@ function applyLang(next) {
   });
   $all('[data-i18n-aria]').forEach(function (el) {
     el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  $all('[data-i18n-alt]').forEach(function (el) {
+    el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
   });
   const langBtn = $('#lang-toggle');
   if (langBtn) {
