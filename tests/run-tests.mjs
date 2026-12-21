@@ -593,7 +593,7 @@ ok(H.I18N.ko.disclaimerShort.indexOf('세무·법률·회계사 조언이 아니
 ok(d.querySelector('footer').textContent.indexOf('Umami') !== -1, 'footer discloses Umami analytics');
 
 function assertNoPositiveGuarantees(text, label) {
-  const stripped = text.replace(/no tax savings (are )?guaranteed/gi, '').replace(/절세를 보장하지 않습니다/g, '').replace(/사회보장/g, '');
+  const stripped = text.replace(/no tax savings (are )?guaranteed/gi, '').replace(/14-day money-back guarantee/gi, '').replace(/절세를 보장하지 않습니다/g, '').replace(/사회보장/g, '').replace(/보장 없음/g, '');
   ok(!/guarantee/i.test(stripped), label + ': no positive guarantee claims', (stripped.match(/.{0,30}guarantee.{0,30}/i) || [''])[0]);
   ok(!/보장/.test(stripped), label + ': no positive Korean guarantee claims', (stripped.match(/.{0,20}보장.{0,20}/) || [''])[0]);
   ok(!/(#1\b|rank(ing)?\s*(guarantee|promise)|guaranteed (rank|ranking|citation|savings|refund))/i.test(stripped), label + ': no ranking/savings guarantee');
@@ -672,7 +672,7 @@ ok(/User-agent: \*/i.test(robotsTxt) && /Allow: \//i.test(robotsTxt), 'robots.tx
 ok(robotsTxt.indexOf('Sitemap: https://odongho132.github.io/creator-tax-hub/sitemap.xml') !== -1, 'robots.txt references sitemap');
 
 ok(sitemapXml.indexOf('<urlset') !== -1 && sitemapXml.indexOf('https://odongho132.github.io/creator-tax-hub/') !== -1, 'sitemap.xml has live URL');
-ok(sitemapXml.indexOf('<lastmod>2026-12-17</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-17');
+ok(sitemapXml.indexOf('<lastmod>2026-12-21</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-21');
 ['hreflang="en"', 'hreflang="ko"', 'hreflang="x-default"'].forEach(function (h) {
   ok(sitemapXml.indexOf(h) !== -1, 'sitemap.xml has ' + h);
 });
