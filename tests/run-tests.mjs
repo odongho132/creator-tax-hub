@@ -814,12 +814,16 @@ eq($('#income').getAttribute('inputmode'), 'decimal', 'income input uses numeric
    ========================================================= */
 const cta = $('#bundle-cta');
 ok(!!cta, 'bundle CTA exists');
-eq(cta.getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'bundle CTA points to the live Gumroad product page');
+const HUB_UTM = '?utm_source=creator_tax_hub&utm_medium=hub&utm_campaign=tax_hub';
+const HUB_UTM_AMP = '?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub';
+const GUMROAD_HUB_HREF = 'https://odongho.gumroad.com/l/tax-set-aside-pack' + HUB_UTM;
+const PAYHIP_HUB_HREF = 'https://payhip.com/b/ycCfN' + HUB_UTM;
+eq(cta.getAttribute('href'), GUMROAD_HUB_HREF, 'bundle CTA points to the live Gumroad product page with hub UTM');
 ok(!cta.hasAttribute('data-pending'), 'bundle CTA is not marked pending');
 ok(cta.getAttribute('rel').indexOf('noopener') !== -1, 'bundle CTA rel=noopener');
 ok(cta.getAttribute('target') === '_blank', 'bundle CTA opens in a new tab');
 const cta2 = $('#bundle-cta-payhip');
-eq(cta2.getAttribute('href'), 'https://payhip.com/b/ycCfN', 'secondary CTA points to the live Payhip product page');
+eq(cta2.getAttribute('href'), PAYHIP_HUB_HREF, 'secondary CTA points to the live Payhip product page with hub UTM');
 ok(!cta2.hasAttribute('data-pending'), 'Payhip CTA is not marked pending');
 ok(cta2.getAttribute('rel').indexOf('noopener') !== -1, 'Payhip CTA rel=noopener');
 ok($('#bundle').textContent.indexOf('$29') !== -1 && $('#bundle').textContent.indexOf('$39') !== -1, 'bundle section shows $29 launch / $39 regular pricing');
@@ -835,30 +839,38 @@ ok(H.I18N.ko.bundleDesc.indexOf('$39') !== -1 && H.I18N.ko.bundleDesc.indexOf('$
    ========================================================= */
 const titleLink = $('#bundle-title a');
 ok(!!titleLink, 'bundle section title contains a link');
-eq(titleLink.getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link points to the live Gumroad product page');
+eq(titleLink.getAttribute('href'), GUMROAD_HUB_HREF, 'title link points to the live Gumroad product page with hub UTM');
 ok(titleLink.getAttribute('target') === '_blank', 'title link opens in a new tab');
 ok((titleLink.getAttribute('rel') || '').indexOf('noopener') !== -1, 'title link rel=noopener');
 eq(titleLink.getAttribute('data-i18n'), 'bundleTitle', 'title link carries the bundleTitle i18n key');
 ok($$('#bundle a a').length === 0 && $$('#bundle-title a a').length === 0, 'no nested anchors in the pack section');
-ok($('#bundle').querySelectorAll('a[href="https://odongho.gumroad.com/l/tax-set-aside-pack"]').length >= 2, 'Gumroad URL is reachable from both the title and the CTA');
+ok($('#bundle').querySelectorAll('a[href="' + GUMROAD_HUB_HREF + '"]').length >= 2, 'Gumroad URL is reachable from both the title and the CTA');
+ok($('#bundle').querySelectorAll('a[href="' + PAYHIP_HUB_HREF + '"]').length >= 2, 'Payhip URL is reachable from both the visible URL line and the CTA');
 
-/* the URLs appear as plain text in the shipped HTML, not only in href */
+/* the URLs appear as visible link text in the shipped HTML, not only in href */
 const bundleRaw = (html.match(/<section class="content-section" id="bundle"[\s\S]*?<\/section>/) || [''])[0];
-ok(bundleRaw.indexOf('>https://odongho.gumroad.com/l/tax-set-aside-pack · https://payhip.com/b/ycCfN<') !== -1, 'static HTML prints both purchase URLs as visible text');
-ok(bundleRaw.indexOf('<a class="btn primary" id="bundle-cta" href="https://odongho.gumroad.com/l/tax-set-aside-pack"') !== -1, 'primary CTA markup keeps its live Gumroad href');
-ok(bundleRaw.indexOf('<a class="small" id="bundle-cta-payhip" href="https://payhip.com/b/ycCfN"') !== -1, 'secondary CTA markup keeps its live Payhip href');
+ok(bundleRaw.indexOf('>https://odongho.gumroad.com/l/tax-set-aside-pack</a> · <a href="https://payhip.com/b/ycCfN' + HUB_UTM_AMP + '"') !== -1, 'static HTML prints both purchase URLs as visible text and links the Payhip URL');
+ok(bundleRaw.indexOf('<a class="btn primary" id="bundle-cta" href="https://odongho.gumroad.com/l/tax-set-aside-pack' + HUB_UTM_AMP + '"') !== -1, 'primary CTA markup keeps its live Gumroad href with hub UTM');
+ok(bundleRaw.indexOf('<a class="small" id="bundle-cta-payhip" href="https://payhip.com/b/ycCfN' + HUB_UTM_AMP + '"') !== -1, 'secondary CTA markup keeps its live Payhip href with hub UTM');
 ok($('.cta-urls') && $('.cta-urls').textContent.indexOf('https://odongho.gumroad.com/l/tax-set-aside-pack') !== -1 && $('.cta-urls').textContent.indexOf('https://payhip.com/b/ycCfN') !== -1, 'visible URL line carries both purchase URLs');
+const urlLineLinks = $$('.cta-urls a');
+eq(urlLineLinks.length, 2, 'visible URL line has two clickable link elements');
+eq(urlLineLinks[0].getAttribute('href'), GUMROAD_HUB_HREF, 'visible Gumroad URL links to Gumroad with hub UTM');
+eq(urlLineLinks[1].getAttribute('href'), PAYHIP_HUB_HREF, 'visible Payhip URL links to Payhip with hub UTM');
+eq(urlLineLinks[1].textContent, 'https://payhip.com/b/ycCfN', 'Payhip link text stays the clean URL');
+ok(urlLineLinks.every(function (a) { return a.getAttribute('target') === '_blank' && (a.getAttribute('rel') || '').indexOf('noopener') !== -1; }), 'URL line links open in a new tab with noopener');
 ok($('#bundle-title').compareDocumentPosition($('.cta-urls')) & 4, 'visible URL line follows the pack title');
 ok($('.cta-urls').compareDocumentPosition($('#bundle-cta')) & 4, 'visible URL line sits above the purchase buttons in document order');
 
 /* title link survives a language switch */
 H.setLang('ko');
-eq($('#bundle-title a').getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link href survives the KO switch');
+eq($('#bundle-title a').getAttribute('href'), GUMROAD_HUB_HREF, 'title link href survives the KO switch');
 eq($('#bundle-title a').textContent, H.I18N.ko.bundleTitle, 'KO switch retitles the link text');
 ok($('.cta-urls').textContent.indexOf('https://payhip.com/b/ycCfN') !== -1, 'visible URL line survives the KO switch');
+ok(!!$('.cta-urls a[href="' + PAYHIP_HUB_HREF + '"]'), 'Payhip URL line link survives the KO switch');
 H.setLang('en');
 eq($('#bundle-title a').textContent, H.I18N.en.bundleTitle, 'EN switch restores the title link text');
-eq($('#bundle-title a').getAttribute('href'), 'https://odongho.gumroad.com/l/tax-set-aside-pack', 'title link href intact after returning to EN');
+eq($('#bundle-title a').getAttribute('href'), GUMROAD_HUB_HREF, 'title link href intact after returning to EN');
 
 /* the title link is tracked with its own location */
 umamiCalls.length = 0;
