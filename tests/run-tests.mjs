@@ -643,10 +643,10 @@ if (ldGraph && ldGraph.WebApplication) {
 }
 if (ldGraph && ldGraph.FAQPage) {
   const faq = ldGraph.FAQPage;
-  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 10, 'FAQPage has 10 questions');
+  ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length === 11, 'FAQPage has 11 questions');
   const qs = faq.mainEntity.map(function (q) { return q.name; });
   const as = faq.mainEntity.map(function (q) { return q.acceptedAnswer && q.acceptedAnswer.text; });
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 11; i++) {
     eq(qs[i - 1], H.I18N.en['faqQ' + i], 'JSON-LD FAQ Q' + i + ' matches visible EN question');
     eq(as[i - 1], H.I18N.en['faqA' + i], 'JSON-LD FAQ A' + i + ' matches visible EN answer');
     ok(typeof qs[i - 1] === 'string' && qs[i - 1].length > 5, 'FAQ Q' + i + ' non-empty');
@@ -656,7 +656,7 @@ if (ldGraph && ldGraph.FAQPage) {
   H.setLang('en');
   const summaries = $$('#faq-list summary').map(function (s) { return s.textContent; });
   const answers = $$('#faq-list p').map(function (p) { return p.textContent; });
-  eq(summaries.length, 10, 'visible FAQ renders 10 questions');
+  eq(summaries.length, 11, 'visible FAQ renders 11 questions');
   eq(JSON.stringify(summaries), JSON.stringify(qs), 'visible FAQ questions equal JSON-LD questions');
   eq(JSON.stringify(answers), JSON.stringify(as), 'visible FAQ answers equal JSON-LD answers');
 }
@@ -672,7 +672,7 @@ ok(/User-agent: \*/i.test(robotsTxt) && /Allow: \//i.test(robotsTxt), 'robots.tx
 ok(robotsTxt.indexOf('Sitemap: https://odongho132.github.io/creator-tax-hub/sitemap.xml') !== -1, 'robots.txt references sitemap');
 
 ok(sitemapXml.indexOf('<urlset') !== -1 && sitemapXml.indexOf('https://odongho132.github.io/creator-tax-hub/') !== -1, 'sitemap.xml has live URL');
-ok(sitemapXml.indexOf('<lastmod>2026-12-21</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-21');
+ok(sitemapXml.indexOf('<lastmod>2026-12-25</lastmod>') !== -1, 'sitemap.xml lastmod 2026-12-25');
 ['hreflang="en"', 'hreflang="ko"', 'hreflang="x-default"'].forEach(function (h) {
   ok(sitemapXml.indexOf(h) !== -1, 'sitemap.xml has ' + h);
 });
@@ -1050,7 +1050,7 @@ eq(hreflangs['ko'], 'https://odongho132.github.io/creator-tax-hub/?lang=ko', 'he
 eq(hreflangs['x-default'], 'https://odongho132.github.io/creator-tax-hub/', 'head hreflang x-default matches sitemap');
 
 const rawFaq = (html.match(/<div id="faq-list">([\s\S]*?)<\/div>/) || ['', ''])[1];
-eq((rawFaq.match(/<details class="faq">/g) || []).length, 10, 'raw HTML pre-renders all 10 EN FAQ items for non-JS crawlers');
+eq((rawFaq.match(/<details class="faq">/g) || []).length, 11, 'raw HTML pre-renders all 11 EN FAQ items for non-JS crawlers');
 ok(rawFaq.indexOf('How is self-employment tax calculated for 2026?') !== -1, 'static FAQ carries EN Q1');
 ok(rawFaq.indexOf('Why is my June California estimated tax payment bigger than the others?') !== -1, 'static FAQ carries new EN Q7');
 ok(rawFaq.indexOf('Do I have to make estimated tax payments at all?') !== -1, 'static FAQ carries new EN Q8');

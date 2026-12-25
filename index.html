@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" id="metaDesc" content="Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice. EN/KO guidance for W-8BEN and California LLC costs.">
+<meta name="description" id="metaDesc" content="Free 2026 California 1099 tax set-aside calculator — SE tax, federal + California income tax, 1040-ES &amp; FTB 540-ES dates, $800 LLC tax. Browser-only, no signup.">
 <meta name="theme-color" content="#0f6b5c">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -18,8 +18,8 @@
 <link rel="manifest" href="https://odongho132.github.io/site.webmanifest" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creator Tax Hub">
-<meta property="og:title" content="1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; California LLC Cost">
-<meta property="og:description" content="Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice.">
+<meta property="og:title" content="California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; LLC Cost">
+<meta property="og:description" content="Free 2026 California 1099 tax set-aside calculator — SE tax, federal + California income tax, 1040-ES &amp; FTB 540-ES dates, $800 LLC tax. Browser-only, no signup.">
 <meta property="og:url" content="https://odongho132.github.io/creator-tax-hub/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -28,10 +28,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Creator Tax Hub — 1099 Tax Set-Aside Calculator 2026 (EN/KO)">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1099 Tax Set-Aside Calculator 2026 (EN/KO)">
-<meta name="twitter:description" content="2026 self-employment tax, federal &amp; California income tax, 1040-ES dates, California LLC $800 reminder, W-8BEN boundary. Browser-only. Not tax advice.">
+<meta name="twitter:title" content="California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; LLC Cost">
+<meta name="twitter:description" content="Free 2026 California 1099 tax set-aside calculator — SE tax, federal + California income tax, 1040-ES &amp; FTB 540-ES dates, $800 LLC tax. Browser-only, no signup.">
 <meta name="twitter:image" content="https://odongho132.github.io/creator-tax-hub/og.png">
-<title id="pageTitle">1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; California LLC Cost</title>
+<title id="pageTitle">California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax &amp; LLC Cost</title>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"></script>
 <script type="application/ld+json">
 {
@@ -155,6 +155,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this calculator free? What does the paid pack add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The estimator on this page is free and runs only in your browser — no account, no upload. The optional 2026 Freelancer Tax Set-Aside Pack is a one-time $29 launch price ($39 regular), not a subscription: it adds the 13-tab Creator Tax OS 2026 workbook, an offline calculator, W-9/W-8BEN checklists, a quarterly payment calendar, invoice templates and a California pre-LLC checklist (14 files, English and Korean), covered by a 14-day money-back guarantee. Educational estimate only — not tax advice."
           }
         }
       ]
@@ -323,6 +331,8 @@ details.opt-box .opt-body .grid-2{gap:14px;grid-template-columns:repeat(2,minmax
 .cta-urls a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cta-urls a:hover,.cta-urls a:focus-visible{color:var(--accent)}
 .pending{font-size:.76rem;color:var(--muted)}
+.top-pack{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;background:var(--surface);font-size:.9rem;line-height:1.55}
+.top-pack a{font-weight:650}
 .pack-preview{margin:0 0 18px}
 .pack-preview figcaption{font-size:.88rem;font-weight:700;margin:0 0 10px}
 .pack-preview-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
@@ -371,7 +381,7 @@ footer p{margin:0 0 8px;max-width:90ch}
 <main id="top">
   <div class="container">
     <section class="hero" aria-labelledby="hero-h1">
-      <h1 id="hero-h1" data-i18n="h1">How much should you set aside from 1099 income?</h1>
+      <h1 id="hero-h1" data-i18n="h1">California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax & LLC Cost</h1>
       <p class="lede" data-i18n="lede">A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.</p>
       <p class="meta-line" data-i18n="metaLine">Last verified: 2026-12-16 (IRS Rev. Proc. 2025-32 · FTB Oct 2026 Indexing) · 2026 tax year · Runs only in your browser</p>
       <div class="disclaimer" role="note" aria-label="Disclaimer">
@@ -381,6 +391,7 @@ footer p{margin:0 0 8px;max-width:90ch}
           <small data-i18n="disclaimerDetail">It uses simplified assumptions. Optional W-2 wages, federal income tax already withheld and the 2026 Child Tax Credit / Credit for Other Dependents can be included; it still excludes other credits, the QBI deduction, other income, California withholding and California dependent exemption credits, treaty rates, and S-Corp optimization. Confirm before you file or pay.</small>
         </div>
       </div>
+      <p class="top-pack" id="top-pack"><span data-i18n="topPackLead">Want the offline pack? 2026 Freelancer Tax Set-Aside Pack — 14 files (EN/KO), one-time $29 launch price ($39 regular), no subscription, 14-day money-back guarantee.</span> <a href="https://odongho.gumroad.com/l/tax-set-aside-pack?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub" target="_blank" rel="noopener noreferrer">Gumroad</a> / <a href="https://payhip.com/b/ycCfN?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub" target="_blank" rel="noopener noreferrer">Payhip</a>. <span data-i18n="topPackNote">Educational estimate only — not tax advice.</span></p>
     </section>
 
     <section class="estimator" id="estimator" aria-labelledby="estimator-title">
@@ -599,6 +610,7 @@ footer p{margin:0 0 8px;max-width:90ch}
 <details class="faq"><summary>Do I have to make estimated tax payments at all?</summary><p>Generally, if you expect to owe $1,000 or more in federal tax after withholding and credits, estimated payments are required to avoid an underpayment penalty. A common safe harbor is paying at least 90% of the current year&#39;s tax, or 100% of the prior year&#39;s tax (110% if your prior-year adjusted gross income was over $150,000, or $75,000 if married filing separately). California has its own threshold and rules on Form 540-ES. This estimator does not compute safe-harbor amounts, penalties, or interest — confirm with IRS Publication 505 and the FTB 540-ES instructions, or a qualified tax professional.</p></details>
 <details class="faq"><summary>What is the difference between Form W-9 and Form W-8BEN?</summary><p>Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.</p></details>
 <details class="faq"><summary>How do a W-2 job, withholding and children change my 1099 set-aside?</summary><p>Open “Optional: W-2 job, withholding &amp; dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.</p></details>
+<details class="faq"><summary>Is this calculator free? What does the paid pack add?</summary><p>The estimator on this page is free and runs only in your browser — no account, no upload. The optional 2026 Freelancer Tax Set-Aside Pack is a one-time $29 launch price ($39 regular), not a subscription: it adds the 13-tab Creator Tax OS 2026 workbook, an offline calculator, W-9/W-8BEN checklists, a quarterly payment calendar, invoice templates and a California pre-LLC checklist (14 files, English and Korean), covered by a 14-day money-back guarantee. Educational estimate only — not tax advice.</p></details>
       </div>
     </section>
 
@@ -613,7 +625,7 @@ footer p{margin:0 0 8px;max-width:90ch}
       <div class="panel cta-card">
         <div class="cta-copy">
           <h2 id="bundle-title"><a id="bundle-title-link" href="https://odongho.gumroad.com/l/tax-set-aside-pack?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub" target="_blank" rel="noopener noreferrer" data-i18n="bundleTitle">2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO)</a></h2>
-          <p class="sub" data-i18n="bundleDesc">The complete 2026 pack (14 files, English and Korean): Creator Tax OS 2026, a 13-tab Excel / Google Sheets workbook for income, expenses, mileage (72.5¢ Jan–Jun, 76¢ Jul–Dec) and contractor payments with a $2,000 1099-NEC flag; an offline 1099 set-aside calculator; a W-9 / W-8BEN document checklist; a quarterly payment calendar (federal 25% × 4 vs California 30% / 40% / 0% / 30%); a Schedule C expense tracker; an invoice template in DOCX and PDF, English and Korean (4 files); and a California pre-LLC checklist. $39 regular · $29 launch price. Educational estimate only — not tax advice; the workbook estimator uses the standard deduction only and shows dependent credits as a reference amount, not subtracted. Note: the free calculator above subtracts dependent credits from its federal estimate; the workbook shows them as a reference amount only, so the two totals can differ. Covered by a 14-day money-back guarantee: reply to your receipt within 14 days of purchase for a full refund; damaged or incorrect files are fixed or replaced.</p>
+          <p class="sub" data-i18n="bundleDesc">The complete 2026 pack (14 files, English and Korean): Creator Tax OS 2026, a 13-tab Excel / Google Sheets workbook for income, expenses, mileage (72.5¢ Jan–Jun, 76¢ Jul–Dec) and contractor payments with a $2,000 1099-NEC flag; an offline 1099 set-aside calculator; a W-9 / W-8BEN document checklist; a quarterly payment calendar (federal 25% × 4 vs California 30% / 40% / 0% / 30%); a Schedule C expense tracker; an invoice template in DOCX and PDF, English and Korean (4 files); and a California pre-LLC checklist. One-time $29 launch price (list $39) — no subscription, no account. Instant download. Educational estimate only — not tax advice; the workbook estimator uses the standard deduction only and shows dependent credits as a reference amount, not subtracted. Note: the free calculator above subtracts dependent credits from its federal estimate; the workbook shows them as a reference amount only, so the two totals can differ. Covered by a 14-day money-back guarantee: reply to your receipt within 14 days of purchase for a full refund; damaged or incorrect files are fixed or replaced.</p>
           <p class="cta-urls"><a href="https://odongho.gumroad.com/l/tax-set-aside-pack?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub" target="_blank" rel="noopener noreferrer">https://odongho.gumroad.com/l/tax-set-aside-pack</a> · <a href="https://payhip.com/b/ycCfN?utm_source=creator_tax_hub&amp;utm_medium=hub&amp;utm_campaign=tax_hub" target="_blank" rel="noopener noreferrer">https://payhip.com/b/ycCfN</a></p>
         </div>
         <div class="cta-btns">
@@ -772,8 +784,8 @@ const DATA = Object.freeze({
    ========================================================= */
 const I18N = {
   en: {
-    metaTitle: '1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax & California LLC Cost',
-    metaDesc: 'Estimate 2026 self-employment tax, federal and California income tax, and quarterly 1040-ES payments in your browser. No upload. Educational estimate — not tax or legal advice. EN/KO guidance for W-8BEN and California LLC costs.',
+    metaTitle: 'California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax & LLC Cost',
+    metaDesc: 'Free 2026 California 1099 tax set-aside calculator — SE tax, federal + California income tax, 1040-ES & FTB 540-ES dates, $800 LLC tax. Browser-only, no signup.',
     brand: 'Creator Tax Hub',
     brandSub: '2026 · 1099 · California · International',
     navCalc: 'Calculator',
@@ -782,8 +794,10 @@ const I18N = {
     navBundle: 'Checklist bundle',
     langToggleAria: 'Switch language',
     themeToggleAria: 'Toggle dark mode',
-    h1: 'How much should you set aside from 1099 income?',
+    h1: 'California 1099 Tax Set-Aside Calculator 2026 — Quarterly Estimates, SE Tax & LLC Cost',
     lede: 'A free, browser-only estimator for 2026: self-employment tax, federal and California income tax, and the four 1040-ES quarterly dates — for US freelancers, California LLC owners, and international creators.',
+    topPackLead: 'Want the offline pack? 2026 Freelancer Tax Set-Aside Pack — 14 files (EN/KO), one-time $29 launch price ($39 regular), no subscription, 14-day money-back guarantee.',
+    topPackNote: 'Educational estimate only — not tax advice.',
     metaLine: 'Last verified: 2026-12-16 (IRS Rev. Proc. 2025-32 · FTB Oct 2026 Indexing) · 2026 tax year · Runs only in your browser',
     disclaimerShort: 'Educational estimator only — not tax, legal, or CPA advice; no tax savings guaranteed.',
     disclaimerDetail: 'It uses simplified assumptions. Optional W-2 wages, federal income tax already withheld and the 2026 Child Tax Credit / Credit for Other Dependents can be included; it still excludes other credits, the QBI deduction, other income, California withholding and California dependent exemption credits, treaty rates, and S-Corp optimization. Confirm before you file or pay.',
@@ -983,6 +997,8 @@ const I18N = {
     faqA9: 'Form W-9 is for U.S. persons (citizens and resident aliens) to give their taxpayer identification number to a payer. Form W-8BEN is for foreign individuals who are the beneficial owners of U.S.-source income, to establish foreign status with the payer or withholding agent — it is not filed with the IRS. Which form applies depends on your tax residency status, not on where the platform is based. This estimator does not compute treaty withholding rates or nonresident (Form 1040-NR) tax.',
     faqQ10: 'How do a W-2 job, withholding and children change my 1099 set-aside?',
     faqA10: 'Open “Optional: W-2 job, withholding & dependents” on the income step. W-2 wages are added to your 1099 profit for federal and California income tax, and they use up the 2026 Social Security wage base of $184,500 first — only the remainder can be taxed at 12.4% on your self-employment earnings, while Medicare’s 2.9% is not capped. Enter Box 3 (Social Security wages) when you can — the $184,500 cap is measured on Box 3 — and if Box 3 is not available, Box 1 or your annual salary is a close stand-in, though pre-tax deductions such as a 401(k) can make the two boxes differ. Federal income tax already withheld (W-2 box 2) is subtracted, so you set aside only the gap. Dependents lower the estimate through the 2026 Child Tax Credit of $2,200 per child under 17 and the $500 Credit for Other Dependents, both reduced by $50 for every $1,000 of modified AGI above $200,000 — that threshold applies to single, head of household and married filing separately — and the joint threshold is $400,000. Only the non-refundable part is applied; the refundable Additional Child Tax Credit is shown for reference and not deducted — $1,700 per child is a ceiling, not the amount you will get back, because the actual refundable amount is limited to 15% of earned income over $2,500. California income tax withheld on your W-2 is not subtracted here, and California dependent exemption credits are not applied. Leave the section blank and the estimate is identical to the version without it. Educational estimate only — confirm on Schedule 8812 and with a qualified tax professional.',
+    faqQ11: 'Is this calculator free? What does the paid pack add?',
+    faqA11: 'The estimator on this page is free and runs only in your browser — no account, no upload. The optional 2026 Freelancer Tax Set-Aside Pack is a one-time $29 launch price ($39 regular), not a subscription: it adds the 13-tab Creator Tax OS 2026 workbook, an offline calculator, W-9/W-8BEN checklists, a quarterly payment calendar, invoice templates and a California pre-LLC checklist (14 files, English and Korean), covered by a 14-day money-back guarantee. Educational estimate only — not tax advice.',
     bundleTitle: '2026 Freelancer Tax Set-Aside Pack — Federal + California (EN/KO)',
     bundleDesc: 'The complete 2026 pack (14 files, English and Korean): Creator Tax OS 2026, a 13-tab Excel / Google Sheets workbook for income, expenses, mileage (72.5¢ Jan–Jun, 76¢ Jul–Dec) and contractor payments with a $2,000 1099-NEC flag; an offline 1099 set-aside calculator; a W-9 / W-8BEN document checklist; a quarterly payment calendar (federal 25% × 4 vs California 30% / 40% / 0% / 30%); a Schedule C expense tracker; an invoice template in DOCX and PDF, English and Korean (4 files); and a California pre-LLC checklist. $39 regular · $29 launch price. Educational estimate only — not tax advice; the workbook estimator uses the standard deduction only and shows dependent credits as a reference amount, not subtracted. Note: the free calculator above subtracts dependent credits from its federal estimate; the workbook shows them as a reference amount only, so the two totals can differ. Covered by a 14-day money-back guarantee: reply to your receipt within 14 days of purchase for a full refund; damaged or incorrect files are fixed or replaced.',
     bundleCta: 'Get the pack on Gumroad — $29 launch price',
@@ -1015,6 +1031,8 @@ const I18N = {
     themeToggleAria: '다크 모드 전환',
     h1: '1099 소득에서 세금으로 얼마를 적립해야 할까요?',
     lede: '2026년 미국 프리랜서, 캘리포니아 LLC 소유자, 국제 크리에이터를 위한 무료 브라우저 전용 추정기: 자영업세, 연방·캘리포니아 소득세, 1040-ES 분기 납부 기한 4회를 한 번에.',
+    topPackLead: '오프라인 팩이 필요하신가요? 2026 프리랜서 세무 적립 팩 — 영·한 14개 파일, 1회 결제 $29 런칭가(정가 $39), 구독 아님, 14일 머니백 개런티.',
+    topPackNote: '교육용 추정이며 세무 조언이 아닙니다.',
     metaLine: '2026-12-16 최종 확인 (IRS Rev. Proc. 2025-32 · FTB 2026년 10월 인덱싱) · 2026 과세연도 · 브라우저에서만 실행',
     disclaimerShort: '교육용 추정치일 뿐 세무·법률·회계사 조언이 아니며, 절세를 보장하지 않습니다.',
     disclaimerDetail: '단순화된 가정을 사용합니다. 선택 입력으로 W-2 급여·이미 뗀 연방 소득세·2026년 자녀 세액공제/기타 부양가족 세액공제를 반영할 수 있고, 그 밖의 세액공제, QBI 공제, 다른 소득, 캘리포니아 원천징수·부양가족 면제 크레딧, 조약 세율, S-Corp 최적화는 제외합니다. 신고·납부 전에 확인하세요.',
@@ -1214,8 +1232,10 @@ const I18N = {
     faqA9: 'W-9은 미국인(시민·거주 외국인)이 지급자에게 납세자 식별번호를 알려 주는 양식입니다. W-8BEN은 미국 원천소득의 수익적 소유자인 외국인 개인이 지급자·원천징수 의무자에게 외국인 지위를 증명하는 양식으로, IRS에 제출하는 것이 아닙니다. 어느 양식이 맞는지는 플랫폼 소재지가 아니라 본인의 세법상 거주 지위로 정해집니다. 이 추정기는 조약 원천징수율이나 비거주자(1040-NR) 세금을 계산하지 않습니다.',
     faqQ10: 'W-2 직장과 부양가족이 있으면 1099 적립액이 어떻게 달라지나요?',
     faqA10: '소득 입력 단계의 “선택 입력: 본업(W-2) 급여·기납부 세액·부양가족”을 열어 입력하세요. W-2 급여는 1099 이익과 합쳐져 연방·캘리포니아 소득세 과세표준이 되고, 2026년 사회보장 상한 $184,500을 먼저 사용하므로 자영업 소득에는 남은 금액까지만 12.4%가 붙습니다(메디케어 2.9%는 상한 없음). 급여는 Box 3(사회보장 임금) 기준으로 넣는 것이 정확합니다. $184,500 상한은 Box 3로 판정하며, Box 3가 없으면 Box 1이나 연봉으로 대신할 수 있고, 401(k) 같은 세전 공제가 있으면 두 값이 달라져 추정치는 근사값이 됩니다. 이미 뗀 연방 소득세(W-2 box 2)는 빼고 남은 차액만 적립하면 됩니다. 부양가족은 2026년 자녀 세액공제(17세 미만 1명당 $2,200)와 기타 부양가족 세액공제(1명당 $500)로 추정치를 낮추며, 두 공제 모두 수정 조정총소득이 $200,000(싱글·세대주·부부 별도 신고 기준이며, 부부 공동 신고만 $400,000)을 넘으면 $1,000당 $50씩 줄어듭니다. 환급 불가 부분만 반영하고, 환급 가능한 추가 자녀 세액공제는 참고용으로 보여 주되 빼지 않습니다. 자녀 1명당 $1,700은 상한일 뿐이며 실제 환급액은 근로소득 $2,500 초과분의 15%로 제한되므로 상한이 곧 환급액은 아닙니다. W-2에서 뗀 캘리포니아 소득세는 여기서 빼지 않았고, 캘리포니아 부양가족 면제 크레딧도 적용하지 않았습니다. 이 항목을 비워 두면 입력 전과 같은 추정치가 나옵니다. 교육용 추정치이며 Schedule 8812와 자격 있는 세무 전문가로 확인하세요.',
+    faqQ11: '이 계산기는 무료인가요? 유료 팩에는 무엇이 더 있나요?',
+    faqA11: '이 페이지의 계산기는 무료이며 브라우저에서만 실행됩니다 — 계정도 업로드도 없습니다. 선택 사항인 2026 프리랜서 세금 적립 팩은 구독이 아닌 1회 결제 $29 런칭가(정가 $39)입니다: 13탭 Creator Tax OS 2026 워크북, 오프라인 계산기, W-9/W-8BEN 체크리스트, 분기 납부 캘린더, 인보이스 템플릿, 캘리포니아 pre-LLC 체크리스트(총 14개 파일, 영·한)가 포함되며 14일 머니백 개런티가 적용됩니다. 교육용 추정이며 세무 조언이 아닙니다.',
     bundleTitle: '2026 프리랜서 세금 적립 팩 — 연방 + 캘리포니아 (영·한)',
-    bundleDesc: '2026 완성 팩(총 14개 파일, 영어·한국어): Creator Tax OS 2026 — 수입·경비·마일리지(1–6월 72.5¢, 7–12월 76¢)·계약자 지급($2,000 1099-NEC 플래그)을 관리하는 13탭 Excel / Google Sheets 워크북; 오프라인 1099 적립 계산기; W-9 / W-8BEN 서류 체크리스트; 분기 납부 달력(연방 25% × 4 vs 캘리포니아 30% / 40% / 0% / 30%); Schedule C 경비 추적표; 인보이스 템플릿(DOCX·PDF, 영어·한국어 4개 파일); 캘리포니아 LLC 설립 전 체크리스트. 정가 $39 · 런칭가 $29. 교육용 추정치이며 세무 조언이 아닙니다. 워크북 추정기는 표준공제만 반영하고 부양가족 크레딧은 참고액으로만 표시하며 차감하지 않습니다. 참고: 위 무료 계산기는 부양가족 크레딧을 연방 추정액에서 차감하지만, 워크북은 참고액으로만 표시하므로 두 합계가 다를 수 있습니다. 14일 머니백 개런티가 적용됩니다. 구매 후 14일 안에 영수증에 회신하시면 전액 환불해 드리고, 파일 파손·오류는 수정·교체해 드립니다.',
+    bundleDesc: '2026 완성 팩(총 14개 파일, 영어·한국어): Creator Tax OS 2026 — 수입·경비·마일리지(1–6월 72.5¢, 7–12월 76¢)·계약자 지급($2,000 1099-NEC 플래그)을 관리하는 13탭 Excel / Google Sheets 워크북; 오프라인 1099 적립 계산기; W-9 / W-8BEN 서류 체크리스트; 분기 납부 달력(연방 25% × 4 vs 캘리포니아 30% / 40% / 0% / 30%); Schedule C 경비 추적표; 인보이스 템플릿(DOCX·PDF, 영어·한국어 4개 파일); 캘리포니아 LLC 설립 전 체크리스트. 1회 결제 $29 런칭가(정가 $39) — 구독 없음, 계정 없음. 즉시 다운로드. 교육용 추정치이며 세무 조언이 아닙니다. 워크북 추정기는 표준공제만 반영하고 부양가족 크레딧은 참고액으로만 표시하며 차감하지 않습니다. 참고: 위 무료 계산기는 부양가족 크레딧을 연방 추정액에서 차감하지만, 워크북은 참고액으로만 표시하므로 두 합계가 다를 수 있습니다. 14일 머니백 개런티가 적용됩니다. 구매 후 14일 안에 영수증에 회신하시면 전액 환불해 드리고, 파일 파손·오류는 수정·교체해 드립니다.',
     bundleCta: 'Gumroad에서 받기 — 런칭가 $29',
     bundleSecondary: 'Payhip에서도 보기',
     bundlePending: '1회 구매 · 즉시 다운로드 · 정가 $39, 런칭가 $29',
@@ -1238,7 +1258,7 @@ const I18N = {
 const PROFILE_IDS = ['resident_1099', 'ca_llc', 'international'];
 const FILING_IDS = ['single', 'mfj', 'hoh'];
 const STATE_IDS = ['ca', 'none', 'other'];
-const FAQ_KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const FAQ_KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 /* =========================================================
    Utilities
